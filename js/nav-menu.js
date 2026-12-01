@@ -1,20 +1,17 @@
-// Small, deterministic metadata helper for any static page not yet carrying
-// complete metadata in its initial HTML. Search engines and link unfurlers
-// should rely on the static head tags; this helper only fills a missing value.
+// Navigation is static HTML in the page response; this script only mounts
+// the shared menu and fills missing metadata for the handful of legacy pages.
 (function () {
   const scriptUrl = document.currentScript
     ? new URL(document.currentScript.src, window.location.href)
     : new URL("js/nav-menu.js", window.location.href);
-  const basePath = scriptUrl.pathname.replace(/\/js\/nav-menu\.js$/, "").replace(/\/$/, "");
+  const basePath = scriptUrl.pathname
+    .replace(/\/js\/nav-menu\.js$/, "")
+    .replace(/\/$/, "");
   const SITE_ORIGIN = "https://elilab.vercel.app";
   const siteUrl = (path) => `${basePath}/${String(path || "").replace(/^\/+/, "")}`;
   window.eliLabPaths = Object.freeze({ basePath, url: siteUrl });
 
-  const metadata = {
-    "/": {
-      title: "Ilya Minin (Eli) — Digital and Multimedia Artist | eli_lab",
-      description: "The portfolio and archive of Ilya Minin (Eli): digital and multimedia art, animation, CGI, sound, interactive media, games and collaborations."
-    },
+  const legacyMetadata = {
     "/html/projects/animation/get_hit_below.html": {
       title: "Get Hit Below — Animation Archive | eli_lab",
       description: "Get Hit Below, an animation archive entry by Ilya Minin (Eli), with its original production and visual records."
@@ -33,32 +30,36 @@
     }
   };
 
-  function setMeta(selector, key, value) {
+  function setMeta(selector, propertyName, value) {
     let node = document.head.querySelector(selector);
     if (!node) {
       node = document.createElement("meta");
-      node.setAttribute(key, key === "property" ? selector.match(/property="([^"]+)/)?.[1] : selector.match(/name="([^"]+)/)?.[1]);
+      node.setAttribute(propertyName, selector.match(/["']([^"']+)["']/)?.[1] || "");
       document.head.appendChild(node);
     }
     node.content = value;
   }
 
-  function applyMetadata() {
-    const path = window.location.pathname.replace(basePath, "") || "/";
-    const route = metadata[path];
-    const heading = document.querySelector("main h1, h1.page-header, body > .container h1");
-    const title = route?.title || document.title || `${heading?.textContent?.trim() || "Archive"} — Ilya Minin (Eli) | eli_lab`;
-    const description = route?.description || document.querySelector('meta[name="description"]')?.content || "";
-    if (route) document.title = route.title;
-
+  function updateFallbackMetadata() {
+    const pathname = window.location.pathname.replace(basePath, "") || "/";
+    const route = legacyMetadata[pathname];
+    if (route) {
+      document.title = route.title;
+      setMeta('meta[name="description"]', "name", route.description);
+    }
+    const canonicalPath = pathname === "/index.html"
+      ? "/"
+      : pathname.replace(/\/$/, "") || "/";
     let canonical = document.head.querySelector('link[rel="canonical"]');
     if (!canonical) {
       canonical = document.createElement("link");
       canonical.rel = "canonical";
       document.head.appendChild(canonical);
     }
-    const canonicalPath = path === "/index.html" ? "/" : path.replace(/\/$/, "") || "/";
     canonical.href = SITE_ORIGIN + canonicalPath;
+
+    const title = document.title;
+    const description = document.querySelector('meta[name="description"]')?.content || "";
     setMeta('meta[property="og:url"]', "property", canonical.href);
     setMeta('meta[property="og:type"]', "property", "website");
     setMeta('meta[property="og:site_name"]', "property", "eli_lab");
@@ -125,8 +126,9 @@
       }
     });
   }
+
   document.addEventListener("DOMContentLoaded", () => {
     renderNavigation();
-    applyMetadata();
+    updateFallbackMetadata();
   });
 })();
