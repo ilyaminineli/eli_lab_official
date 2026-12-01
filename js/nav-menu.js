@@ -70,9 +70,24 @@
     setMeta('meta[name="twitter:description"]', "name", description);
   }
 
+  function addSkipNavigation() {
+    const content = document.querySelector("main") ||
+      [...document.querySelectorAll(".container")].find((node) => !node.closest("nav"));
+    if (!content) return;
+    if (!content.id) content.id = "main-content";
+    if (!document.querySelector(".skip-link")) {
+      const skip = document.createElement("a");
+      skip.className = "skip-link";
+      skip.href = `#${content.id}`;
+      skip.textContent = "Skip to main content";
+      document.body.insertBefore(skip, document.body.firstChild);
+    }
+  }
+
   function renderNavigation() {
     const navContainer = document.getElementById("main-nav");
     if (!navContainer) return;
+    navContainer.setAttribute("aria-label", "Primary navigation");
     navContainer.innerHTML = `
       <div class="container">
         <div class="navbar-header">
@@ -128,6 +143,7 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
+    addSkipNavigation();
     renderNavigation();
     updateFallbackMetadata();
   });
