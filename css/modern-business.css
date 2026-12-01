@@ -134,3 +134,22 @@ main small {
     transform: none !important;
   }
 }
+
+
+/* Reading comfort and accessibility; retain the existing Bootstrap geometry. */
+body { color: #252525; }
+:focus-visible { outline: 3px solid #9f3435; outline-offset: 3px; }
+a { text-underline-offset: 0.15em; }
+img { max-width: 100%; height: auto; }
+.container :is(p, li, blockquote) { overflow-wrap: anywhere; line-height: 1.68; }
+.container :is(ul, ol):not(.breadcrumb):not(.nav):not(.dropdown-menu) > li + li { margin-top: 0.35em; }
+@media (max-width: 767px) {
+  body { font-size: 16px; }
+  .container { padding-left: 18px; padding-right: 18px; }
+  .page-header { overflow-wrap: anywhere; line-height: 1.25; }
+  .navbar-fixed-top .navbar-collapse { max-height: calc(100vh - 52px); overflow-y: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
