@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
 
+# Do not index unfinished and historical test copies.
+Disallow: /old_pages/
+Disallow: /html/workinprogress.html
+
 Sitemap: https://elilab.vercel.app/sitemap.xml
