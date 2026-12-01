@@ -153,3 +153,17 @@ img { max-width: 100%; height: auto; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+/* Keyboard skip navigation and clearer page landmarks. */
+.skip-link {
+  position: absolute;
+  z-index: 2000;
+  top: 8px;
+  left: 8px;
+  padding: 10px 14px;
+  color: #fff;
+  background: #252525;
+  border: 2px solid #fff;
+  transform: translateY(-160%);
+}
+.skip-link:focus { transform: translateY(0); }
