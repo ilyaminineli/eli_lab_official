@@ -1,12 +1,12 @@
 @keyframes txtside8 {
   0% {
     transform: scaleY(0);
-    transform-origin: 100%0;
+    transform-origin: 100% 0;
   }
 
   to {
     transform: scaleY(1);
-    transform-origin: 100%0;
+    transform-origin: 100% 0;
   }
 }
 
@@ -30,20 +30,16 @@
     opacity: 1;
     transform: translateX(0);
   }
-
-  footer {
-    margin: 50px 0;
-    animation: txtside10 1s linear 0s normal both;
-  }
 }
 
-body,
-html {
+html,
+body {
   height: 100%;
 }
 
 body {
   padding-top: 50px;
+  font-size: 16px;
   animation: txtside8 0.5s ease 0s 1 normal both;
 }
 
@@ -74,6 +70,41 @@ header.carousel .fill {
   background-size: cover;
 }
 
+footer {
+  margin: 50px 0;
+  animation: txtside10 1s linear 0s normal both;
+}
+
+/* Reading text: enlarge prose without changing the grid, columns or display
+   typography. The 16–18px range also overrides older inline 10pt body copy. */
+body > .container :is(p, li, blockquote, dd, dt),
+body > main :is(p, li, blockquote, dd, dt),
+main :is(p, li, blockquote, dd, dt),
+.about-copy :is(p, li, blockquote, dd, dt) {
+  font-size: clamp(1rem, calc(1rem + 0.12vw), 1.125rem) !important;
+  line-height: 1.68;
+}
+
+body > .container :is(p, blockquote),
+body > main :is(p, blockquote),
+main :is(p, blockquote),
+.about-copy p {
+  margin-bottom: 1.05em;
+}
+
+body > .container :is(ul, ol):not(.breadcrumb):not(.nav):not(.dropdown-menu) > li,
+body > main :is(ul, ol):not(.breadcrumb):not(.nav):not(.dropdown-menu) > li,
+main :is(ul, ol):not(.breadcrumb):not(.nav):not(.dropdown-menu) > li {
+  line-height: 1.68;
+}
+
+body > .container small,
+body > main small,
+main small {
+  font-size: 0.9em;
+  line-height: 1.5;
+}
+
 @media (max-width: 991px) {
   .customer-img,
   .img-related {
@@ -86,7 +117,20 @@ header.carousel .fill {
     margin-bottom: 15px;
   }
 
-  header.carousel .carousel {
+  header.carousel {
     height: 70%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .img-portfolio,
+  header.carousel .carousel-inner,
+  header.carousel .fill,
+  header.carousel .item,
+  header.carousel .item.active,
+  footer {
+    animation: none !important;
+    transform: none !important;
   }
 }

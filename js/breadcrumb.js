@@ -1,75 +1,60 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const container = document.querySelector(".container .row .col-lg-12");
-  if (!container) return;
+  const pageContainer = document.querySelector(".container .row .col-lg-12");
+  if (!pageContainer) return;
 
-  const breadcrumbMap = window.breadcrumbMap || {};
+  const routes = window.breadcrumbMap || {};
+  const basePath = window.eliLabPaths?.basePath || "";
+  let pathname = decodeURIComponent(window.location.pathname);
 
-  let path = window.location.pathname;
-  path = path.replace(/^\/|\/$/g, "");
+  if (basePath && pathname.startsWith(basePath)) {
+    pathname = pathname.slice(basePath.length);
+  }
+  pathname = pathname.replace(/\/$/, "");
 
-  if (path.endsWith("index.html")) {
-    path = path.slice(0, -"index.html".length).replace(/\/$/, "");
+  if (!pathname.startsWith("/html/")) return;
+
+  const routePath = pathname.slice("/html/".length).replace(/\.html$/i, "");
+  const segments = routePath.split("/").filter(Boolean);
+  if (!segments.length) return;
+
+  const prettify = (value) =>
+    value
+      .replace(/\.html$/i, "")
+      .replace(/[_-]+/g, " ")
+      .replace(/\b\w/g, (letter) => letter.toUpperCase());
+
+  const siteUrl = window.eliLabPaths?.url || ((path) => `/${String(path).replace(/^\/+/, "")}`);
+  const crumbs = [{ name: "Home", href: siteUrl("index.html") }];
+
+  // Only add recognised archive/category parents. This avoids generating
+  // guessed relative links for structural folders that have no landing page.
+  for (let i = 1; i < segments.length; i += 1) {
+    const key = segments.slice(0, i).join("/");
+    const route = routes[key];
+    if (route) crumbs.push({ name: route.label, href: siteUrl(route.href) });
   }
 
-  if (!path.startsWith("html/")) {
-    return;
-  }
+  const currentRoute = routes[routePath];
+  const activeName = currentRoute?.label || prettify(segments[segments.length - 1]);
 
-  let relativePath = path.slice(5);
-  const segments = relativePath.split("/").filter(Boolean);
+  const heading = pageContainer.querySelector("h1.page-header");
+  if (heading && !heading.textContent.trim()) heading.textContent = activeName;
 
-  const excludeFolders = ["projects", "extra"]; // add folder names to exclude if needed
+  const list = pageContainer.querySelector("ol.breadcrumb");
+  if (!list) return;
+  list.innerHTML = "";
 
-  function stripExtension(filename) {
-    const lastDotIndex = filename.lastIndexOf(".");
-    if (lastDotIndex === -1) return filename;
-    return filename.substring(0, lastDotIndex);
-  }
-
-  function prettify(filename) {
-    const nameWithoutExt = stripExtension(filename);
-    return nameWithoutExt
-      .replace(/_/g, " ")
-      .split(" ")
-      .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-      .join(" ");
-  }
-
-  const crumbs = [{ name: "Home", url: "/index.html" }];
-
-  for (let i = 0; i < segments.length; i++) {
-    const folderPath = segments.slice(0, i + 1).join("/");
-
-    if (excludeFolders.includes(segments[i]) && !breadcrumbMap[folderPath]) {
-      continue;
-    }
-
-    const filename = breadcrumbMap[folderPath] || segments[i] + ".html";
-    const depth = segments.length - 1 - i;
-    const relativePrefix = "../".repeat(depth);
-    const url = relativePrefix + filename;
-    crumbs.push({ name: prettify(filename), url });
-  }
-
-  const activeCrumb = crumbs.pop();
-
-  const h1 = container.querySelector("h1.page-header");
-  if (h1) h1.textContent = prettify(activeCrumb.name);
-
-  const ol = container.querySelector("ol.breadcrumb");
-  ol.innerHTML = "";
-
-  crumbs.forEach(({ name, url }) => {
-    const li = document.createElement("li");
-    const a = document.createElement("a");
-    a.href = url;
-    a.textContent = name;
-    li.appendChild(a);
-    ol.appendChild(li);
+  crumbs.forEach(({ name, href }) => {
+    const item = document.createElement("li");
+    const anchor = document.createElement("a");
+    anchor.href = href;
+    anchor.textContent = name;
+    item.appendChild(anchor);
+    list.appendChild(item);
   });
 
-  const liActive = document.createElement("li");
-  liActive.className = "active";
-  liActive.textContent = prettify(activeCrumb.name);
-  ol.appendChild(liActive);
+  const activeItem = document.createElement("li");
+  activeItem.className = "active";
+  activeItem.textContent = activeName;
+  list.appendChild(activeItem);
 });
