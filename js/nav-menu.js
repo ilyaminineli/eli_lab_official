@@ -1,115 +1,78 @@
+// Small, deterministic metadata helper for any static page not yet carrying
+// complete metadata in its initial HTML. Search engines and link unfurlers
+// should rely on the static head tags; this helper only fills a missing value.
 (function () {
-  // Resolve the site root from this script's own URL. This works both at the
-  // domain root (Vercel) and when the site is served from a subdirectory.
   const scriptUrl = document.currentScript
     ? new URL(document.currentScript.src, window.location.href)
     : new URL("js/nav-menu.js", window.location.href);
   const basePath = scriptUrl.pathname.replace(/\/js\/nav-menu\.js$/, "").replace(/\/$/, "");
   const SITE_ORIGIN = "https://elilab.vercel.app";
-
-  const siteUrl = (path) => {
-    const cleanPath = String(path || "").replace(/^\/+/, "");
-    return `${basePath}/${cleanPath}` || "/";
-  };
-
+  const siteUrl = (path) => `${basePath}/${String(path || "").replace(/^\/+/, "")}`;
   window.eliLabPaths = Object.freeze({ basePath, url: siteUrl });
 
-  function setMeta(selector, attribute, value) {
-    let element = document.head.querySelector(selector);
-    if (!element) {
-      element = document.createElement("meta");
-      document.head.appendChild(element);
+  const metadata = {
+    "/": {
+      title: "Ilya Minin (Eli) — Digital and Multimedia Artist | eli_lab",
+      description: "The portfolio and archive of Ilya Minin (Eli): digital and multimedia art, animation, CGI, sound, interactive media, games and collaborations."
+    },
+    "/html/projects/animation/get_hit_below.html": {
+      title: "Get Hit Below — Animation Archive | eli_lab",
+      description: "Get Hit Below, an animation archive entry by Ilya Minin (Eli), with its original production and visual records."
+    },
+    "/html/projects/games/night_mafia.html": {
+      title: "Night Mafia — Game Archive | eli_lab",
+      description: "Night Mafia, a game archive entry preserved in the eli_lab portfolio of digital and multimedia projects."
+    },
+    "/html/projects/games/elysium.html": {
+      title: "Elysium — Game Archive | eli_lab",
+      description: "Elysium, a game archive entry preserved in the eli_lab portfolio of digital and multimedia projects."
+    },
+    "/html/projects/games/desolation_odissey.html": {
+      title: "Desolation Odyssey — Game Archive | eli_lab",
+      description: "Desolation Odyssey, a game archive entry preserved in the eli_lab portfolio of digital and multimedia projects."
     }
-    element.setAttribute(attribute, value);
+  };
+
+  function setMeta(selector, key, value) {
+    let node = document.head.querySelector(selector);
+    if (!node) {
+      node = document.createElement("meta");
+      node.setAttribute(key, key === "property" ? selector.match(/property="([^"]+)/)?.[1] : selector.match(/name="([^"]+)/)?.[1]);
+      document.head.appendChild(node);
+    }
+    node.content = value;
   }
 
-  function updatePageMetadata() {
-    const pathname = window.location.pathname.replace(/\/$/, "");
-    const isHome = pathname === basePath || pathname.endsWith("/index.html");
-    const heading = document.querySelector(
-      "main h1, h1.page-header, body > .container h1"
-    );
-    const headingText = heading?.textContent?.trim() || "";
-    const existingTitle = document.title.trim();
-    const genericTitle = !existingTitle || /^eli_lab$/i.test(existingTitle);
+  function applyMetadata() {
+    const path = window.location.pathname.replace(basePath, "") || "/";
+    const route = metadata[path];
+    const heading = document.querySelector("main h1, h1.page-header, body > .container h1");
+    const title = route?.title || document.title || `${heading?.textContent?.trim() || "Archive"} — Ilya Minin (Eli) | eli_lab`;
+    const description = route?.description || document.querySelector('meta[name="description"]')?.content || "";
+    if (route) document.title = route.title;
 
-    const fileName = pathname.split("/").pop() || "index";
-    const pathTitle = fileName
-      .replace(/\.html$/i, "")
-      .replace(/[_-]+/g, " ")
-      .replace(/\b\w/g, (letter) => letter.toUpperCase());
-
-    const pageTitle = isHome
-      ? "Ilya Minin (Eli) — Digital and Multimedia Artist | eli_lab"
-      : `${headingText || pathTitle} — Ilya Minin (Eli) | eli_lab`;
-
-    if (isHome || genericTitle) document.title = pageTitle;
-
-    const descriptionElement = document.head.querySelector('meta[name="description"]');
-    const currentDescription = descriptionElement?.content?.trim() || "";
-    const genericDescription = !currentDescription || /^eli_lab$/i.test(currentDescription);
-
-    if (genericDescription) {
-      const contentRoot =
-        document.querySelector("main") ||
-        document.querySelector("body > .container") ||
-        document.body;
-      const candidate = [...contentRoot.querySelectorAll("p")]
-        .map((paragraph) => paragraph.textContent.replace(/\s+/g, " ").trim())
-        .find((text) => text.length >= 55 && !/lorem ipsum/i.test(text));
-
-      const fallback = isHome
-        ? "The portfolio and archive of Ilya Minin (Eli): digital and multimedia art, animation, CGI, sound, interactive media, games and collaborations."
-        : `${headingText || pathTitle} from the eli_lab archive of digital and multimedia art by Ilya Minin (Eli).`;
-      const description = (candidate || fallback).replace(/\s+/g, " ").slice(0, 158).replace(/[\s,;:-]+$/, "");
-      setMeta('meta[name="description"]', "name", "description");
-      document.head.querySelector('meta[name="description"]').content = description;
+    let canonical = document.head.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.rel = "canonical";
+      document.head.appendChild(canonical);
     }
-
-    const finalTitle = document.title;
-    const finalDescription =
-      document.head.querySelector('meta[name="description"]')?.content || "";
-
-    // Canonical URLs always target the production hostname, including from
-    // Vercel previews, and ignore query strings and hash fragments.
-    let canonicalPath = window.location.pathname;
-    if (basePath && canonicalPath.startsWith(basePath)) {
-      canonicalPath = canonicalPath.slice(basePath.length) || "/";
-    }
-    if (canonicalPath === "/index.html" || canonicalPath.endsWith("/index.html")) {
-      canonicalPath = canonicalPath.replace(/index\.html$/i, "");
-    }
-    if (!canonicalPath.startsWith("/")) canonicalPath = `/${canonicalPath}`;
-    if (canonicalPath !== "/") canonicalPath = canonicalPath.replace(/\/+$/, "");
-    const canonicalUrl = `${SITE_ORIGIN}${canonicalPath}`;
-
-    let canonicalLink = document.head.querySelector('link[rel="canonical"]');
-    if (!canonicalLink) {
-      canonicalLink = document.createElement("link");
-      canonicalLink.rel = "canonical";
-      document.head.appendChild(canonicalLink);
-    }
-    canonicalLink.href = canonicalUrl;
-    setMeta('meta[property="og:url"]', "property", "og:url");
-    document.head.querySelector('meta[property="og:url"]').content = canonicalUrl;
-    setMeta('meta[property="og:title"]', "property", "og:title");
-    document.head.querySelector('meta[property="og:title"]').content = finalTitle;
-    setMeta('meta[property="og:description"]', "property", "og:description");
-    document.head.querySelector('meta[property="og:description"]').content = finalDescription;
-    setMeta('meta[property="og:type"]', "property", "og:type");
-    document.head.querySelector('meta[property="og:type"]').content = "website";
-    setMeta('meta[property="og:site_name"]', "property", "og:site_name");
-    document.head.querySelector('meta[property="og:site_name"]').content = "eli_lab";
-    setMeta('meta[name="twitter:card"]', "name", "twitter:card");
-    document.head.querySelector('meta[name="twitter:card"]').content = "summary";
-    setMeta('meta[name="twitter:title"]', "name", "twitter:title");
-    document.head.querySelector('meta[name="twitter:title"]').content = finalTitle;
-    setMeta('meta[name="twitter:description"]', "name", "twitter:description");
-    document.head.querySelector('meta[name="twitter:description"]').content = finalDescription;
+    const canonicalPath = path === "/index.html" ? "/" : path.replace(/\/$/, "") || "/";
+    canonical.href = SITE_ORIGIN + canonicalPath;
+    setMeta('meta[property="og:url"]', "property", canonical.href);
+    setMeta('meta[property="og:type"]', "property", "website");
+    setMeta('meta[property="og:site_name"]', "property", "eli_lab");
+    setMeta('meta[property="og:title"]', "property", title);
+    setMeta('meta[property="og:description"]', "property", description);
+    setMeta('meta[name="twitter:card"]', "name", "summary");
+    setMeta('meta[name="twitter:title"]', "name", title);
+    setMeta('meta[name="twitter:description"]', "name", description);
   }
 
-  document.addEventListener("DOMContentLoaded", function () {
-    const navHTML = `
+  function renderNavigation() {
+    const navContainer = document.getElementById("main-nav");
+    if (!navContainer) return;
+    navContainer.innerHTML = `
       <div class="container">
         <div class="navbar-header">
           <button type="button" class="navbar-toggle" data-toggle="collapse"
@@ -149,30 +112,21 @@
             <li><a href="${siteUrl("html/workinprogress.html")}"><span style="color: #656466;">NXT</span></a></li>
           </ul>
         </div>
-      </div>
-    `;
-
-    const navContainer = document.getElementById("main-nav");
-    if (navContainer) {
-      navContainer.innerHTML = navHTML;
-
-      const currentPath = window.location.pathname.replace(/\/$/, "").toLowerCase();
-      navContainer.querySelectorAll("a[href]").forEach((link) => {
-        const href = link.getAttribute("href").trim();
-        if (!href || href === "#") return;
-
-        const targetPath = new URL(link.href, window.location.href).pathname
-          .replace(/\/$/, "")
-          .toLowerCase();
-
-        if (targetPath === currentPath) {
-          const item = link.closest("li");
-          item?.classList.add("active");
-          item?.closest(".dropdown")?.classList.add("active");
-        }
-      });
-    }
-
-    updatePageMetadata();
+      </div>`;
+    const currentPath = window.location.pathname.replace(/\/$/, "").toLowerCase();
+    navContainer.querySelectorAll("a[href]").forEach((link) => {
+      const href = link.getAttribute("href").trim();
+      if (!href || href === "#") return;
+      const targetPath = new URL(link.href, window.location.href).pathname.replace(/\/$/, "").toLowerCase();
+      if (targetPath === currentPath) {
+        const item = link.closest("li");
+        item?.classList.add("active");
+        item?.closest(".dropdown")?.classList.add("active");
+      }
+    });
+  }
+  document.addEventListener("DOMContentLoaded", () => {
+    renderNavigation();
+    applyMetadata();
   });
 })();
