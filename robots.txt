@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://elilab.vercel.app/sitemap.xml

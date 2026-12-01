@@ -5,6 +5,7 @@
     ? new URL(document.currentScript.src, window.location.href)
     : new URL("js/nav-menu.js", window.location.href);
   const basePath = scriptUrl.pathname.replace(/\/js\/nav-menu\.js$/, "").replace(/\/$/, "");
+  const SITE_ORIGIN = "https://elilab.vercel.app";
 
   const siteUrl = (path) => {
     const cleanPath = String(path || "").replace(/^\/+/, "");
@@ -68,6 +69,29 @@
     const finalTitle = document.title;
     const finalDescription =
       document.head.querySelector('meta[name="description"]')?.content || "";
+
+    // Canonical URLs always target the production hostname, including from
+    // Vercel previews, and ignore query strings and hash fragments.
+    let canonicalPath = window.location.pathname;
+    if (basePath && canonicalPath.startsWith(basePath)) {
+      canonicalPath = canonicalPath.slice(basePath.length) || "/";
+    }
+    if (canonicalPath === "/index.html" || canonicalPath.endsWith("/index.html")) {
+      canonicalPath = canonicalPath.replace(/index\.html$/i, "");
+    }
+    if (!canonicalPath.startsWith("/")) canonicalPath = `/${canonicalPath}`;
+    if (canonicalPath !== "/") canonicalPath = canonicalPath.replace(/\/+$/, "");
+    const canonicalUrl = `${SITE_ORIGIN}${canonicalPath}`;
+
+    let canonicalLink = document.head.querySelector('link[rel="canonical"]');
+    if (!canonicalLink) {
+      canonicalLink = document.createElement("link");
+      canonicalLink.rel = "canonical";
+      document.head.appendChild(canonicalLink);
+    }
+    canonicalLink.href = canonicalUrl;
+    setMeta('meta[property="og:url"]', "property", "og:url");
+    document.head.querySelector('meta[property="og:url"]').content = canonicalUrl;
     setMeta('meta[property="og:title"]', "property", "og:title");
     document.head.querySelector('meta[property="og:title"]').content = finalTitle;
     setMeta('meta[property="og:description"]', "property", "og:description");
