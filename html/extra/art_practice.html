@@ -1,100 +1,130 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" class="no-js">
-<head>
-  <meta charset="utf-8" />
-  <meta http-equiv="x-ua-compatible" content="ie=edge" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Art Practice — eli_lab</title>
-  <meta name="description" content="Artistic practice and media archive of Ilya Minin (Eli)." />
-  <link href="../../css/bootstrap.min.css" rel="stylesheet" />
-  <link href="../../css/modern-business.css" rel="stylesheet" />
-  <link href="../../font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css" />
-</head>
-<body>
-  <nav class="navbar navbar-inverse navbar-fixed-top" role="navigation" id="main-nav"></nav>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="x-ua-compatible" content="ie=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Art Practice — eli_lab</title>
+    <meta
+      name="description"
+      content="Artistic practice and media archive of Ilya Minin (Eli)."
+    />
+    <link href="../../css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../../css/modern-business.css" rel="stylesheet" />
+    <link
+      href="../../font-awesome/css/font-awesome.min.css"
+      rel="stylesheet"
+      type="text/css"
+    />
+  </head>
+  <body>
+    <nav
+      class="navbar navbar-inverse navbar-fixed-top"
+      role="navigation"
+      id="main-nav"
+    ></nav>
 
-  <main class="container" style="margin-top: 70px;">
-    <div class="row">
-      <div class="col-lg-12">
-        <h1 class="page-header">Art Practice</h1>
-        <p>eli_lab works across multiple media rather than treating them as isolated disciplines. This section preserves the older site's material-based structure while the individual works are gradually integrated into the wider archive.</p>
+    <main class="container" style="margin-top: 70px">
+      <div class="row">
+        <div class="col-lg-12">
+          <h1 class="page-header">Art Practice</h1>
+          <p>
+            eli_lab works across multiple media rather than treating them as
+            isolated disciplines. This section preserves the older site's
+            material-based structure while the individual works are gradually
+            integrated into the wider archive.
+          </p>
+        </div>
       </div>
-    </div>
 
-    <div id="art-practice-root"></div>
-    <script type="module">
-      import { renderArtPracticeSection } from '../../js/artPracticeGallery.js';
-      const artPracticeItems = [
-        {
-          link: 'art_practice/serial_experiments_lens.html',
-          imgSrc: '../../images/Serial Experiments Lens/sel preview.png',
-          imgAlt: 'Serial Experiments Lens preview',
-          title: 'Serial Experiments Lens'
-        },
-        {
-          link: 'art_practice/graphics.html',
-          imgSrc: '../../images/Artwork/Graphics/Jewish gift/jewgift_preview.png',
-          imgAlt: 'Graphics preview',
-          title: 'Graphics'
-        },
-        {
-          link: 'art_practice/painting.html',
-          imgSrc: '../../images/Artwork/Painting/painting_preview.png',
-          imgAlt: 'Painting preview',
-          title: 'Painting'
-        },
-        {
-          link: 'art_practice/cgi.html',
-          imgSrc: '../../images/workinprogress 750x450.png',
-          imgAlt: 'CGI preview',
-          title: 'CGI / 3D'
-        },
-        {
-          link: 'art_practice/installations.html',
-          imgSrc: '../../images/Artwork/Installations/installations_preview1.png',
-          imgAlt: 'Installations preview',
-          title: 'Installations'
-        },
-        {
-          link: 'art_practice/mixed_tech.html',
-          imgSrc: '../../images/Artwork/Mixed Technique/mixed_technique_preview.png',
-          imgAlt: 'Mixed Technique preview',
-          title: 'Mixed Technique'
-        },
-        {
-          link: 'art_practice/photoseries.html',
-          imgSrc: '../../images/Photoseries/photoseries_preview.png',
-          imgAlt: 'Photoseries preview',
-          title: 'Photoseries'
-        },
-        {
-          link: 'art_practice/single_photos.html',
-          imgSrc: '../../images/Artwork/Single Photos/single_photos_preview.png',
-          imgAlt: 'Single photos preview',
-          title: 'Single Photos'
-        }
-      ];
-      renderArtPracticeSection('art-practice-root', artPracticeItems);
-    </script>
+      <div id="art-practice-root"></div>
+      <script type="module">
+        import { renderArtPracticeSection } from "../../js/artPracticeGallery.js";
+        const artPracticeItems = [
+          {
+            link: "art_practice/serial_experiments_lens.html",
+            imgSrc: "../../images/Serial Experiments Lens/sel preview.png",
+            imgAlt: "Serial Experiments Lens preview",
+            title: "Serial Experiments Lens",
+          },
+          {
+            link: "art_practice/graphics.html",
+            imgSrc:
+              "../../images/Artwork/Graphics/Jewish gift/jewgift_preview.png",
+            imgAlt: "Graphics preview",
+            title: "Graphics",
+          },
+          {
+            link: "art_practice/painting.html",
+            imgSrc: "../../images/Artwork/Painting/painting_preview.png",
+            imgAlt: "Painting preview",
+            title: "Painting",
+          },
+          {
+            link: "art_practice/cgi.html",
+            imgSrc: "../../images/workinprogress 750x450.png",
+            imgAlt: "CGI preview",
+            title: "CGI / 3D",
+          },
+          {
+            link: "art_practice/installations.html",
+            imgSrc:
+              "../../images/Artwork/Installations/installations_preview1.png",
+            imgAlt: "Installations preview",
+            title: "Installations",
+          },
+          {
+            link: "art_practice/mixed_tech.html",
+            imgSrc:
+              "../../images/Artwork/Mixed Technique/mixed_technique_preview.png",
+            imgAlt: "Mixed Technique preview",
+            title: "Mixed Technique",
+          },
+          {
+            link: "art_practice/photoseries.html",
+            imgSrc: "../../images/Photoseries/photoseries_preview.png",
+            imgAlt: "Photoseries preview",
+            title: "Photoseries",
+          },
+          {
+            link: "art_practice/single_photos.html",
+            imgSrc:
+              "../../images/Artwork/Single Photos/single_photos_preview.png",
+            imgAlt: "Single photos preview",
+            title: "Single Photos",
+          },
+        ];
+        renderArtPracticeSection("art-practice-root", artPracticeItems);
+      </script>
 
-    <hr />
-    <div class="row">
-      <div class="col-lg-12">
-        <h2 class="page-header">Practice Archive</h2>
-        <p>The categories above are inherited from the earlier site. They are being retained as archival material, while newer work will be added according to the actual medium and context of each project rather than forced into this older taxonomy.</p>
-        <p><a href="../projects/all.html">View all projects &raquo;</a> &nbsp; <a href="brief_history.html">View biography and history &raquo;</a></p>
+      <hr />
+      <div class="row">
+        <div class="col-lg-12">
+          <h2 class="page-header">Practice Archive</h2>
+          <p>
+            The categories above are inherited from the earlier site. They are
+            being retained as archival material, while newer work will be added
+            according to the actual medium and context of each project rather
+            than forced into this older taxonomy.
+          </p>
+          <p>
+            <a href="../projects/all.html">View all projects &raquo;</a> &nbsp;
+            <a href="brief_history.html">View biography and history &raquo;</a>
+          </p>
+        </div>
       </div>
-    </div>
 
-    <footer>
-      <div class="row"><div class="col-lg-12"><p>&copy; eli_lab 2026</p></div></div>
-    </footer>
-  </main>
+      <footer>
+        <div class="row">
+          <div class="col-lg-12"><p>&copy; eli_lab 2026</p></div>
+        </div>
+      </footer>
+    </main>
 
-  <script src="../../js/jquery.js"></script>
-  <script src="../../js/bootstrap.min.js"></script>
-  <script src="../../js/breadcrumb.js"></script>
-  <script src="../../js/breadcrumb-map.js"></script>
-  <script src="../../js/nav-menu.js" defer></script>
-</body>
+    <script src="../../js/jquery.js"></script>
+    <script src="../../js/bootstrap.min.js"></script>
+    <script src="../../js/breadcrumb.js"></script>
+    <script src="../../js/breadcrumb-map.js"></script>
+    <script src="../../js/nav-menu.js" defer></script>
+  </body>
 </html>

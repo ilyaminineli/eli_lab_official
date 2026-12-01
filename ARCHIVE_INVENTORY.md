@@ -11,6 +11,7 @@ The existing JavaScript components are intentional infrastructure for simplifyin
 ## Existing frontend system
 
 ### CSS
+
 - `css/bootstrap.css` — customized framework layer
 - `css/bootstrap.min.css` — active compact framework layer
 - `css/bootstrap.min copy.css` — duplicate/variant; compare before removal
@@ -18,6 +19,7 @@ The existing JavaScript components are intentional infrastructure for simplifyin
 - many historical pages also use inline/custom styles
 
 ### Reusable JavaScript
+
 - `js/projects_3.js` — reusable project grid
 - `js/projects_4.js` — project grid used by older indexes
 - `js/projects_text.js` — text project cards
@@ -37,15 +39,19 @@ The existing JavaScript components are intentional infrastructure for simplifyin
 ## Confirmed repairs / migration work
 
 ### About
+
 `html/nav/about.html` is now a current **About + archive gateway**. Its selected-work images point to actual assets in the new animation archive, and it now exposes dedicated CGI/3D and Artwork entry points.
 
 ### Art Practice
+
 `html/extra/art_practice.html` contained incorrect relative paths such as `../../html/...` from an already nested `/html/extra/` page. Those links were repaired while retaining `artPracticeGallery.js`.
 
 ### Project renderer
+
 `js/projects_3.js` remains structurally compatible with the existing layout but now accepts an optional section heading and lazy-loads project images.
 
 ### New image-backed indexes
+
 - `html/projects/cgi.html` — newly surfaced CGI / 3D archive material
 - `html/projects/artwork.html` — newly surfaced painting / graphics / installation / mixed-technique material
 - `html/projects/all.html` — expanded to expose the new archive categories
@@ -57,6 +63,7 @@ The existing JavaScript components are intentional infrastructure for simplifyin
 The image repository is substantially broader than the old project indexes. The following clusters were confirmed as material needing archive exposure or further page mapping:
 
 ### CGI / 3D
+
 - `images/CG/3D ESSENTIALS (2020-2021)/` — Towny, Gaika, Drema, Swirl, Neuron Brain and related studies
 - `images/CG/Latest/` — Bloody, Bloody 2
 - `images/CG/Dessigns/`
@@ -69,6 +76,7 @@ The image repository is substantially broader than the old project indexes. The 
 The first representative CGI records are now surfaced through `cgi.html`; the remaining clusters still need individual identification rather than being falsely assigned to projects.
 
 ### Artwork / physical practice
+
 - `images/Artwork/Graphics/Jewish gift/`
 - `images/Artwork/Installations/No Skin/`
 - `images/Artwork/Mixed Technique/`
@@ -78,7 +86,9 @@ The first representative CGI records are now surfaced through `cgi.html`; the re
 Representative entries are now surfaced through `artwork.html`. The individual works still require historical titles/dates/context before becoming definitive records.
 
 ### Animation
+
 The new image material includes substantial documentation for:
+
 - `Tetopocalypsis (1–10).png`
 - `Tetopocalypsis_additional (1–6).png`
 - `the_last_day_of_KT` JPG/PNG sequence
@@ -88,13 +98,16 @@ The new image material includes substantial documentation for:
 The animation index now uses representative real images for the latter two works. Tetopocalypsis is still an identifiable image cluster without a verified project record and should be investigated next.
 
 ### Collaborations / performance
+
 These image clusters contain additional documentation but should remain tied to their existing collaboration/performance taxonomy until individual records are checked:
+
 - `images/Collaborations/`
 - `images/Performances/`
 
 ## Works currently confirmed
 
 ### Animation
+
 - EWP Project — 2019–2023
 - Daly Syndrome — in development
 - Get Hit Below — existing page requires verification
@@ -105,6 +118,7 @@ These image clusters contain additional documentation but should remain tied to 
 - Tetopocalypsis — image archive present; project metadata/page still to be verified
 
 ### Audio / sound
+
 - Geztålt
 - eli
 - Tanerlach
@@ -112,9 +126,11 @@ These image clusters contain additional documentation but should remain tied to 
 - しあわせがこわい — feat. 友人 / Eugene
 
 ### Interactive
+
 - Belial
 
 ### Games
+
 - Desolation Odissey
 - Elysium
 - Metaliminal
@@ -123,6 +139,7 @@ These image clusters contain additional documentation but should remain tied to 
 - Sleepdom
 
 ### Art Practice / older material
+
 - Serial Experiments Lens
 - Graphics
 - Painting
@@ -136,6 +153,7 @@ These image clusters contain additional documentation but should remain tied to 
 - Bonza / CG design material
 
 ### Collaborations
+
 Existing records include Anna Mikhaylova, Asya Melnikova, Blikk, Dynakyris, E6, Georgiy Orlov Davydovsky, Igor Yanovsky, Julia Baranyuk, Marysia Izdebska, Nipagana, Oleg Makarov, Romaner, Sasha E__B and additional records requiring enumeration.
 
 ## Historical source

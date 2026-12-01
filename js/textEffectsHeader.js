@@ -1,5 +1,7 @@
 // textEffectsHeader.js
-export function injectTextEffectsHeader(targetSelector = '#text-effects-header') {
+export function injectTextEffectsHeader(
+  targetSelector = "#text-effects-header",
+) {
   const container = document.querySelector(targetSelector);
   if (!container) return;
 

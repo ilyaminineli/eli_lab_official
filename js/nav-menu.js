@@ -52,7 +52,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   const links = navContainer.querySelectorAll("a[href]");
-  links.forEach(link => {
+  links.forEach((link) => {
     let href = link.getAttribute("href").trim();
     if (href === "#" || href === "") return;
 

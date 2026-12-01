@@ -10,18 +10,25 @@ function createHistoryBlocks(blocksData, containerId) {
   if (!container) return;
 
   // Clear container first (optional)
-  container.innerHTML = '';
+  container.innerHTML = "";
 
   // Add header only once
-  const headerRow = document.createElement('div');
-  headerRow.className = 'row';
+  const headerRow = document.createElement("div");
+  headerRow.className = "row";
   headerRow.innerHTML = `<div class="col-lg-12"><h1 class="page-header">Development history</h1></div>`;
   container.appendChild(headerRow);
 
   // Helper to create a block row
-  function createBlock({ iconClass, linkUrl, imgSrc, imgAlt, headingText, paragraphs }) {
-    const row = document.createElement('div');
-    row.className = 'row';
+  function createBlock({
+    iconClass,
+    linkUrl,
+    imgSrc,
+    imgAlt,
+    headingText,
+    paragraphs,
+  }) {
+    const row = document.createElement("div");
+    row.className = "row";
     row.innerHTML = `
         <div class="col-md-1 text-center">
           <p><i class="fa ${iconClass} fa-4x"></i></p><p></p>
@@ -31,7 +38,7 @@ function createHistoryBlocks(blocksData, containerId) {
         </div>
         <div class="col-md-6">
           <h3><a href="${linkUrl}">${headingText}</a></h3>
-          ${paragraphs.map(p => `<p style="text-align: justify;">${p}</p>`).join('')}
+          ${paragraphs.map((p) => `<p style="text-align: justify;">${p}</p>`).join("")}
         </div>
       `;
     return row;
@@ -40,7 +47,7 @@ function createHistoryBlocks(blocksData, containerId) {
   blocksData.forEach((block, idx) => {
     container.appendChild(createBlock(block));
     if (idx !== blocksData.length - 1) {
-      container.appendChild(document.createElement('hr'));
+      container.appendChild(document.createElement("hr"));
     }
   });
 }

@@ -1,37 +1,178 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" class="no-js">
-<head>
-  <meta charset="utf-8" /><meta http-equiv="x-ua-compatible" content="ie=edge" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About — Ilya Minin (Eli) | eli_lab</title>
-  <meta name="description" content="About Ilya Minin (Eli), digital and multimedia artist, and the eli_lab archive." />
-  <link href="../../css/bootstrap.min.css" rel="stylesheet" /><link href="../../css/modern-business.css" rel="stylesheet" /><link href="../../font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css" />
-  <style>.about-copy p{ text-align:justify; line-height:1.6 }.archive-note{color:#777;font-size:.95em}.project-caption p{margin-bottom:0}</style>
-</head>
-<body><nav class="navbar navbar-inverse navbar-fixed-top" role="navigation" id="main-nav"></nav>
-<main class="container" style="margin-top:70px"><div class="row"><div class="col-lg-12"><h1 class="page-header">About</h1></div></div>
-<section class="row about-copy"><div class="col-md-7"><h2>Ilya Minin (Eli)</h2>
-<p>Ilya Minin (Eli) is a digital and multimedia artist working across CGI and 3D, experimental animation, video art, sound art, electronic and experimental music, UTAU and vocal synthesis, interactive media, games, performance and audiovisual work.</p>
-<p>The practice moves between constructed images, synthetic voices, digital environments, sound and physical experience. Digital tools are treated not only as production technologies, but also as material through which questions of identity, memory, mediation, embodiment, culture and the digital uncanny can be examined.</p>
-<p>eli_lab brings together current work and an older body of experiments, collaborations and documentation. The archive therefore includes finished artworks alongside unfinished projects, technical experiments, performances, exhibitions and earlier material that helps trace the development of the practice.</p>
-<p><a href="../extra/art_practice.html">Explore the artistic practice &raquo;</a></p><p><a href="../extra/brief_history.html">Read the extended biography and historical record &raquo;</a></p>
-<p class="archive-note">Older works may appear under the historical ELIAS ADAMS identity. These records are retained as part of the archive and are not treated as a separate current artist identity.</p></div>
-<div class="col-md-5"><img src="../../images/profile.png" alt="Portrait of Ilya Minin (Eli)" class="img-responsive" /></div></section>
-<hr />
-<section class="row"><div class="col-lg-12"><h2 class="page-header">Selected Works</h2><p>Selected works from different periods of the archive. The complete project index contains additional animation, sound, CGI, artwork, interactive, game, collaboration and experimental material.</p></div></section>
-<div id="aboutProjects" class="portfolio-section"></div>
-<script type="module">import { createPortfolio } from '../../js/projects_3.js';document.addEventListener('DOMContentLoaded',()=>{createPortfolio([
-{link:'../projects/animation/ewp_project.html',imgSrc:'../../images/EWP Project/ewp_scr_2_preview.png',alt:'EWP Project'},
-{link:'../projects/audio/geztalt.html',imgSrc:'../../images/Geztalt/geztalt_scr_2_preview.png',alt:'Geztålt'},
-{link:'../projects/interactive/belial.html',imgSrc:'../../images/Belial/belial_soft_preview.png',alt:'Belial'},
-{link:'../projects/games/outsider.html',imgSrc:'../../images/Games/outsider_preview_2.png',alt:'Outsider'},
-{link:'../projects/animation/the_last_day_of_kasane_teto.html',imgSrc:'../../images/Animation/the_last_day_of_KT (1).jpg',alt:'The Last Day of Kasane Teto'},
-{link:'../projects/animation/triple_baka_by_ilya_minin_(eli).html',imgSrc:'../../images/Animation/triple_baka_screens (1).jpg',alt:'Triple Baka'}
-],'aboutProjects')});</script>
-<section class="row" style="margin-top:30px"><div class="col-lg-12"><h2 class="page-header">Explore the Archive</h2></div>
-<div class="col-md-3"><h3><a href="../projects/all.html">Projects</a></h3><p>Browse the project taxonomy and individual work records.</p></div>
-<div class="col-md-3"><h3><a href="../projects/cgi.html">CGI / 3D</a></h3><p>Computer-generated imagery, design and older 3D studies.</p></div>
-<div class="col-md-3"><h3><a href="../projects/artwork.html">Artwork</a></h3><p>Painting, graphics, installations, photography and mixed techniques.</p></div>
-<div class="col-md-3"><h3><a href="../extra/brief_history.html">History</a></h3><p>Biography, exhibitions, performances, live events and older archival material.</p></div></section>
-<footer><div class="row"><div class="col-lg-12"><p>&copy; eli_lab 2026</p></div></div></footer></main>
-<script src="../../js/jquery.js"></script><script src="../../js/bootstrap.min.js"></script><script src="../../js/nav-menu.js" defer></script>
-</body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="x-ua-compatible" content="ie=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About — Ilya Minin (Eli) | eli_lab</title>
+    <meta
+      name="description"
+      content="About Ilya Minin (Eli), digital and multimedia artist, and the eli_lab archive."
+    />
+    <link href="../../css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../../css/modern-business.css" rel="stylesheet" />
+    <link
+      href="../../font-awesome/css/font-awesome.min.css"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <style>
+      .about-copy p {
+        text-align: justify;
+        line-height: 1.6;
+      }
+      .archive-note {
+        color: #777;
+        font-size: 0.95em;
+      }
+      .project-caption p {
+        margin-bottom: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <nav
+      class="navbar navbar-inverse navbar-fixed-top"
+      role="navigation"
+      id="main-nav"
+    ></nav>
+    <main class="container" style="margin-top: 70px">
+      <div class="row">
+        <div class="col-lg-12"><h1 class="page-header">About</h1></div>
+      </div>
+      <section class="row about-copy">
+        <div class="col-md-7">
+          <h2>Ilya Minin (Eli)</h2>
+          <p>
+            Ilya Minin (Eli) is a digital and multimedia artist working across
+            CGI and 3D, experimental animation, video art, sound art, electronic
+            and experimental music, UTAU and vocal synthesis, interactive media,
+            games, performance and audiovisual work.
+          </p>
+          <p>
+            The practice moves between constructed images, synthetic voices,
+            digital environments, sound and physical experience. Digital tools
+            are treated not only as production technologies, but also as
+            material through which questions of identity, memory, mediation,
+            embodiment, culture and the digital uncanny can be examined.
+          </p>
+          <p>
+            eli_lab brings together current work and an older body of
+            experiments, collaborations and documentation. The archive therefore
+            includes finished artworks alongside unfinished projects, technical
+            experiments, performances, exhibitions and earlier material that
+            helps trace the development of the practice.
+          </p>
+          <p>
+            <a href="../extra/art_practice.html"
+              >Explore the artistic practice &raquo;</a
+            >
+          </p>
+          <p>
+            <a href="../extra/brief_history.html"
+              >Read the extended biography and historical record &raquo;</a
+            >
+          </p>
+          <p class="archive-note">
+            Older works may appear under the historical ELIAS ADAMS identity.
+            These records are retained as part of the archive and are not
+            treated as a separate current artist identity.
+          </p>
+        </div>
+        <div class="col-md-5">
+          <img
+            src="../../images/profile.png"
+            alt="Portrait of Ilya Minin (Eli)"
+            class="img-responsive"
+          />
+        </div>
+      </section>
+      <hr />
+      <section class="row">
+        <div class="col-lg-12">
+          <h2 class="page-header">Selected Works</h2>
+          <p>
+            Selected works from different periods of the archive. The complete
+            project index contains additional animation, sound, CGI, artwork,
+            interactive, game, collaboration and experimental material.
+          </p>
+        </div>
+      </section>
+      <div id="aboutProjects" class="portfolio-section"></div>
+      <script type="module">
+        import { createPortfolio } from "../../js/projects_3.js";
+        document.addEventListener("DOMContentLoaded", () => {
+          createPortfolio(
+            [
+              {
+                link: "../projects/animation/ewp_project.html",
+                imgSrc: "../../images/EWP Project/ewp_scr_2_preview.png",
+                alt: "EWP Project",
+              },
+              {
+                link: "../projects/audio/geztalt.html",
+                imgSrc: "../../images/Geztalt/geztalt_scr_2_preview.png",
+                alt: "Geztålt",
+              },
+              {
+                link: "../projects/interactive/belial.html",
+                imgSrc: "../../images/Belial/belial_soft_preview.png",
+                alt: "Belial",
+              },
+              {
+                link: "../projects/games/outsider.html",
+                imgSrc: "../../images/Games/outsider_preview_2.png",
+                alt: "Outsider",
+              },
+              {
+                link: "../projects/animation/the_last_day_of_kasane_teto.html",
+                imgSrc: "../../images/Animation/the_last_day_of_KT (1).jpg",
+                alt: "The Last Day of Kasane Teto",
+              },
+              {
+                link: "../projects/animation/triple_baka_by_ilya_minin_(eli).html",
+                imgSrc: "../../images/Animation/triple_baka_screens (1).jpg",
+                alt: "Triple Baka",
+              },
+            ],
+            "aboutProjects",
+          );
+        });
+      </script>
+      <section class="row" style="margin-top: 30px">
+        <div class="col-lg-12">
+          <h2 class="page-header">Explore the Archive</h2>
+        </div>
+        <div class="col-md-3">
+          <h3><a href="../projects/all.html">Projects</a></h3>
+          <p>Browse the project taxonomy and individual work records.</p>
+        </div>
+        <div class="col-md-3">
+          <h3><a href="../projects/cgi.html">CGI / 3D</a></h3>
+          <p>Computer-generated imagery, design and older 3D studies.</p>
+        </div>
+        <div class="col-md-3">
+          <h3><a href="../projects/artwork.html">Artwork</a></h3>
+          <p>
+            Painting, graphics, installations, photography and mixed techniques.
+          </p>
+        </div>
+        <div class="col-md-3">
+          <h3><a href="../extra/brief_history.html">History</a></h3>
+          <p>
+            Biography, exhibitions, performances, live events and older archival
+            material.
+          </p>
+        </div>
+      </section>
+      <footer>
+        <div class="row">
+          <div class="col-lg-12"><p>&copy; eli_lab 2026</p></div>
+        </div>
+      </footer>
+    </main>
+    <script src="../../js/jquery.js"></script>
+    <script src="../../js/bootstrap.min.js"></script>
+    <script src="../../js/nav-menu.js" defer></script>
+  </body>
+</html>

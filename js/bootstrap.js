@@ -11,7 +11,7 @@ if (typeof jQuery === "undefined") {
     version[0] > 3
   ) {
     throw new Error(
-      "Bootstrap's JavaScript requires jQuery version 1.9.1 or higher, but lower than version 4"
+      "Bootstrap's JavaScript requires jQuery version 1.9.1 or higher, but lower than version 4",
     );
   }
 })(jQuery);
@@ -134,8 +134,8 @@ if (typeof jQuery === "undefined") {
 
     $.support.transition && $parent.hasClass("fade")
       ? $parent
-        .one("bsTransitionEnd", removeElement)
-        .emulateTransitionEnd(Alert.TRANSITION_DURATION)
+          .one("bsTransitionEnd", removeElement)
+          .emulateTransitionEnd(Alert.TRANSITION_DURATION)
       : removeElement();
   };
 
@@ -220,7 +220,7 @@ if (typeof jQuery === "undefined") {
           $el.removeClass(d).removeAttr(d).prop(d, false);
         }
       }, this),
-      0
+      0,
     );
   };
 
@@ -276,8 +276,7 @@ if (typeof jQuery === "undefined") {
     return this;
   };
 
-
-  import { inject } from "@vercel/analytics"
+  import { inject } from "@vercel/analytics";
 
   // BUTTON DATA-API
   // ===============
@@ -301,7 +300,7 @@ if (typeof jQuery === "undefined") {
         $(e.target)
           .closest(".btn")
           .toggleClass("focus", /^focus(in)?$/.test(e.type));
-      }
+      },
     );
 })(jQuery);
 
@@ -375,7 +374,7 @@ if (typeof jQuery === "undefined") {
       !this.paused &&
       (this.interval = setInterval(
         $.proxy(this.next, this),
-        this.options.interval
+        this.options.interval,
       ));
 
     return this;
@@ -400,7 +399,7 @@ if (typeof jQuery === "undefined") {
   Carousel.prototype.to = function (pos) {
     var that = this;
     var activeIndex = this.getItemIndex(
-      (this.$active = this.$element.find(".item.active"))
+      (this.$active = this.$element.find(".item.active")),
     );
 
     if (pos > this.$items.length - 1 || pos < 0) return;
@@ -461,7 +460,7 @@ if (typeof jQuery === "undefined") {
     if (this.$indicators.length) {
       this.$indicators.find(".active").removeClass("active");
       var $nextIndicator = $(
-        this.$indicators.children()[this.getItemIndex($next)]
+        this.$indicators.children()[this.getItemIndex($next)],
       );
       $nextIndicator && $nextIndicator.addClass("active");
     }
@@ -508,7 +507,7 @@ if (typeof jQuery === "undefined") {
         {},
         Carousel.DEFAULTS,
         $this.data(),
-        typeof option == "object" && option
+        typeof option == "object" && option,
       );
       var action = typeof option == "string" ? option : options.slide;
 
@@ -541,7 +540,7 @@ if (typeof jQuery === "undefined") {
     var $this = $(this);
     var $target = $(
       $this.attr("data-target") ||
-      ((href = $this.attr("href")) && href.replace(/.*(?=#[^\s]+$)/, ""))
+        ((href = $this.attr("href")) && href.replace(/.*(?=#[^\s]+$)/, "")),
     ); // strip for ie7
     if (!$target.hasClass("carousel")) return;
     var options = $.extend({}, $target.data(), $this.data());
@@ -590,11 +589,11 @@ if (typeof jQuery === "undefined") {
     this.options = $.extend({}, Collapse.DEFAULTS, options);
     this.$trigger = $(
       '[data-toggle="collapse"][href="#' +
-      element.id +
-      '"],' +
-      '[data-toggle="collapse"][data-target="#' +
-      element.id +
-      '"]'
+        element.id +
+        '"],' +
+        '[data-toggle="collapse"][data-target="#' +
+        element.id +
+        '"]',
     );
     this.transitioning = null;
 
@@ -647,7 +646,7 @@ if (typeof jQuery === "undefined") {
     this.$element
       .removeClass("collapse")
       .addClass("collapsing")
-    [dimension](0)
+      [dimension](0)
       .attr("aria-expanded", true);
 
     this.$trigger.removeClass("collapsed").attr("aria-expanded", true);
@@ -658,7 +657,7 @@ if (typeof jQuery === "undefined") {
       this.$element
         .removeClass("collapsing")
         .addClass("collapse in")
-      [dimension]("");
+        [dimension]("");
       this.transitioning = 0;
       this.$element.trigger("shown.bs.collapse");
     };
@@ -670,7 +669,7 @@ if (typeof jQuery === "undefined") {
     this.$element
       .one("bsTransitionEnd", $.proxy(complete, this))
       .emulateTransitionEnd(Collapse.TRANSITION_DURATION)
-    [dimension](this.$element[0][scrollSize]);
+      [dimension](this.$element[0][scrollSize]);
   };
 
   Collapse.prototype.hide = function () {
@@ -715,16 +714,16 @@ if (typeof jQuery === "undefined") {
   Collapse.prototype.getParent = function () {
     return $(this.options.parent)
       .find(
-        '[data-toggle="collapse"][data-parent="' + this.options.parent + '"]'
+        '[data-toggle="collapse"][data-parent="' + this.options.parent + '"]',
       )
       .each(
         $.proxy(function (i, element) {
           var $element = $(element);
           this.addAriaAndCollapsedClass(
             getTargetFromTrigger($element),
-            $element
+            $element,
           );
-        }, this)
+        }, this),
       )
       .end();
   };
@@ -756,7 +755,7 @@ if (typeof jQuery === "undefined") {
         {},
         Collapse.DEFAULTS,
         $this.data(),
-        typeof option == "object" && option
+        typeof option == "object" && option,
       );
 
       if (!data && options.toggle && /show|hide/.test(option))
@@ -796,7 +795,7 @@ if (typeof jQuery === "undefined") {
       var option = data ? "toggle" : $this.data();
 
       Plugin.call($target, option);
-    }
+    },
   );
 })(jQuery);
 
@@ -983,7 +982,7 @@ if (typeof jQuery === "undefined") {
     .on(
       "keydown.bs.dropdown.data-api",
       ".dropdown-menu",
-      Dropdown.prototype.keydown
+      Dropdown.prototype.keydown,
     );
 })(jQuery);
 
@@ -1017,7 +1016,7 @@ if (typeof jQuery === "undefined") {
         this.options.remote,
         $.proxy(function () {
           this.$element.trigger("loaded.bs.modal");
-        }, this)
+        }, this),
       );
     }
   };
@@ -1059,7 +1058,7 @@ if (typeof jQuery === "undefined") {
     this.$element.on(
       "click.dismiss.bs.modal",
       '[data-dismiss="modal"]',
-      $.proxy(this.hide, this)
+      $.proxy(this.hide, this),
     );
 
     this.$dialog.on("mousedown.dismiss.bs.modal", function () {
@@ -1093,10 +1092,10 @@ if (typeof jQuery === "undefined") {
 
       transition
         ? that.$dialog // wait for modal to slide in
-          .one("bsTransitionEnd", function () {
-            that.$element.trigger("focus").trigger(e);
-          })
-          .emulateTransitionEnd(Modal.TRANSITION_DURATION)
+            .one("bsTransitionEnd", function () {
+              that.$element.trigger("focus").trigger(e);
+            })
+            .emulateTransitionEnd(Modal.TRANSITION_DURATION)
         : that.$element.trigger("focus").trigger(e);
     });
   };
@@ -1126,8 +1125,8 @@ if (typeof jQuery === "undefined") {
 
     $.support.transition && this.$element.hasClass("fade")
       ? this.$element
-        .one("bsTransitionEnd", $.proxy(this.hideModal, this))
-        .emulateTransitionEnd(Modal.TRANSITION_DURATION)
+          .one("bsTransitionEnd", $.proxy(this.hideModal, this))
+          .emulateTransitionEnd(Modal.TRANSITION_DURATION)
       : this.hideModal();
   };
 
@@ -1144,7 +1143,7 @@ if (typeof jQuery === "undefined") {
           ) {
             this.$element.trigger("focus");
           }
-        }, this)
+        }, this),
       );
   };
 
@@ -1154,7 +1153,7 @@ if (typeof jQuery === "undefined") {
         "keydown.dismiss.bs.modal",
         $.proxy(function (e) {
           e.which == 27 && this.hide();
-        }, this)
+        }, this),
       );
     } else if (!this.isShown) {
       this.$element.off("keydown.dismiss.bs.modal");
@@ -1207,7 +1206,7 @@ if (typeof jQuery === "undefined") {
           this.options.backdrop == "static"
             ? this.$element[0].focus()
             : this.hide();
-        }, this)
+        }, this),
       );
 
       if (doAnimate) this.$backdrop[0].offsetWidth; // force reflow
@@ -1218,8 +1217,8 @@ if (typeof jQuery === "undefined") {
 
       doAnimate
         ? this.$backdrop
-          .one("bsTransitionEnd", callback)
-          .emulateTransitionEnd(Modal.BACKDROP_TRANSITION_DURATION)
+            .one("bsTransitionEnd", callback)
+            .emulateTransitionEnd(Modal.BACKDROP_TRANSITION_DURATION)
         : callback();
     } else if (!this.isShown && this.$backdrop) {
       this.$backdrop.removeClass("in");
@@ -1230,8 +1229,8 @@ if (typeof jQuery === "undefined") {
       };
       $.support.transition && this.$element.hasClass("fade")
         ? this.$backdrop
-          .one("bsTransitionEnd", callbackRemove)
-          .emulateTransitionEnd(Modal.BACKDROP_TRANSITION_DURATION)
+            .one("bsTransitionEnd", callbackRemove)
+            .emulateTransitionEnd(Modal.BACKDROP_TRANSITION_DURATION)
         : callbackRemove();
     } else if (callback) {
       callback();
@@ -1312,7 +1311,7 @@ if (typeof jQuery === "undefined") {
         {},
         Modal.DEFAULTS,
         $this.data(),
-        typeof option == "object" && option
+        typeof option == "object" && option,
       );
 
       if (!data) $this.data("bs.modal", (data = new Modal(this, options)));
@@ -1345,17 +1344,17 @@ if (typeof jQuery === "undefined") {
       var href = $this.attr("href");
       var $target = $(
         $this.attr("data-target") ||
-        (href && href.replace(/.*(?=#[^\s]+$)/, ""))
+          (href && href.replace(/.*(?=#[^\s]+$)/, "")),
       ); // strip for ie7
       var option = $target.data("bs.modal")
         ? "toggle"
         : $.extend(
-          {
-            remote: !/#/.test(href) && href,
-          },
-          $target.data(),
-          $this.data()
-        );
+            {
+              remote: !/#/.test(href) && href,
+            },
+            $target.data(),
+            $this.data(),
+          );
 
       if ($this.is("a")) e.preventDefault();
 
@@ -1366,7 +1365,7 @@ if (typeof jQuery === "undefined") {
         });
       });
       Plugin.call($target, option, this);
-    }
+    },
   );
 })(jQuery);
 
@@ -1428,7 +1427,7 @@ if (typeof jQuery === "undefined") {
       $(
         $.isFunction(this.options.viewport)
           ? this.options.viewport.call(this, this.$element)
-          : this.options.viewport.selector || this.options.viewport
+          : this.options.viewport.selector || this.options.viewport,
       );
     this.inState = {
       click: false,
@@ -1442,8 +1441,8 @@ if (typeof jQuery === "undefined") {
     ) {
       throw new Error(
         "`selector` option must be specified when initializing " +
-        this.type +
-        " on the window.document object!"
+          this.type +
+          " on the window.document object!",
       );
     }
 
@@ -1456,7 +1455,7 @@ if (typeof jQuery === "undefined") {
         this.$element.on(
           "click." + this.type,
           this.options.selector,
-          $.proxy(this.toggle, this)
+          $.proxy(this.toggle, this),
         );
       } else if (trigger != "manual") {
         var eventIn = trigger == "hover" ? "mouseenter" : "focusin";
@@ -1465,21 +1464,21 @@ if (typeof jQuery === "undefined") {
         this.$element.on(
           eventIn + "." + this.type,
           this.options.selector,
-          $.proxy(this.enter, this)
+          $.proxy(this.enter, this),
         );
         this.$element.on(
           eventOut + "." + this.type,
           this.options.selector,
-          $.proxy(this.leave, this)
+          $.proxy(this.leave, this),
         );
       }
     }
 
     this.options.selector
       ? (this._options = $.extend({}, this.options, {
-        trigger: "manual",
-        selector: "",
-      }))
+          trigger: "manual",
+          selector: "",
+        }))
       : this.fixTitle();
   };
 
@@ -1587,7 +1586,7 @@ if (typeof jQuery === "undefined") {
 
       var inDom = $.contains(
         this.$element[0].ownerDocument.documentElement,
-        this.$element[0]
+        this.$element[0],
       );
       if (e.isDefaultPrevented() || !inDom) return;
       var that = this;
@@ -1636,14 +1635,15 @@ if (typeof jQuery === "undefined") {
 
         placement =
           placement == "bottom" &&
-            pos.bottom + actualHeight > viewportDim.bottom
+          pos.bottom + actualHeight > viewportDim.bottom
             ? "top"
             : placement == "top" && pos.top - actualHeight < viewportDim.top
               ? "bottom"
               : placement == "right" &&
-                pos.right + actualWidth > viewportDim.width
+                  pos.right + actualWidth > viewportDim.width
                 ? "left"
-                : placement == "left" && pos.left - actualWidth < viewportDim.left
+                : placement == "left" &&
+                    pos.left - actualWidth < viewportDim.left
                   ? "right"
                   : placement;
 
@@ -1654,7 +1654,7 @@ if (typeof jQuery === "undefined") {
         placement,
         pos,
         actualWidth,
-        actualHeight
+        actualHeight,
       );
 
       this.applyPlacement(calculatedOffset, placement);
@@ -1669,8 +1669,8 @@ if (typeof jQuery === "undefined") {
 
       $.support.transition && this.$tip.hasClass("fade")
         ? $tip
-          .one("bsTransitionEnd", complete)
-          .emulateTransitionEnd(Tooltip.TRANSITION_DURATION)
+            .one("bsTransitionEnd", complete)
+            .emulateTransitionEnd(Tooltip.TRANSITION_DURATION)
         : complete();
     }
   };
@@ -1704,9 +1704,9 @@ if (typeof jQuery === "undefined") {
             });
           },
         },
-        offset
+        offset,
       ),
-      0
+      0,
     );
 
     $tip.addClass("in");
@@ -1723,7 +1723,7 @@ if (typeof jQuery === "undefined") {
       placement,
       offset,
       actualWidth,
-      actualHeight
+      actualHeight,
     );
 
     if (delta.left) offset.left += delta.left;
@@ -1777,8 +1777,8 @@ if (typeof jQuery === "undefined") {
 
     $.support.transition && $tip.hasClass("fade")
       ? $tip
-        .one("bsTransitionEnd", complete)
-        .emulateTransitionEnd(Tooltip.TRANSITION_DURATION)
+          .one("bsTransitionEnd", complete)
+          .emulateTransitionEnd(Tooltip.TRANSITION_DURATION)
       : complete();
 
     this.hoverState = null;
@@ -1816,9 +1816,9 @@ if (typeof jQuery === "undefined") {
     // See https://github.com/twbs/bootstrap/issues/20280
     var elOffset = isBody
       ? {
-        top: 0,
-        left: 0,
-      }
+          top: 0,
+          left: 0,
+        }
       : isSvg
         ? null
         : $element.offset();
@@ -1829,9 +1829,9 @@ if (typeof jQuery === "undefined") {
     };
     var outerDims = isBody
       ? {
-        width: $(window).width(),
-        height: $(window).height(),
-      }
+          width: $(window).width(),
+          height: $(window).height(),
+        }
       : null;
 
     return $.extend({}, elRect, scroll, outerDims, elOffset);
@@ -1841,34 +1841,34 @@ if (typeof jQuery === "undefined") {
     placement,
     pos,
     actualWidth,
-    actualHeight
+    actualHeight,
   ) {
     return placement == "bottom"
       ? {
-        top: pos.top + pos.height,
-        left: pos.left + pos.width / 2 - actualWidth / 2,
-      }
-      : placement == "top"
-        ? {
-          top: pos.top - actualHeight,
+          top: pos.top + pos.height,
           left: pos.left + pos.width / 2 - actualWidth / 2,
         }
+      : placement == "top"
+        ? {
+            top: pos.top - actualHeight,
+            left: pos.left + pos.width / 2 - actualWidth / 2,
+          }
         : placement == "left"
           ? {
-            top: pos.top + pos.height / 2 - actualHeight / 2,
-            left: pos.left - actualWidth,
-          }
+              top: pos.top + pos.height / 2 - actualHeight / 2,
+              left: pos.left - actualWidth,
+            }
           : /* placement == 'right' */ {
-            top: pos.top + pos.height / 2 - actualHeight / 2,
-            left: pos.left + pos.width,
-          };
+              top: pos.top + pos.height / 2 - actualHeight / 2,
+              left: pos.left + pos.width,
+            };
   };
 
   Tooltip.prototype.getViewportAdjustedDelta = function (
     placement,
     pos,
     actualWidth,
-    actualHeight
+    actualHeight,
   ) {
     var delta = {
       top: 0,
@@ -1935,7 +1935,7 @@ if (typeof jQuery === "undefined") {
       if (this.$tip.length != 1) {
         throw new Error(
           this.type +
-          " `template` option must consist of exactly 1 top-level element!"
+            " `template` option must consist of exactly 1 top-level element!",
         );
       }
     }
@@ -2073,13 +2073,13 @@ if (typeof jQuery === "undefined") {
       .children()
       .detach()
       .end() // we use append for html objects to maintain js events
-    [
-      this.options.html
-        ? typeof content == "string"
-          ? "html"
-          : "append"
-        : "text"
-    ](content);
+      [
+        this.options.html
+          ? typeof content == "string"
+            ? "html"
+            : "append"
+          : "text"
+      ](content);
 
     $tip.removeClass("fade top bottom left right in");
 
@@ -2175,7 +2175,7 @@ if (typeof jQuery === "undefined") {
       this.$scrollElement[0].scrollHeight ||
       Math.max(
         this.$body[0].scrollHeight,
-        document.documentElement.scrollHeight
+        document.documentElement.scrollHeight,
       )
     );
   };
@@ -2429,8 +2429,8 @@ if (typeof jQuery === "undefined") {
 
     $active.length && transition
       ? $active
-        .one("bsTransitionEnd", next)
-        .emulateTransitionEnd(Tab.TRANSITION_DURATION)
+          .one("bsTransitionEnd", next)
+          .emulateTransitionEnd(Tab.TRANSITION_DURATION)
       : next();
 
     $active.removeClass("in");
@@ -2496,7 +2496,7 @@ if (typeof jQuery === "undefined") {
       .on("scroll.bs.affix.data-api", $.proxy(this.checkPosition, this))
       .on(
         "click.bs.affix.data-api",
-        $.proxy(this.checkPositionWithEventLoop, this)
+        $.proxy(this.checkPositionWithEventLoop, this),
       );
 
     this.$element = $(element);
@@ -2520,7 +2520,7 @@ if (typeof jQuery === "undefined") {
     scrollHeight,
     height,
     offsetTop,
-    offsetBottom
+    offsetBottom,
   ) {
     var scrollTop = this.$target.scrollTop();
     var position = this.$element.offset();
@@ -2572,7 +2572,7 @@ if (typeof jQuery === "undefined") {
     var offsetBottom = offset.bottom;
     var scrollHeight = Math.max(
       $(document).height(),
-      $(document.body).height()
+      $(document.body).height(),
     );
 
     if (typeof offset != "object") offsetBottom = offsetTop = offset;

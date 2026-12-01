@@ -4,7 +4,8 @@ const breadcrumbMap = {
 
   // CGI
   "extra/art_practice/cgi": "cgi.html",
-  "extra/art_practice/cgi/semi_spatial_apartment": "semi_spatial_apartment.html",
+  "extra/art_practice/cgi/semi_spatial_apartment":
+    "semi_spatial_apartment.html",
   "extra/art_practice/cgi/essentials": "essentials.html",
 
   // Installations
@@ -31,7 +32,6 @@ const breadcrumbMap = {
   "extra/live_events": "live_events.html",
   "extra/live_events/la1": "la1.html",
 
-
   // Performances
   "extra/performances": "performances.html",
   "extra/performances/meatpacking_biennale": "meatpacking_biennale.html",
@@ -48,7 +48,6 @@ const breadcrumbMap = {
   // Performances
   "extra/performances": "performances.html",
 
-
   // Videoart
   "extra/videoart": "videoart.html",
 
@@ -57,23 +56,24 @@ const breadcrumbMap = {
   "nav/contact": "contact.html",
 
   // Projects
-  "projects": "all.html",
+  projects: "all.html",
   "projects/animation": "animation.html",
   "projects/animation/daly_syndrome": "daly_syndrome.html",
-  "projects/animation/the_last_day_of_kasane_teto": "the_last_day_of_kasane_teto.html",
+  "projects/animation/the_last_day_of_kasane_teto":
+    "the_last_day_of_kasane_teto.html",
   "projects/animation/get_hit_below": "get_hit_below.html",
-  "projects/animation/triple_baka_by_ilya_minin_(eli)": "triple_baka_by_ilya_minin_(eli).html",
-
+  "projects/animation/triple_baka_by_ilya_minin_(eli)":
+    "triple_baka_by_ilya_minin_(eli).html",
 
   // Audio
   "projects/audio": "audio.html",
-  "projects/audio/eli/epeorgaanistenrakenteidekierratys": "epeorgaanistenrakenteidekierratys.html",
+  "projects/audio/eli/epeorgaanistenrakenteidekierratys":
+    "epeorgaanistenrakenteidekierratys.html",
   "projects/audio/eli/lab_anouncement_3.html": "lab_anouncement_3.html",
   "projects/audio/geztalt": "gez_interview.html",
   "projects/audio/tanerlach": "tanerlach.html",
   "projects/audio/eli": "eli.html",
   "projects/audio/geztalt": "geztalt.html",
-
 
   // Collaborations
   "projects/collaborations": "collaborations.html",
@@ -82,7 +82,8 @@ const breadcrumbMap = {
   "projects/collaborations/e6/zadek": "zadek.html",
   "projects/collaborations/anna_mikhaylova": "anna_mikhaylova.html",
   "projects/collaborations/asya_melnikova": "asya_melnikova.html",
-  "projects/collaborations/georgiy_orlov_davydovsky": "georgiy_orlov_davydovsky.html",
+  "projects/collaborations/georgiy_orlov_davydovsky":
+    "georgiy_orlov_davydovsky.html",
   "projects/collaborations/igor_yanovsky": "igor_yanovsky.html",
   "projects/collaborations/julia_baranyuk": "julia_baranyuk.html",
   "projects/collaborations/marysia_izdebska": "marysia_izdebska.html",
@@ -93,7 +94,6 @@ const breadcrumbMap = {
   "projects/collaborations/dynakyris": "dynakyris.html",
   "projects/collaborations/varvara_kuleshova": "varvara_kuleshova.html",
 
-
   // Games
   "projects/games": "games.html",
   "projects/games/desolation_odissey": "desolation_odissey.html",
@@ -103,11 +103,10 @@ const breadcrumbMap = {
   "projects/games/outsider": "outsider.html",
   "projects/games/sleepdom": "sleepdom.html",
 
-
   // Interactive
   "projects/interactive": "interactive.html",
   "projects/interactive/belial": "belial.html",
 
   // Work in Progress
-  "workinprogress": "workinprogress.html"
+  workinprogress: "workinprogress.html",
 };

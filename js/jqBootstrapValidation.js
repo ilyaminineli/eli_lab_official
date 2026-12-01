@@ -30,7 +30,7 @@
             .map(function () {
               return $(this).parents("form")[0];
             })
-            .toArray()
+            .toArray(),
         );
 
         $(uniqueForms).bind("submit", function (e) {
@@ -64,7 +64,7 @@
               settings.options.submitError(
                 $form,
                 e,
-                $inputs.jqBootstrapValidation("collectErrors", true)
+                $inputs.jqBootstrapValidation("collectErrors", true),
               );
             }
           } else {
@@ -170,7 +170,7 @@
               $this.data("validationMaxlengthMessage", message);
               $this.data(
                 "validationMaxlengthMaxlength",
-                $this.attr("maxlength")
+                $this.attr("maxlength"),
               );
             }
             // ---------------------------------------------------------
@@ -187,7 +187,7 @@
               $this.data("validationMinlengthMessage", message);
               $this.data(
                 "validationMinlengthMinlength",
-                $this.attr("minlength")
+                $this.attr("minlength"),
               );
             }
             // ---------------------------------------------------------
@@ -246,7 +246,7 @@
               $this.data("validationMincheckedMessage", message);
               $this.data(
                 "validationMincheckedMinchecked",
-                $this.attr("minchecked")
+                $this.attr("minchecked"),
               );
             }
             // ---------------------------------------------------------
@@ -263,7 +263,7 @@
               $this.data("validationMaxcheckedMessage", message);
               $this.data(
                 "validationMaxcheckedMaxchecked",
-                $this.attr("maxchecked")
+                $this.attr("maxchecked"),
               );
             }
           }
@@ -312,7 +312,7 @@
                   $this.data("validation" + el + "Shortcut").split(","),
                   function (i2, el2) {
                     newValidatorNamesToInspect.push(el2);
-                  }
+                  },
                 );
               } else if (settings.builtInValidators[el.toLowerCase()]) {
                 // Is this a recognised built-in?
@@ -345,10 +345,10 @@
             message = message
               ? message
               : "'" +
-              el +
-              "' validation failed <!-- Add attribute 'data-validation-" +
-              el.toLowerCase() +
-              "-message' to input to change this message -->";
+                el +
+                "' validation failed <!-- Add attribute 'data-validation-" +
+                el.toLowerCase() +
+                "-message' to input to change this message -->";
 
             $.each(
               settings.validatorTypes,
@@ -360,8 +360,8 @@
                   !foundValidator &&
                   $this.data(
                     "validation" +
-                    el +
-                    formatValidatorName(validatorTemplate.name)
+                      el +
+                      formatValidatorName(validatorTemplate.name),
                   ) !== undefined
                 ) {
                   validators[validatorType].push(
@@ -371,12 +371,12 @@
                         name: formatValidatorName(validatorTemplate.name),
                         message: message,
                       },
-                      validatorTemplate.init($this, el)
-                    )
+                      validatorTemplate.init($this, el),
+                    ),
                   );
                   foundValidator = true;
                 }
-              }
+              },
             );
 
             if (
@@ -386,7 +386,7 @@
               var validator = $.extend(
                 true,
                 {},
-                settings.builtInValidators[el.toLowerCase()]
+                settings.builtInValidators[el.toLowerCase()],
               );
               if (hasOverrideMessage) {
                 validator.message = message;
@@ -408,16 +408,16 @@
                     ) {
                       $this.data(
                         "validation" +
-                        el +
-                        formatValidatorName(validatorTemplate.name),
-                        validator[validatorTemplate.name.toLowerCase()]
+                          el +
+                          formatValidatorName(validatorTemplate.name),
+                        validator[validatorTemplate.name.toLowerCase()],
                       );
                       validators[validatorType].push(
-                        $.extend(validator, validatorTemplate.init($this, el))
+                        $.extend(validator, validatorTemplate.init($this, el)),
                       );
                       foundValidator = true;
                     }
-                  }
+                  },
                 );
               }
             }
@@ -435,28 +435,28 @@
             "original-contents",
             $helpBlock.data("original-contents")
               ? $helpBlock.data("original-contents")
-              : $helpBlock.html()
+              : $helpBlock.html(),
           );
 
           $helpBlock.data(
             "original-role",
             $helpBlock.data("original-role")
               ? $helpBlock.data("original-role")
-              : $helpBlock.attr("role")
+              : $helpBlock.attr("role"),
           );
 
           $controlGroup.data(
             "original-classes",
             $controlGroup.data("original-clases")
               ? $controlGroup.data("original-classes")
-              : $controlGroup.attr("class")
+              : $controlGroup.attr("class"),
           );
 
           $this.data(
             "original-aria-invalid",
             $this.data("original-aria-invalid")
               ? $this.data("original-aria-invalid")
-              : $this.attr("aria-invalid")
+              : $this.attr("aria-invalid"),
           );
 
           // =============================================================
@@ -483,7 +483,7 @@
                     settings.validatorTypes[validatorType].validate(
                       $this,
                       value,
-                      validator
+                      validator,
                     )
                   ) {
                     errorsFound.push(validator.message);
@@ -530,7 +530,7 @@
                     $(el).triggerHandler("validation.validation", params),
                     function (j, message) {
                       errorsFound.push(message);
-                    }
+                    },
                   );
                   if (errorsFound.length > oldCount) {
                     $(el).attr("aria-invalid", "true");
@@ -538,7 +538,7 @@
                     var original = $this.data("original-aria-invalid");
                     $(el).attr(
                       "aria-invalid",
-                      original !== undefined ? original : false
+                      original !== undefined ? original : false,
                     );
                   }
                 });
@@ -566,19 +566,19 @@
                   // Only one? Being strict? Just output it.
                   $helpBlock.html(
                     errorsFound[0] +
-                    (settings.options.prependExistingHelpBlock
-                      ? $helpBlock.data("original-contents")
-                      : "")
+                      (settings.options.prependExistingHelpBlock
+                        ? $helpBlock.data("original-contents")
+                        : ""),
                   );
                 } else {
                   // Multiple? Being sloppy? Glue them together into an UL.
                   $helpBlock.html(
                     '<ul role="alert"><li>' +
-                    errorsFound.join("</li><li>") +
-                    "</li></ul>" +
-                    (settings.options.prependExistingHelpBlock
-                      ? $helpBlock.data("original-contents")
-                      : "")
+                      errorsFound.join("</li><li>") +
+                      "</li></ul>" +
+                      (settings.options.prependExistingHelpBlock
+                        ? $helpBlock.data("original-contents")
+                        : ""),
                   );
                 }
               } else {
@@ -592,7 +592,7 @@
               if (e.type === "blur") {
                 $controlGroup.removeClass("has-success");
               }
-            }
+            },
           );
           $this.bind("validationLostFocus.validation", function () {
             $controlGroup.removeClass("has-success");
@@ -647,9 +647,9 @@
           errorMessages = errorMessages.concat(
             $(el).triggerHandler("getValidators.validation")
               ? $(el).triggerHandler("validation.validation", {
-                submitting: true,
-              })
-              : []
+                  submitting: true,
+                })
+              : [],
           );
         });
 
@@ -697,14 +697,14 @@
                   rrjqbvValidator.lastFinished = true;
                   rrjqbvThis.data(
                     "validation" + rrjqbvValidator.validatorName + "Message",
-                    rrjqbvValidator.message
+                    rrjqbvValidator.message,
                   );
                   // Timeout is set to avoid problems with the events being considered 'already fired'
                   setTimeout(function () {
                     rrjqbvThis.trigger("change.validation");
                   }, 1); // doesn't need a long timeout, just long enough for the event bubble to burst
                 }
-              }
+              },
             );
           }
 
@@ -747,7 +747,7 @@
                   validator.lastFinished = true;
                   $this.data(
                     "validation" + validator.validatorName + "Message",
-                    validator.message
+                    validator.message,
                   );
                   // Timeout is set to avoid problems with the events being considered 'already fired'
                   setTimeout(function () {
@@ -761,7 +761,7 @@
                 validator.lastFinished = true;
                 $this.data(
                   "validation" + validator.validatorName + "Message",
-                  validator.message
+                  validator.message,
                 );
                 // Timeout is set to avoid problems with the events being considered 'already fired'
                 setTimeout(function () {
@@ -1065,13 +1065,13 @@
     if (defaults.methods[method]) {
       return defaults.methods[method].apply(
         this,
-        Array.prototype.slice.call(arguments, 1)
+        Array.prototype.slice.call(arguments, 1),
       );
     } else if (typeof method === "object" || !method) {
       return defaults.methods.init.apply(this, arguments);
     } else {
       $.error(
-        "Method " + method + " does not exist on jQuery.jqBootstrapValidation"
+        "Method " + method + " does not exist on jQuery.jqBootstrapValidation",
       );
       return null;
     }
