@@ -75,11 +75,16 @@
       [...document.querySelectorAll(".container")].find((node) => !node.closest("nav"));
     if (!content) return;
     if (!content.id) content.id = "main-content";
+    content.setAttribute("tabindex", "-1");
+    if (!document.querySelector("main")) content.setAttribute("role", "main");
     if (!document.querySelector(".skip-link")) {
       const skip = document.createElement("a");
       skip.className = "skip-link";
       skip.href = `#${content.id}`;
       skip.textContent = "Skip to main content";
+      skip.addEventListener("click", () => {
+        content.focus({ preventScroll: true });
+      });
       document.body.insertBefore(skip, document.body.firstChild);
     }
   }
@@ -129,6 +134,15 @@
           </ul>
         </div>
       </div>`;
+    if (window.jQuery) {
+      window.jQuery(navContainer)
+        .on("shown.bs.dropdown", ".dropdown", function () {
+          this.querySelector(".dropdown-toggle")?.setAttribute("aria-expanded", "true");
+        })
+        .on("hidden.bs.dropdown", ".dropdown", function () {
+          this.querySelector(".dropdown-toggle")?.setAttribute("aria-expanded", "false");
+        });
+    }
     const currentPath = window.location.pathname.replace(/\/$/, "").toLowerCase();
     navContainer.querySelectorAll("a[href]").forEach((link) => {
       const href = link.getAttribute("href").trim();
