@@ -130,7 +130,7 @@
                 <li><a href="${siteUrl("html/extra/videoart.html")}">Video Art</a></li>
               </ul>
             </li>
-            <li><a href="${siteUrl("html/workinprogress.html")}"><span style="color: #656466;">NXT</span></a></li>
+            <li><a href="${siteUrl("html/workinprogress.html")}"><span>NXT</span></a></li>
           </ul>
         </div>
       </div>`;
