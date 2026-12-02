@@ -81,7 +81,7 @@ body > .container :is(p, li, blockquote, dd, dt),
 body > main :is(p, li, blockquote, dd, dt),
 main :is(p, li, blockquote, dd, dt),
 .about-copy :is(p, li, blockquote, dd, dt) {
-  font-size: clamp(1rem, calc(1rem + 0.12vw), 1.125rem) !important;
+  font-size: clamp(16px, calc(16px + 0.12vw), 18px) !important;
   line-height: 1.68;
 }
 
@@ -101,7 +101,7 @@ main :is(ul, ol):not(.breadcrumb):not(.nav):not(.dropdown-menu) > li {
 body > .container small,
 body > main small,
 main small {
-  font-size: 0.9em;
+  font-size: max(14px, 0.9em);
   line-height: 1.5;
 }
 
@@ -167,3 +167,6 @@ img { max-width: 100%; height: auto; }
   transform: translateY(-160%);
 }
 .skip-link:focus { transform: translateY(0); }
+
+/* Keep breadcrumb labels comfortably readable against the light trail. */
+.breadcrumb { font-size: 14px; line-height: 1.5; }
