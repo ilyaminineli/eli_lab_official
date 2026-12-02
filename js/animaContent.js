@@ -31,7 +31,7 @@ function createArtContent(artworks, containerId) {
     const img = document.createElement("img");
     img.className = "img-responsive img-hover";
     img.src = artwork.imgSrc;
-    img.alt = artwork.imgAlt || "";
+    img.alt = artwork.imgAlt || `${artwork.title || "Project"} preview`;
     link.appendChild(img);
     imgCol.appendChild(link);
 

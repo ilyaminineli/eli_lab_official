@@ -41,6 +41,12 @@ function createHistoryBlocks(blocksData, containerId) {
           ${paragraphs.map((p) => `<p style="text-align: justify;">${p}</p>`).join("")}
         </div>
       `;
+    const generatedImage = row.querySelector("img");
+    if (generatedImage && !imgAlt) {
+      generatedImage.alt = /workinprogress/i.test(imgSrc)
+        ? ""
+        : `${headingText} image`;
+    }
     return row;
   }
 

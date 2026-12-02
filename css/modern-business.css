@@ -53,7 +53,8 @@ body {
 }
 
 header.carousel {
-  height: 50%;
+  height: 50vh;
+  min-height: 320px;
 }
 
 header.carousel .carousel-inner,
@@ -81,7 +82,7 @@ body > .container :is(p, li, blockquote, dd, dt),
 body > main :is(p, li, blockquote, dd, dt),
 main :is(p, li, blockquote, dd, dt),
 .about-copy :is(p, li, blockquote, dd, dt) {
-  font-size: clamp(1rem, calc(1rem + 0.12vw), 1.125rem) !important;
+  font-size: clamp(16px, calc(16px + 0.12vw), 18px) !important;
   line-height: 1.68;
 }
 
@@ -101,7 +102,7 @@ main :is(ul, ol):not(.breadcrumb):not(.nav):not(.dropdown-menu) > li {
 body > .container small,
 body > main small,
 main small {
-  font-size: 0.9em;
+  font-size: max(14px, 0.9em);
   line-height: 1.5;
 }
 
@@ -118,7 +119,8 @@ main small {
   }
 
   header.carousel {
-    height: 70%;
+    height: 70vh;
+    min-height: 300px;
   }
 }
 
@@ -134,3 +136,62 @@ main small {
     transform: none !important;
   }
 }
+
+
+/* Reading comfort and accessibility; retain the existing Bootstrap geometry. */
+body { color: #252525; }
+:focus-visible { outline: 3px solid #9f3435; outline-offset: 3px; }
+a { text-underline-offset: 0.15em; }
+img { max-width: 100%; height: auto; }
+.container :is(p, li, blockquote) { overflow-wrap: anywhere; line-height: 1.68; }
+.container :is(ul, ol):not(.breadcrumb):not(.nav):not(.dropdown-menu) > li + li { margin-top: 0.35em; }
+@media (max-width: 767px) {
+  body { font-size: 16px; }
+  .container { padding-left: 18px; padding-right: 18px; }
+  .page-header { overflow-wrap: anywhere; line-height: 1.25; }
+  .navbar-fixed-top .navbar-collapse { max-height: calc(100vh - 52px); overflow-y: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+/* Keyboard skip navigation and clearer page landmarks. */
+.skip-link {
+  position: absolute;
+  z-index: 2000;
+  top: 8px;
+  left: 8px;
+  padding: 10px 14px;
+  color: #fff;
+  background: #252525;
+  border: 2px solid #fff;
+  transform: translateY(-160%);
+}
+.skip-link:focus { transform: translateY(0); }
+
+/* Keep breadcrumb labels comfortably readable against the light trail. */
+.breadcrumb { font-size: 14px; line-height: 1.5; }
+
+/* At phone widths, justified archive captions create uneven word spacing. */
+@media (max-width: 767px) {
+  .img-portfolio p,
+  .img-portfolio p > div,
+  .about-copy p,
+  .container p[style*="text-align: justify"] {
+    text-align: left !important;
+  }
+}
+
+/* Meet normal-text contrast on archive surfaces and keep keyboard focus obvious. */
+.breadcrumb a { color: #24577f; }
+.breadcrumb a:hover,
+.breadcrumb a:focus { color: #173e5c; }
+.archive-note { color: #6b6b6b; }
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid #9f3435 !important;
+  outline-offset: 3px !important;
+}
+.skip-link:focus-visible { transform: translateY(0); }

@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
 
+# Historical copies are retained for direct access, but are not crawl targets.
+Disallow: /old_pages/
+
 Sitemap: https://elilab.vercel.app/sitemap.xml

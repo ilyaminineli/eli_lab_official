@@ -1,28 +1,38 @@
-function createCarousel(images, containerId) {
+function createCarousel(images, containerId, imageAlts = []) {
   const container = document.getElementById(containerId);
   if (!container) return;
 
-  const carouselId = "dynamic-carousel";
+  const pageTitle =
+    document.querySelector("main h1, h1.page-header")?.textContent?.trim() ||
+    document.title ||
+    "Project";
+  const safeId = String(containerId).replace(/[^a-zA-Z0-9_-]/g, "-");
+  const carouselId = `carousel-${safeId}`;
 
-  // Carousel Wrapper
   const carousel = document.createElement("div");
   carousel.id = carouselId;
   carousel.classList.add("carousel", "slide");
-  carousel.setAttribute("data-ride", "carousel");
+  carousel.setAttribute("role", "region");
+  carousel.setAttribute("aria-roledescription", "carousel");
+  carousel.setAttribute("aria-label", `${pageTitle} image gallery`);
 
-  // Inner container
   const inner = document.createElement("div");
   inner.classList.add("carousel-inner");
+  inner.setAttribute("aria-live", "polite");
 
   images.forEach((src, idx) => {
     const item = document.createElement("div");
     item.classList.add("item");
     if (idx === 0) item.classList.add("active");
+    item.setAttribute("role", "group");
+    item.setAttribute("aria-roledescription", "slide");
+    item.setAttribute("aria-label", `${idx + 1} of ${images.length}`);
+    item.setAttribute("aria-hidden", idx === 0 ? "false" : "true");
 
     const img = document.createElement("img");
     img.classList.add("img-responsive");
     img.src = src;
-    img.alt = `Slide ${idx + 1}`;
+    img.alt = imageAlts[idx] || `${pageTitle} image ${idx + 1}`;
 
     item.appendChild(img);
     inner.appendChild(item);
@@ -30,24 +40,41 @@ function createCarousel(images, containerId) {
 
   carousel.appendChild(inner);
 
-  // Controls
   const controlPrev = document.createElement("a");
   controlPrev.classList.add("left", "carousel-control");
   controlPrev.href = `#${carouselId}`;
   controlPrev.setAttribute("data-slide", "prev");
+  controlPrev.setAttribute("aria-label", "Previous image");
+  controlPrev.setAttribute("aria-controls", carouselId);
   controlPrev.innerHTML =
-    '<span class="glyphicon glyphicon-chevron-left"></span>';
+    '<span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>';
 
   const controlNext = document.createElement("a");
   controlNext.classList.add("right", "carousel-control");
   controlNext.href = `#${carouselId}`;
   controlNext.setAttribute("data-slide", "next");
+  controlNext.setAttribute("aria-label", "Next image");
+  controlNext.setAttribute("aria-controls", carouselId);
   controlNext.innerHTML =
-    '<span class="glyphicon glyphicon-chevron-right"></span>';
+    '<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span>';
 
   carousel.appendChild(controlPrev);
   carousel.appendChild(controlNext);
-
-  // Append to container
   container.appendChild(carousel);
+
+  // Manual navigation only: avoid unexpected auto-advancing artwork.
+  if (window.jQuery && window.jQuery.fn.carousel) {
+    window.jQuery(carousel).carousel({
+      interval: false,
+      keyboard: true,
+      pause: true,
+      wrap: true,
+    });
+    window.jQuery(carousel).on("slid.bs.carousel", () => {
+      const items = [...inner.querySelectorAll(".item")];
+      items.forEach((item) => {
+        item.setAttribute("aria-hidden", item.classList.contains("active") ? "false" : "true");
+      });
+    });
+  }
 }

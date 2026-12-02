@@ -1,4 +1,4 @@
-export function createPortfolioText(projectItems, containerId) {
+export function createPortfolioText(projectItems, containerId, heading = "Browse the archive") {
   const container = document.getElementById(containerId);
   if (!container) return;
 
@@ -9,6 +9,7 @@ export function createPortfolioText(projectItems, containerId) {
   const titleCol = document.createElement("div");
   titleCol.className = "col-lg-12";
   const header = document.createElement("h2");
+  header.textContent = heading;
 
   titleCol.appendChild(header);
   titleRow.appendChild(titleCol);
@@ -33,20 +34,16 @@ export function createPortfolioText(projectItems, containerId) {
     const img = document.createElement("img");
     img.className = "img-responsive img-hover";
     img.src = imgSrc;
-    img.alt = alt || "";
+    img.alt = alt || title || "Archive image";
 
     anchor.appendChild(img);
 
     const titleEl = document.createElement("h3");
-    const pTitle = document.createElement("p");
-    pTitle.innerHTML = `<strong>${title || ""}</strong>`;
-    titleEl.appendChild(pTitle);
+    titleEl.textContent = title || "";
 
     const descriptionEl = document.createElement("p");
-    const descDiv = document.createElement("div");
-    descDiv.style.textAlign = "justify";
-    descDiv.innerHTML = description || "";
-    descriptionEl.appendChild(descDiv);
+    descriptionEl.className = "project-description";
+    descriptionEl.textContent = description || "";
 
     projectCol.appendChild(anchor);
     projectCol.appendChild(titleEl);
