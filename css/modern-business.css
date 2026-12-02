@@ -170,3 +170,13 @@ img { max-width: 100%; height: auto; }
 
 /* Keep breadcrumb labels comfortably readable against the light trail. */
 .breadcrumb { font-size: 14px; line-height: 1.5; }
+
+/* At phone widths, justified archive captions create uneven word spacing. */
+@media (max-width: 767px) {
+  .img-portfolio p,
+  .img-portfolio p > div,
+  .about-copy p,
+  .container p[style*="text-align: justify"] {
+    text-align: left !important;
+  }
+}
