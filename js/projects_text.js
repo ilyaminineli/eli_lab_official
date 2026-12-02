@@ -39,15 +39,11 @@ export function createPortfolioText(projectItems, containerId, heading = "Browse
     anchor.appendChild(img);
 
     const titleEl = document.createElement("h3");
-    const pTitle = document.createElement("p");
-    pTitle.innerHTML = `<strong>${title || ""}</strong>`;
-    titleEl.appendChild(pTitle);
+    titleEl.textContent = title || "";
 
     const descriptionEl = document.createElement("p");
-    const descDiv = document.createElement("div");
-    descDiv.style.textAlign = "justify";
-    descDiv.innerHTML = description || "";
-    descriptionEl.appendChild(descDiv);
+    descriptionEl.className = "project-description";
+    descriptionEl.textContent = description || "";
 
     projectCol.appendChild(anchor);
     projectCol.appendChild(titleEl);
