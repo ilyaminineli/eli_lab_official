@@ -73,7 +73,10 @@ function createCarousel(images, containerId, imageAlts = []) {
     window.jQuery(carousel).on("slid.bs.carousel", () => {
       const items = [...inner.querySelectorAll(".item")];
       items.forEach((item) => {
-        item.setAttribute("aria-hidden", item.classList.contains("active") ? "false" : "true");
+        item.setAttribute(
+          "aria-hidden",
+          item.classList.contains("active") ? "false" : "true",
+        );
       });
     });
   }

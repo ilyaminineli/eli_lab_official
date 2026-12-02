@@ -93,7 +93,10 @@ main :is(p, blockquote),
   margin-bottom: 1.05em;
 }
 
-body > .container :is(ul, ol):not(.breadcrumb):not(.nav):not(.dropdown-menu) > li,
+body
+  > .container
+  :is(ul, ol):not(.breadcrumb):not(.nav):not(.dropdown-menu)
+  > li,
 body > main :is(ul, ol):not(.breadcrumb):not(.nav):not(.dropdown-menu) > li,
 main :is(ul, ol):not(.breadcrumb):not(.nav):not(.dropdown-menu) > li {
   line-height: 1.68;
@@ -137,23 +140,59 @@ main small {
   }
 }
 
-
 /* Reading comfort and accessibility; retain the existing Bootstrap geometry. */
-body { color: #252525; }
-:focus-visible { outline: 3px solid #9f3435; outline-offset: 3px; }
-a { text-underline-offset: 0.15em; }
-img { max-width: 100%; height: auto; }
-.container :is(p, li, blockquote) { overflow-wrap: anywhere; line-height: 1.68; }
-.container :is(ul, ol):not(.breadcrumb):not(.nav):not(.dropdown-menu) > li + li { margin-top: 0.35em; }
+body {
+  color: #252525;
+}
+:focus-visible {
+  outline: 3px solid #9f3435;
+  outline-offset: 3px;
+}
+a {
+  text-underline-offset: 0.15em;
+}
+img {
+  max-width: 100%;
+  height: auto;
+}
+.container :is(p, li, blockquote) {
+  overflow-wrap: anywhere;
+  line-height: 1.68;
+}
+.container
+  :is(ul, ol):not(.breadcrumb):not(.nav):not(.dropdown-menu)
+  > li
+  + li {
+  margin-top: 0.35em;
+}
 @media (max-width: 767px) {
-  body { font-size: 16px; }
-  .container { padding-left: 18px; padding-right: 18px; }
-  .page-header { overflow-wrap: anywhere; line-height: 1.25; }
-  .navbar-fixed-top .navbar-collapse { max-height: calc(100vh - 52px); overflow-y: auto; }
+  body {
+    font-size: 16px;
+  }
+  .container {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+  .page-header {
+    overflow-wrap: anywhere;
+    line-height: 1.25;
+  }
+  .navbar-fixed-top .navbar-collapse {
+    max-height: calc(100vh - 52px);
+    overflow-y: auto;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* Keyboard skip navigation and clearer page landmarks. */
@@ -168,10 +207,15 @@ img { max-width: 100%; height: auto; }
   border: 2px solid #fff;
   transform: translateY(-160%);
 }
-.skip-link:focus { transform: translateY(0); }
+.skip-link:focus {
+  transform: translateY(0);
+}
 
 /* Keep breadcrumb labels comfortably readable against the light trail. */
-.breadcrumb { font-size: 14px; line-height: 1.5; }
+.breadcrumb {
+  font-size: 14px;
+  line-height: 1.5;
+}
 
 /* At phone widths, justified archive captions create uneven word spacing. */
 @media (max-width: 767px) {
@@ -184,14 +228,22 @@ img { max-width: 100%; height: auto; }
 }
 
 /* Meet normal-text contrast on archive surfaces and keep keyboard focus obvious. */
-.breadcrumb a { color: #24577f; }
+.breadcrumb a {
+  color: #24577f;
+}
 .breadcrumb a:hover,
-.breadcrumb a:focus { color: #173e5c; }
-.archive-note { color: #6b6b6b; }
+.breadcrumb a:focus {
+  color: #173e5c;
+}
+.archive-note {
+  color: #6b6b6b;
+}
 a:focus-visible,
 button:focus-visible,
 [tabindex]:focus-visible {
   outline: 3px solid #9f3435 !important;
   outline-offset: 3px !important;
 }
-.skip-link:focus-visible { transform: translateY(0); }
+.skip-link:focus-visible {
+  transform: translateY(0);
+}

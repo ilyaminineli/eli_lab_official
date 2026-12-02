@@ -1,4 +1,8 @@
-export function createPortfolioText(projectItems, containerId, heading = "Browse the archive") {
+export function createPortfolioText(
+  projectItems,
+  containerId,
+  heading = "Browse the archive",
+) {
   const container = document.getElementById(containerId);
   if (!container) return;
 

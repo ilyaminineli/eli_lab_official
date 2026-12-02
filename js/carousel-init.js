@@ -6,11 +6,18 @@
     $(".carousel").each(function () {
       const carousel = $(this);
       const slides = carousel.find(".item");
-      const title = document.querySelector("main h1, h1.page-header")?.textContent?.trim() || document.title || "Featured work";
+      const title =
+        document
+          .querySelector("main h1, h1.page-header")
+          ?.textContent?.trim() ||
+        document.title ||
+        "Featured work";
 
       if (!carousel.attr("role")) carousel.attr("role", "region");
-      if (!carousel.attr("aria-roledescription")) carousel.attr("aria-roledescription", "carousel");
-      if (!carousel.attr("aria-label")) carousel.attr("aria-label", `${title} carousel`);
+      if (!carousel.attr("aria-roledescription"))
+        carousel.attr("aria-roledescription", "carousel");
+      if (!carousel.attr("aria-label"))
+        carousel.attr("aria-label", `${title} carousel`);
 
       slides.each(function (index) {
         const slide = $(this);
@@ -23,15 +30,26 @@
       carousel.find(".carousel-control").each(function () {
         const control = $(this);
         const isPrevious = control.hasClass("left");
-        control.attr("aria-label", isPrevious ? "Previous slide" : "Next slide");
+        control.attr(
+          "aria-label",
+          isPrevious ? "Previous slide" : "Next slide",
+        );
         control.attr("aria-controls", carousel.attr("id") || "");
         control.find("span").attr("aria-hidden", "true");
       });
 
-      carousel.carousel({ interval: false, keyboard: true, pause: true, wrap: true });
+      carousel.carousel({
+        interval: false,
+        keyboard: true,
+        pause: true,
+        wrap: true,
+      });
       carousel.on("slid.bs.carousel", function () {
         slides.each(function () {
-          $(this).attr("aria-hidden", $(this).hasClass("active") ? "false" : "true");
+          $(this).attr(
+            "aria-hidden",
+            $(this).hasClass("active") ? "false" : "true",
+          );
         });
       });
     });

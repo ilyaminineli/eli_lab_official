@@ -8,33 +8,41 @@
     .replace(/\/js\/nav-menu\.js$/, "")
     .replace(/\/$/, "");
   const SITE_ORIGIN = "https://elilab.vercel.app";
-  const siteUrl = (path) => `${basePath}/${String(path || "").replace(/^\/+/, "")}`;
+  const siteUrl = (path) =>
+    `${basePath}/${String(path || "").replace(/^\/+/, "")}`;
   window.eliLabPaths = Object.freeze({ basePath, url: siteUrl });
 
   const legacyMetadata = {
     "/html/projects/animation/get_hit_below.html": {
       title: "Get Hit Below — Animation Archive | eli_lab",
-      description: "Get Hit Below, an animation archive entry by Ilya Minin (Eli), with its original production and visual records."
+      description:
+        "Get Hit Below, an animation archive entry by Ilya Minin (Eli), with its original production and visual records.",
     },
     "/html/projects/games/night_mafia.html": {
       title: "Night Mafia — Game Archive | eli_lab",
-      description: "Night Mafia, a game archive entry preserved in the eli_lab portfolio of digital and multimedia projects."
+      description:
+        "Night Mafia, a game archive entry preserved in the eli_lab portfolio of digital and multimedia projects.",
     },
     "/html/projects/games/elysium.html": {
       title: "Elysium — Game Archive | eli_lab",
-      description: "Elysium, a game archive entry preserved in the eli_lab portfolio of digital and multimedia projects."
+      description:
+        "Elysium, a game archive entry preserved in the eli_lab portfolio of digital and multimedia projects.",
     },
     "/html/projects/games/desolation_odissey.html": {
       title: "Desolation Odyssey — Game Archive | eli_lab",
-      description: "Desolation Odyssey, a game archive entry preserved in the eli_lab portfolio of digital and multimedia projects."
-    }
+      description:
+        "Desolation Odyssey, a game archive entry preserved in the eli_lab portfolio of digital and multimedia projects.",
+    },
   };
 
   function setMeta(selector, propertyName, value) {
     let node = document.head.querySelector(selector);
     if (!node) {
       node = document.createElement("meta");
-      node.setAttribute(propertyName, selector.match(/["']([^"']+)["']/)?.[1] || "");
+      node.setAttribute(
+        propertyName,
+        selector.match(/["']([^"']+)["']/)?.[1] || "",
+      );
       document.head.appendChild(node);
     }
     node.content = value;
@@ -47,9 +55,8 @@
       document.title = route.title;
       setMeta('meta[name="description"]', "name", route.description);
     }
-    const canonicalPath = pathname === "/index.html"
-      ? "/"
-      : pathname.replace(/\/$/, "") || "/";
+    const canonicalPath =
+      pathname === "/index.html" ? "/" : pathname.replace(/\/$/, "") || "/";
     let canonical = document.head.querySelector('link[rel="canonical"]');
     if (!canonical) {
       canonical = document.createElement("link");
@@ -59,7 +66,8 @@
     canonical.href = SITE_ORIGIN + canonicalPath;
 
     const title = document.title;
-    const description = document.querySelector('meta[name="description"]')?.content || "";
+    const description =
+      document.querySelector('meta[name="description"]')?.content || "";
     setMeta('meta[property="og:url"]', "property", canonical.href);
     setMeta('meta[property="og:type"]', "property", "website");
     setMeta('meta[property="og:site_name"]', "property", "eli_lab");
@@ -71,8 +79,11 @@
   }
 
   function addSkipNavigation() {
-    const content = document.querySelector("main") ||
-      [...document.querySelectorAll(".container")].find((node) => !node.closest("nav"));
+    const content =
+      document.querySelector("main") ||
+      [...document.querySelectorAll(".container")].find(
+        (node) => !node.closest("nav"),
+      );
     if (!content) return;
     if (!content.id) content.id = "main-content";
     content.setAttribute("tabindex", "-1");
@@ -135,19 +146,30 @@
         </div>
       </div>`;
     if (window.jQuery) {
-      window.jQuery(navContainer)
+      window
+        .jQuery(navContainer)
         .on("shown.bs.dropdown", ".dropdown", function () {
-          this.querySelector(".dropdown-toggle")?.setAttribute("aria-expanded", "true");
+          this.querySelector(".dropdown-toggle")?.setAttribute(
+            "aria-expanded",
+            "true",
+          );
         })
         .on("hidden.bs.dropdown", ".dropdown", function () {
-          this.querySelector(".dropdown-toggle")?.setAttribute("aria-expanded", "false");
+          this.querySelector(".dropdown-toggle")?.setAttribute(
+            "aria-expanded",
+            "false",
+          );
         });
     }
-    const currentPath = window.location.pathname.replace(/\/$/, "").toLowerCase();
+    const currentPath = window.location.pathname
+      .replace(/\/$/, "")
+      .toLowerCase();
     navContainer.querySelectorAll("a[href]").forEach((link) => {
       const href = link.getAttribute("href").trim();
       if (!href || href === "#") return;
-      const targetPath = new URL(link.href, window.location.href).pathname.replace(/\/$/, "").toLowerCase();
+      const targetPath = new URL(link.href, window.location.href).pathname
+        .replace(/\/$/, "")
+        .toLowerCase();
       if (targetPath === currentPath) {
         const item = link.closest("li");
         item?.classList.add("active");

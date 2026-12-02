@@ -23,7 +23,9 @@ document.addEventListener("DOMContentLoaded", () => {
       .replace(/[_-]+/g, " ")
       .replace(/\b\w/g, (letter) => letter.toUpperCase());
 
-  const siteUrl = window.eliLabPaths?.url || ((path) => `/${String(path).replace(/^\/+/, "")}`);
+  const siteUrl =
+    window.eliLabPaths?.url ||
+    ((path) => `/${String(path).replace(/^\/+/, "")}`);
   const crumbs = [{ name: "Home", href: siteUrl("index.html") }];
 
   // Only add recognised archive/category parents. This avoids generating
@@ -35,7 +37,8 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   const currentRoute = routes[routePath];
-  const activeName = currentRoute?.label || prettify(segments[segments.length - 1]);
+  const activeName =
+    currentRoute?.label || prettify(segments[segments.length - 1]);
 
   const heading = pageContainer.querySelector("h1.page-header");
   if (heading && !heading.textContent.trim()) heading.textContent = activeName;
