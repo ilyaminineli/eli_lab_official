@@ -182,3 +182,16 @@ img { max-width: 100%; height: auto; }
     text-align: left !important;
   }
 }
+
+/* Meet normal-text contrast on archive surfaces and keep keyboard focus obvious. */
+.breadcrumb a { color: #24577f; }
+.breadcrumb a:hover,
+.breadcrumb a:focus { color: #173e5c; }
+.archive-note { color: #6b6b6b; }
+a:focus-visible,
+button:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid #9f3435 !important;
+  outline-offset: 3px !important;
+}
+.skip-link:focus-visible { transform: translateY(0); }
