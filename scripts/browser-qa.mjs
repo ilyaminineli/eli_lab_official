@@ -72,13 +72,6 @@ async function inspect(page, route, viewport, browser) {
     status = response?.status() ?? null;
     await page.waitForLoadState("networkidle", { timeout: 6000 }).catch(() => {});
     await page.evaluate(() => document.fonts?.ready);
-    await page.evaluate(async () => {
-      const finiteAnimations = document.getAnimations().filter((animation) => {
-        const endTime = animation.effect?.getComputedTiming?.().endTime;
-        return Number.isFinite(endTime);
-      });
-      await Promise.all(finiteAnimations.map((animation) => animation.finished.catch(() => {})));
-    });
     metrics = await page.evaluate(() => {
       const overflowElements = [...document.querySelectorAll("body *")].map((element) => {
         const rect = element.getBoundingClientRect();
@@ -123,7 +116,7 @@ async function inspect(page, route, viewport, browser) {
         continue;
       }
       try {
-        const check = await page.request.get(target.href, { timeout: 10000 });
+        const check = await page.request.head(target.href, { timeout: 6000 });
         if (check.status() >= 400) brokenLinks.push({ href: href, status: check.status() });
       } catch (error) {
         brokenLinks.push({ href: href, reason: error.message });
