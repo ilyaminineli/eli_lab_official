@@ -205,10 +205,12 @@ img {
   color: #fff;
   background: #252525;
   border: 2px solid #fff;
-  transform: translateY(-160%);
+  transform: none;
+  opacity: 0;
 }
 .skip-link:focus {
-  transform: translateY(0);
+  transform: none;
+  opacity: 1;
 }
 
 /* Keep breadcrumb labels comfortably readable against the light trail. */
@@ -245,7 +247,8 @@ button:focus-visible,
   outline-offset: 3px !important;
 }
 .skip-link:focus-visible {
-  transform: translateY(0);
+  transform: none;
+  opacity: 1;
 }
 
 

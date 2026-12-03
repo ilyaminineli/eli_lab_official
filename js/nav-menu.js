@@ -91,6 +91,7 @@
     if (!document.querySelector(".skip-link")) {
       const skip = document.createElement("a");
       skip.className = "skip-link";
+      skip.tabIndex = 0;
       skip.href = `#${content.id}`;
       skip.textContent = "Skip to main content";
       skip.addEventListener("click", () => {
