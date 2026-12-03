@@ -34,19 +34,13 @@ function createHistoryBlocks(blocksData, containerId) {
           <p><i class="fa ${iconClass} fa-4x"></i></p><p></p>
         </div>
         <div class="col-md-5">
-          <a href="${linkUrl}"><img class="img-responsive img-hover" src="${imgSrc}" alt="${imgAlt}"></a>
+          <a href="${linkUrl}" aria-label="Open archive section: ${headingText}"><img class="img-responsive img-hover" src="${imgSrc}" alt="${imgAlt || headingText}"></a>
         </div>
         <div class="col-md-6">
           <h3><a href="${linkUrl}">${headingText}</a></h3>
           ${paragraphs.map((p) => `<p style="text-align: justify;">${p}</p>`).join("")}
         </div>
       `;
-    const generatedImage = row.querySelector("img");
-    if (generatedImage && !imgAlt) {
-      generatedImage.alt = /workinprogress/i.test(imgSrc)
-        ? ""
-        : `${headingText} image`;
-    }
     return row;
   }
 

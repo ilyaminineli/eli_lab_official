@@ -72,14 +72,37 @@ async function inspect(page, route, viewport, browser) {
     status = response?.status() ?? null;
     await page.waitForLoadState("networkidle", { timeout: 6000 }).catch(() => {});
     await page.evaluate(() => document.fonts?.ready);
-    metrics = await page.evaluate(() => ({
-      title: document.title,
-      textLength: document.body?.innerText?.trim().length || 0,
-      viewportWidth: innerWidth,
-      documentWidth: document.documentElement.scrollWidth,
-      horizontalOverflow: document.documentElement.scrollWidth > innerWidth + 2,
-      images: [...document.images].map((img) => ({ src: img.currentSrc || img.src, failed: img.complete && img.naturalWidth === 0 })),
-    }));
+    metrics = await page.evaluate(() => {
+      const overflowElements = [...document.querySelectorAll("body *")].map((element) => {
+        const rect = element.getBoundingClientRect();
+        const style = getComputedStyle(element);
+        return {
+          tag: element.tagName.toLowerCase(),
+          id: element.id || "",
+          className: typeof element.className === "string" ? element.className : "",
+          left: Math.round(rect.left * 10) / 10,
+          right: Math.round(rect.right * 10) / 10,
+          width: Math.round(rect.width * 10) / 10,
+          clientWidth: element.clientWidth,
+          scrollWidth: element.scrollWidth,
+          position: style.position,
+          overflowX: style.overflowX,
+          whiteSpace: style.whiteSpace,
+          html: element.outerHTML.slice(0, 240),
+        };
+      }).filter((item) => item.right > innerWidth + 2 || item.left < -2 || item.scrollWidth > item.clientWidth + 2)
+        .sort((a, b) => Math.max(b.right - innerWidth, -b.left) - Math.max(a.right - innerWidth, -a.left))
+        .slice(0, 15);
+      return {
+        title: document.title,
+        textLength: document.body?.innerText?.trim().length || 0,
+        viewportWidth: innerWidth,
+        documentWidth: document.documentElement.scrollWidth,
+        horizontalOverflow: document.documentElement.scrollWidth > innerWidth + 2,
+        overflowElements,
+        images: [...document.images].map((img) => ({ src: img.currentSrc || img.src, failed: img.complete && img.naturalWidth === 0 })),
+      };
+    });
     canonical = await page.locator('link[rel~="canonical"]').evaluateAll((nodes) => nodes.map((node) => node.href));
     const expected = new URL(route, report.productionOrigin).href;
     const anchors = await page.locator("a[href]").evaluateAll((nodes) => nodes.map((node) => node.href));
@@ -103,7 +126,7 @@ async function inspect(page, route, viewport, browser) {
       await page.addScriptTag({ path: axePath });
       axe = await page.evaluate(async () => {
         const result = await window.axe.run(document, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] } });
-        return result.violations.map((item) => ({ id: item.id, impact: item.impact, help: item.help, nodes: item.nodes.map((node) => ({ target: node.target, summary: node.failureSummary })) }));
+        return result.violations.map((item) => ({ id: item.id, impact: item.impact, help: item.help, nodes: item.nodes.map((node) => ({ target: node.target, html: node.html, summary: node.failureSummary })) }));
       });
     }
     const screenshot = nameFor(route, viewport);
@@ -161,21 +184,31 @@ async function main() {
     await mobile.waitForSelector(".navbar-toggle");
     const toggle = mobile.locator(".navbar-toggle");
     await toggle.click();
+    await mobile.waitForFunction(() => document.querySelector(".navbar-toggle")?.getAttribute("aria-expanded") === "true" && document.querySelector(".navbar-collapse")?.classList.contains("in"));
     const opened = await toggle.getAttribute("aria-expanded");
     report.interactions.push({ name: "mobile-navigation-opens", passed: opened === "true", value: opened });
     await toggle.click();
+    await mobile.waitForFunction(() => document.querySelector(".navbar-toggle")?.getAttribute("aria-expanded") === "false" && !document.querySelector(".navbar-collapse")?.classList.contains("in"));
     const closed = await toggle.getAttribute("aria-expanded");
     report.interactions.push({ name: "mobile-navigation-closes", passed: closed === "false", value: closed });
-    await mobile.keyboard.press("Tab");
-    const skip = await mobile.evaluate(() => ({ className: document.activeElement?.className || "", href: document.activeElement?.getAttribute("href") || "" }));
+    await mobile.close();
+
+    const keyboard = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    await keyboard.goto(localOrigin + "/", { waitUntil: "domcontentloaded" });
+    await keyboard.waitForSelector(".skip-link");
+    await keyboard.keyboard.press("Tab");
+    const skip = await keyboard.evaluate(() => ({ className: document.activeElement?.className || "", href: document.activeElement?.getAttribute("href") || "" }));
     const skipFocused = String(skip.className).includes("skip-link");
     report.interactions.push({ name: "skip-link-is-first-tab-stop", passed: skipFocused, active: skip });
     if (skipFocused) {
-      await mobile.keyboard.press("Enter");
-      const focused = await mobile.evaluate(() => document.activeElement?.id || "");
+      await keyboard.keyboard.press("Enter");
+      await keyboard.waitForFunction(() => document.activeElement?.id === "main-content");
+      const focused = await keyboard.evaluate(() => document.activeElement?.id || "");
       report.interactions.push({ name: "skip-link-focuses-main", passed: focused === "main-content", focused });
+    } else {
+      report.interactions.push({ name: "skip-link-focuses-main", passed: false, focused: "" });
     }
-    await mobile.close();
+    await keyboard.close();
 
     const history = await browser.newPage();
     await history.goto(localOrigin + "/", { waitUntil: "domcontentloaded" });

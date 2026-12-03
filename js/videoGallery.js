@@ -16,6 +16,7 @@ export function createVideoGallery(container, sectionsData) {
     // Grid container for video items
     const grid = document.createElement("div");
     grid.className = "video-grid";
+    grid.setAttribute("role", "list");
 
     videos.forEach(({ src, title, description }) => {
       const item = document.createElement("div");

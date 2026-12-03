@@ -247,3 +247,18 @@ button:focus-visible,
 .skip-link:focus-visible {
   transform: translateY(0);
 }
+
+
+/* Improve keyboard/touch target usability without changing the archive layout. */
+h3 > a {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 1.5;
+}
+
+/* The homepage hero uses a dark background; remove Bootstrap's low-contrast
+   caption shadow while retaining the existing individual word colours. */
+#myCarousel .carousel-caption,
+#myCarousel .title-nword {
+  text-shadow: none !important;
+}
