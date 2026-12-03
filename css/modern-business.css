@@ -276,3 +276,25 @@ h3 > a {
 #myCarousel .carousel-caption .title-nword {
   color: #fff !important;
 }
+
+
+/* Contain Bootstrap's negative grid gutters at the footer boundary. */
+footer > .row {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+/* Preserve readable contrast for archive dates, links and the page footer. */
+footer p,
+.thumbnail .caption h3 small,
+h3 > a {
+  color: #4f4f4f !important;
+}
+
+/* Keep each word of the animated hero title on an opaque dark surface. */
+#myCarousel .carousel-caption .ncontainer,
+#myCarousel .carousel-caption .ncontainer .ntitle,
+#myCarousel .carousel-caption .title-nword {
+  background-color: #111 !important;
+  color: #fff !important;
+}

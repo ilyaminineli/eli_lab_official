@@ -72,6 +72,9 @@ async function inspect(page, route, viewport, browser) {
     status = response?.status() ?? null;
     await page.waitForLoadState("networkidle", { timeout: 6000 }).catch(() => {});
     await page.evaluate(() => document.fonts?.ready);
+    // The site's entrance animations are finite. Wait briefly for their final
+    // geometry/colour state; infinite ambient animations must never block QA.
+    await page.waitForTimeout(1100);
     metrics = await page.evaluate(() => {
       const overflowElements = [...document.querySelectorAll("body *")].map((element) => {
         const rect = element.getBoundingClientRect();
