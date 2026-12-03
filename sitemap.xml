@@ -1,45 +1,46 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://elilab.vercel.app/</loc></url>
-  <url><loc>https://elilab.vercel.app/html/nav/about.html</loc></url>
-  <url><loc>https://elilab.vercel.app/html/nav/contact.html</loc></url>
-  <url><loc>https://elilab.vercel.app/html/projects/all.html</loc></url>
-  <url><loc>https://elilab.vercel.app/html/projects/animation.html</loc></url>
-  <url><loc>https://elilab.vercel.app/html/projects/artwork.html</loc></url>
-  <url><loc>https://elilab.vercel.app/html/projects/audio.html</loc></url>
-  <url><loc>https://elilab.vercel.app/html/projects/cgi.html</loc></url>
-  <url><loc>https://elilab.vercel.app/html/projects/collaborations.html</loc></url>
-  <url><loc>https://elilab.vercel.app/html/projects/games.html</loc></url>
-  <url><loc>https://elilab.vercel.app/html/projects/interactive.html</loc></url>
-  <url><loc>https://elilab.vercel.app/html/projects/animation/bogorodskoe.html</loc></url>
-  <url><loc>https://elilab.vercel.app/html/projects/animation/daly_syndrome.html</loc></url>
-  <url><loc>https://elilab.vercel.app/html/projects/animation/ewp_project.html</loc></url>
-  <url><loc>https://elilab.vercel.app/html/projects/animation/the_last_day_of_kasane_teto.html</loc></url>
-  <url><loc>https://elilab.vercel.app/html/projects/animation/triple_baka_by_ilya_minin_(eli).html</loc></url>
-  <url><loc>https://elilab.vercel.app/html/projects/animation/yama-ha-oboeteiru.html</loc></url>
-  <url><loc>https://elilab.vercel.app/html/projects/audio/eli.html</loc></url>
-  <url><loc>https://elilab.vercel.app/html/projects/audio/geztalt.html</loc></url>
-  <url><loc>https://elilab.vercel.app/html/projects/audio/shiawase-ga-kowai.html</loc></url>
-  <url><loc>https://elilab.vercel.app/html/projects/audio/someones-voice.html</loc></url>
-  <url><loc>https://elilab.vercel.app/html/projects/audio/tanerlach.html</loc></url>
-  <url><loc>https://elilab.vercel.app/html/projects/interactive/belial.html</loc></url>
-  <url><loc>https://elilab.vercel.app/html/projects/games/metaliminal.html</loc></url>
   <url><loc>https://elilab.vercel.app/html/extra/art_practice.html</loc></url>
+  <url><loc>https://elilab.vercel.app/html/extra/art_practice/cgi.html</loc></url>
+  <url><loc>https://elilab.vercel.app/html/extra/art_practice/graphics.html</loc></url>
+  <url><loc>https://elilab.vercel.app/html/extra/art_practice/installations.html</loc></url>
+  <url><loc>https://elilab.vercel.app/html/extra/art_practice/mixed_tech.html</loc></url>
+  <url><loc>https://elilab.vercel.app/html/extra/art_practice/painting.html</loc></url>
+  <url><loc>https://elilab.vercel.app/html/extra/art_practice/photoseries.html</loc></url>
+  <url><loc>https://elilab.vercel.app/html/extra/art_practice/serial_experiments_lens.html</loc></url>
+  <url><loc>https://elilab.vercel.app/html/extra/art_practice/single_photos.html</loc></url>
   <url><loc>https://elilab.vercel.app/html/extra/brief_history.html</loc></url>
   <url><loc>https://elilab.vercel.app/html/extra/exhibitions.html</loc></url>
   <url><loc>https://elilab.vercel.app/html/extra/live_events.html</loc></url>
   <url><loc>https://elilab.vercel.app/html/extra/performances.html</loc></url>
-  <url><loc>https://elilab.vercel.app/html/extra/videoart.html</loc></url>
-  <url><loc>https://elilab.vercel.app/html/extra/art_practice/photoseries.html</loc></url>
-  <url><loc>https://elilab.vercel.app/html/extra/art_practice/installations.html</loc></url>
   <url><loc>https://elilab.vercel.app/html/extra/performances/meatpacking_biennale.html</loc></url>
-  <url><loc>https://elilab.vercel.app/html/extra/art_practice/cgi.html</loc></url>
-  <url><loc>https://elilab.vercel.app/html/extra/art_practice/graphics.html</loc></url>
-  <url><loc>https://elilab.vercel.app/html/extra/art_practice/mixed_tech.html</loc></url>
-  <url><loc>https://elilab.vercel.app/html/extra/art_practice/painting.html</loc></url>
-  <url><loc>https://elilab.vercel.app/html/extra/art_practice/serial_experiments_lens.html</loc></url>
-  <url><loc>https://elilab.vercel.app/html/extra/art_practice/single_photos.html</loc></url>
+  <url><loc>https://elilab.vercel.app/html/extra/videoart.html</loc></url>
+  <url><loc>https://elilab.vercel.app/html/nav/about.html</loc></url>
+  <url><loc>https://elilab.vercel.app/html/nav/contact.html</loc></url>
+  <url><loc>https://elilab.vercel.app/html/projects/all.html</loc></url>
+  <url><loc>https://elilab.vercel.app/html/projects/animation.html</loc></url>
+  <url><loc>https://elilab.vercel.app/html/projects/animation/bogorodskoe.html</loc></url>
+  <url><loc>https://elilab.vercel.app/html/projects/animation/daly_syndrome.html</loc></url>
+  <url><loc>https://elilab.vercel.app/html/projects/animation/ewp_project.html</loc></url>
+  <url><loc>https://elilab.vercel.app/html/projects/animation/get_hit_below.html</loc></url>
+  <url><loc>https://elilab.vercel.app/html/projects/animation/the_last_day_of_kasane_teto.html</loc></url>
+  <url><loc>https://elilab.vercel.app/html/projects/animation/triple_baka_by_ilya_minin_(eli).html</loc></url>
+  <url><loc>https://elilab.vercel.app/html/projects/animation/yama-ha-oboeteiru.html</loc></url>
+  <url><loc>https://elilab.vercel.app/html/projects/artwork.html</loc></url>
+  <url><loc>https://elilab.vercel.app/html/projects/audio.html</loc></url>
+  <url><loc>https://elilab.vercel.app/html/projects/audio/eli.html</loc></url>
   <url><loc>https://elilab.vercel.app/html/projects/audio/eli/epaorgaanistenrakenteidekierratys.html</loc></url>
   <url><loc>https://elilab.vercel.app/html/projects/audio/eli/lab_anouncement_3.html</loc></url>
+  <url><loc>https://elilab.vercel.app/html/projects/audio/geztalt.html</loc></url>
   <url><loc>https://elilab.vercel.app/html/projects/audio/geztalt/gez_interview.html</loc></url>
+  <url><loc>https://elilab.vercel.app/html/projects/audio/shiawase-ga-kowai.html</loc></url>
+  <url><loc>https://elilab.vercel.app/html/projects/audio/someones-voice.html</loc></url>
+  <url><loc>https://elilab.vercel.app/html/projects/audio/tanerlach.html</loc></url>
+  <url><loc>https://elilab.vercel.app/html/projects/cgi.html</loc></url>
+  <url><loc>https://elilab.vercel.app/html/projects/collaborations.html</loc></url>
+  <url><loc>https://elilab.vercel.app/html/projects/games.html</loc></url>
+  <url><loc>https://elilab.vercel.app/html/projects/games/metaliminal.html</loc></url>
+  <url><loc>https://elilab.vercel.app/html/projects/interactive.html</loc></url>
+  <url><loc>https://elilab.vercel.app/html/projects/interactive/belial.html</loc></url>
 </urlset>

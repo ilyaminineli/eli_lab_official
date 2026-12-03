@@ -23,14 +23,13 @@
 <div id="art-content-container"></div>
 <script type="module">
 import { createArtContent } from '../../js/animaContent.js';
-document.addEventListener('DOMContentLoaded',()=>{createArtContent([
-{title:'EWP Project',url:'../../html/projects/animation/ewp_project.html',imgSrc:'../../images/EWP Project/ewp_scr_2.png',imgAlt:'EWP Project',description:'Experimental CGI / animation project developed between 2019 and 2023.'},
-{title:'Daly Syndrome',url:'../../html/projects/animation/daly_syndrome.html',imgSrc:'../../images/Daly Syndrome/daly_prew.png',imgAlt:'Daly Syndrome',description:'Animated project in development.'},
-{title:'The Last Day of Kasane Teto',url:'../../html/projects/animation/the_last_day_of_kasane_teto.html',imgSrc:'../../images/Animation/the_last_day_of_KT (1).jpg',imgAlt:'The Last Day of Kasane Teto',description:'Animation centered on Kasane Teto, 2025. The image archive now provides documentation while the full record is being rebuilt.'},
-{title:'Triple Baka by Ilya Minin (Eli)',url:'../../html/projects/animation/triple_baka_by_ilya_minin_(eli).html',imgSrc:'../../images/Animation/triple_baka_screens (1).jpg',imgAlt:'Triple Baka by Ilya Minin (Eli)',description:'2025 animation / music-video work. The image archive now provides documentation while the full record is being rebuilt.'},
-{title:'Bogorodskoe',url:'../../html/projects/animation/bogorodskoe.html',imgSrc:'../../images/workinprogress 750x500.png',imgAlt:'Bogorodskoe',description:'Experimental short film created in 2022 with Yulia Baranyuk.'},
-{title:'山は覚えている',url:'../../html/projects/animation/yama-ha-oboeteiru.html',imgSrc:'../../images/workinprogress 750x500.png',imgAlt:'山は覚えている',description:'Audiovisual / video-art work by Ilya Minin (Eli).'}
-],'art-content-container');});
+import { PUBLIC_WORKS } from '../../data/public-works.mjs';
+document.addEventListener('DOMContentLoaded', () => {
+  const artworks = PUBLIC_WORKS.filter((work) => work.category === 'animation' && work.showInDirectory).map((work) => ({
+    title: work.title, url: work.route, imgSrc: work.thumbnail, imgAlt: work.alt, description: work.description,
+  }));
+  createArtContent(artworks, 'art-content-container');
+});
 </script>
 <script src="../../js/jquery.js"></script><script src="../../js/bootstrap.min.js"></script><script src="../../js/nav-menu.js" defer></script><script src="../../js/breadcrumb.js" defer></script><script src="../../js/breadcrumb-map.js" defer></script>
 </body></html>

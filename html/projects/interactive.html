@@ -37,19 +37,15 @@
 
       <div id="portfolioContainer"></div>
       <script type="module">
-        import { createPortfolioText } from '../../js/projects_text.js';
-        document.addEventListener('DOMContentLoaded', () => {
-          createPortfolioText([
-            {
-              link: '../../html/projects/interactive/belial.html',
-              imgSrc: '../../images/Belial/belial_soft_preview.png',
-              alt: 'Belial',
-              title: 'Belial',
-              description: 'Belial is software for sound-art performance and real-time sound generation. It provides tools for shaping and controlling sound during a performance.'
-            }
-          ], 'portfolioContainer');
-        });
-      </script>
+import { createPortfolioText } from '../../js/projects_text.js';
+import { PUBLIC_WORKS } from '../../data/public-works.mjs';
+document.addEventListener('DOMContentLoaded', () => {
+  const items = PUBLIC_WORKS.filter((work) => work.category === 'interactive' && work.showInDirectory).map((work) => ({
+    link: work.route, imgSrc: work.thumbnail, alt: work.alt, title: work.title, description: work.description,
+  }));
+  createPortfolioText(items, 'portfolioContainer');
+});
+</script>
 
       <footer>
         <div class="row">

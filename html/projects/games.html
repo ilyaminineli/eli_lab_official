@@ -38,57 +38,16 @@
       </div>
 
       <div id="portfolioContainer"></div>
-      <script type="module" src="../../../js/projects_text.js"></script>
       <script type="module">
-        import { createPortfolioText } from '../../../js/projects_text.js';
-        document.addEventListener('DOMContentLoaded', () => {
-          createPortfolioText([
-
-            {
-              link: '../../html/projects/games/outsider.html',
-              imgSrc: '../../images/Games/outsider_preview.png',
-              alt: '',
-              title: 'Outsider',
-              description: ''
-            },
-            {
-              link: '../../html/projects/games/metaliminal.html',
-              imgSrc: '../../images/Games/outsider_preview.png',
-              alt: '',
-              title: 'metaLiminaL',
-              description: ''
-            },
-            {
-              link: '../../html/projects/games/sleepdom.html',
-              imgSrc: '../../images/Games/outsider_preview.png',
-              alt: '',
-              title: 'Sleepdom',
-              description: ''
-            },
-            {
-              link: '../../html/projects/games/night_mafia.html',
-              imgSrc: '../../images/Games/outsider_preview.png',
-              alt: '',
-              title: 'Night Mafia',
-              description: ''
-            },
-            {
-              link: '../../html/projects/games/desolation_odissey.html',
-              imgSrc: '../../images/games/outsider_preview.png',
-              alt: '',
-              title: 'Desolation Odyssey',
-              description: ''
-            },
-            {
-              link: '../../html/projects/games/elysium.html',
-              imgSrc: '../../images/games/outsider_preview.png',
-              alt: '',
-              title: 'Elysium',
-              description: ''
-            },
-          ], 'portfolioContainer');
-        });
-      </script>
+import { createPortfolioText } from '../../js/projects_text.js';
+import { PUBLIC_WORKS } from '../../data/public-works.mjs';
+document.addEventListener('DOMContentLoaded', () => {
+  const items = PUBLIC_WORKS.filter((work) => work.category === 'games' && work.showInDirectory).map((work) => ({
+    link: work.route, imgSrc: work.thumbnail, alt: work.alt, title: work.title, description: work.description,
+  }));
+  createPortfolioText(items, 'portfolioContainer');
+});
+</script>
 
 
       <footer>
