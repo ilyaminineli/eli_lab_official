@@ -73,8 +73,11 @@ async function inspect(page, route, viewport, browser) {
     await page.waitForLoadState("networkidle", { timeout: 6000 }).catch(() => {});
     await page.evaluate(() => document.fonts?.ready);
     await page.evaluate(async () => {
-      const animations = document.getAnimations();
-      await Promise.all(animations.map((animation) => animation.finished.catch(() => {})));
+      const finiteAnimations = document.getAnimations().filter((animation) => {
+        const endTime = animation.effect?.getComputedTiming?.().endTime;
+        return Number.isFinite(endTime);
+      });
+      await Promise.all(finiteAnimations.map((animation) => animation.finished.catch(() => {})));
     });
     metrics = await page.evaluate(() => {
       const overflowElements = [...document.querySelectorAll("body *")].map((element) => {
