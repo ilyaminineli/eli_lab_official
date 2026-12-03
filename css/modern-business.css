@@ -11,24 +11,22 @@
 }
 
 @keyframes txtside9 {
-  0% {
-    transform: scale(2);
-  }
-
-  to {
-    transform: scale(1);
-  }
-}
-
-@keyframes txtside10 {
-  0% {
+  from {
     opacity: 0;
-    transform: translateX(-250px);
   }
 
   to {
     opacity: 1;
-    transform: translateX(0);
+  }
+}
+
+@keyframes txtside10 {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
   }
 }
 
@@ -257,11 +255,24 @@ h3 > a {
   display: inline-block;
   min-height: 24px;
   line-height: 1.5;
+  color: #606060;
 }
 
-/* The homepage hero uses a dark background; remove Bootstrap's low-contrast
-   caption shadow while retaining the existing individual word colours. */
+.thumbnail .caption h3 small {
+  color: #606060;
+}
+
+/* Keep the original word-by-word title styling legible on the dark hero. */
 #myCarousel .carousel-caption,
 #myCarousel .title-nword {
   text-shadow: none !important;
+}
+
+#myCarousel .carousel-caption .ncontainer {
+  background: #111;
+  padding: 12px 14px;
+}
+
+#myCarousel .carousel-caption .title-nword {
+  color: #fff !important;
 }
