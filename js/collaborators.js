@@ -10,11 +10,18 @@ import {
 function createCollaboratorsList(collaborators, target) {
   const container = resolvePortfolioContainer(target);
   if (!container) return false;
+
   container.replaceChildren();
   const entries = Array.isArray(collaborators) ? collaborators : [];
-  entries.forEach(({ name, href, role } = {}) => {
+  entries.forEach((record) => {
+    const collaborator = record && typeof record === "object" ? record : {};
+    const name = collaborator.name == null ? "" : String(collaborator.name).trim();
+    const href = collaborator.href == null ? "" : String(collaborator.href).trim();
+    const role = collaborator.role == null ? "" : String(collaborator.role).trim();
+    if (!name) return;
+
     const paragraph = createPortfolioText("p", "");
-    const label = createPortfolioText("strong", name || "");
+    const label = createPortfolioText("strong", name);
     if (href) {
       const link = createPortfolioText("a", "");
       link.href = href;
@@ -23,7 +30,7 @@ function createCollaboratorsList(collaborators, target) {
     } else {
       paragraph.appendChild(label);
     }
-    if (role) paragraph.append(" — " + String(role));
+    if (role) paragraph.append(" — " + role);
     container.appendChild(paragraph);
   });
   return true;
