@@ -107,6 +107,49 @@ These counts are path-based. They are not counts of artworks, unique photographs
 - Concert at LA has a dedicated live-event documentation page and a list of production roles. Verify role labels and date/location against the original event record before reusing those credits elsewhere.
 - Exhibition, performance and live-event indexes should point to event records; they should not convert every image or participant into an independent work record.
 
+## Automated manifest audit — verified structural findings
+
+Latest audited `PUBLIC_WORKS` report: \`artifacts/artistic-content-audit.json\` from CI commit \`b134c59\` (run 48295219101). This is a structural report, not an artist-approved catalogue.
+
+| Check | Result |
+|---|---:|
+| Manifest work records | 41 |
+| Dedicated page files present | 41 |
+| Declared thumbnail / featured-thumbnail references | 38 |
+| Declared local thumbnail files present | 38 |
+| Missing pages / thumbnails | 0 / 0 |
+| Broken local static image references on work pages | 0 |
+| Work pages containing static \`<img>\` elements | 26 |
+| Work pages with no static \`<img>\` elements | 15 |
+| Static images with empty \`alt\` attributes | 5 |
+| Generic placeholder thumbnails detected by filename | 5 |
+| Shared-thumbnail groups | 3 |
+| Public records kept non-indexable | 5 |
+| Public records excluded from directory display | 26 |
+
+The 15 pages without a static \`<img>\` should not automatically be classified as media-less: some pages rely on embedded video/audio or other documentation. The five empty alt values require a visual/accessibility review; do not infer descriptions from filenames. The generic-placeholder and shared-thumbnail groups are listed below for source-backed editorial verification.
+
+### Generic placeholder assignments
+
+The manifest still points to the generic \`images/workinprogress 750x500.png\` preview for:
+
+- Bogorodskoe
+- 山は覚えている
+- しあわせがこわい
+- Someone's voice (だれかの声)
+- Lab Announcement 3
+
+The image file exists. Its presence is not evidence that it represents any of these works.
+
+### Shared preview assignments
+
+- \`images/Geztalt/geztalt_scr_2.png\` is assigned to Geztålt, Geztålt interview and Tanerlach.
+- \`images/Photoseries/set 1  portraits /portraits_preview.png\` is assigned to Autoportrait and Portraits.
+- \`images/workinprogress 750x500.png\` is shared by the five placeholder records listed above.
+
+Do not split, duplicate or silently reassign these records based on preview filenames. Confirm the intended image against the original project/release assets or with the artist.
+
+
 ## Manifest-level caution list
 
 1. Generic WIP preview reused for Bogorodskoe, 山は覚えている, しあわせがこわい, Someone's voice and Lab Announcement 3. These are archive placeholders, not confirmed representative artwork.

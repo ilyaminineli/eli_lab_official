@@ -139,7 +139,7 @@ Acceptance:
 
 ## M05 — Verified artistic content inventory
 
-Status: cluster inventory consolidated and automated page/asset evidence report added; source-to-work and attribution verification continues. See docs/ARTISTIC_CONTENT_INVENTORY.md and the CI `artistic-content-audit.json` artifact.
+Status: all 41 manifest work pages and all 38 declared thumbnail files pass the structural audit; five generic previews, three shared-preview groups and five empty alt values remain for editorial/visual proof. See docs/ARTISTIC_CONTENT_INVENTORY.md and the CI `artistic-content-audit.json` artifact.
 
 Priority clusters:
 - Animation: EWP, Daly Syndrome, Get Hit Below, Bogorodskoe, The Last Day of Kasane Teto, Triple Baka, 山は覚えている and the Tetopocalypsis image cluster.
@@ -160,7 +160,7 @@ Editorial rules:
 Acceptance:
 - Every public directory card points to a verified page or clearly labelled archive record.
 - The manifest distinguishes public visibility, indexability, featured state and directory inclusion.
-- Every published work has a present local page and declared preview file; identity of the preview and factual metadata remain subject to source proof.
+- Every manifest record has a present local page and every declared local preview exists; preview identity, empty-alt descriptions and all factual metadata remain subject to source proof.
 - Unresolved questions are listed for editorial proof, not guessed.
 
 ## M06 — Biography, practice and documentation architecture
