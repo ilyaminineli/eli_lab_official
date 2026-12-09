@@ -4,7 +4,7 @@ import { mkdtemp, mkdir, writeFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { spawnSync } from "node:child_process";
-import { SITE_ORIGIN, PUBLIC_WORKS, getSitemapRoutes } from "../data/public-works.mjs";
+import { SITE_ORIGIN, PUBLIC_DIRECTORY_ROUTES, PUBLIC_WORKS, getSitemapRoutes } from "../data/public-works.mjs";
 import { buildSitemapXml } from "../scripts/generate-sitemap.mjs";
 
 const repoRoot = new URL("..", import.meta.url).pathname;
@@ -32,9 +32,12 @@ test("validator accepts a complete fixture and rejects missing page metadata", a
       await mkdir(dirname(file), { recursive: true });
       await writeFile(file, page(route, !record));
     }
-    for (const work of PUBLIC_WORKS) {
-      if (!work.thumbnail) continue;
-      const file = join(fixture, work.thumbnail.replace(/^\/+/, ""));
+    const publicImages = new Set([
+      ...PUBLIC_WORKS.filter((work) => work.thumbnail).map((work) => work.thumbnail),
+      ...PUBLIC_DIRECTORY_ROUTES.filter((page) => page.thumbnail).map((page) => page.thumbnail),
+    ]);
+    for (const image of publicImages) {
+      const file = join(fixture, image.replace(/^\/+/, ""));
       await mkdir(dirname(file), { recursive: true });
       await writeFile(file, "fixture image placeholder");
     }
