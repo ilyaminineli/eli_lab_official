@@ -27,6 +27,9 @@ function instantiate(source, route, title, section, sectionIndexPath) {
     .replaceAll("WORK TYPE", "Object work")
     .replaceAll("YEAR — only when confirmed", "2022")
     .replaceAll("YEAR", "2022")
+    .replaceAll("A factual, work-specific description based on verified source material.", "Verified example description.")
+    .replaceAll("WORK-IMAGE.png", "verified-example-work.png")
+    .replaceAll("Describe the actual visible image", "A verified example image description")
     .replaceAll("WORK DESCRIPTION — replace with verified text, or remove this paragraph.", "Verified description.");
 }
 function assertUniqueMetadata(html) {
@@ -34,6 +37,10 @@ function assertUniqueMetadata(html) {
   assert.equal(count(html, /<meta\s+name="description"/gi), 1);
   assert.equal(count(html, /<link\s+rel="canonical"/gi), 1);
   assert.equal(count(html, /<meta\s+property="og:url"/gi), 1);
+  assert.equal(count(html, /<meta\s+property="og:title"/gi), 1);
+  assert.equal(count(html, /<meta\s+property="og:description"/gi), 1);
+  assert.equal(count(html, /<meta\s+name="twitter:title"/gi), 1);
+  assert.equal(count(html, /<meta\s+name="twitter:description"/gi), 1);
 }
 
 test("NXT template keeps one versioned shell and all five optional patterns in comments", async () => {
@@ -83,6 +90,18 @@ test("NXT placeholder substitution resolves from root, category and nested-detai
     const rendered = instantiate(source, route, title, section, sectionIndexPath);
     const active = stripComments(rendered);
     assert.doesNotMatch(active, /RELATIVE_ROOT|PAGE\/PATH\.html|SECTION_INDEX_PATH/);
+    for (const placeholder of [
+      "WORK TITLE",
+      "WORK TYPE",
+      "WORK-IMAGE.png",
+      "Describe the actual visible image",
+      "A factual, work-specific description based on verified source material.",
+      "YEAR",
+      "SECTION",
+      "WORK DESCRIPTION",
+    ]) {
+      assert.ok(!active.includes(placeholder), "published copy retains placeholder: " + placeholder);
+    }
     assertUniqueMetadata(active);
     assert.ok(active.includes('<h1 class="page-header">' + title + '</h1>'));
     assert.match(active, /data-nxt-shell="v1"/);
