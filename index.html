@@ -124,14 +124,15 @@
     <!-- Portfolio Section -->
     <div id="portfolioContainer" class="portfolio-section"></div>
     <script type="module">
-      import { createPortfolio } from './js/projects_3.js';
+      import { createPortfolio, selectPublicWorks } from './js/projects_3.js';
       import { PUBLIC_WORKS } from './data/public-works.mjs';
+
       document.addEventListener('DOMContentLoaded', () => {
-        const featured = PUBLIC_WORKS.filter((work) => work.featured && work.indexable).map((work) => ({
-          link: work.route,
-          imgSrc: work.featuredThumbnail || work.thumbnail,
-          alt: work.alt,
-        }));
+        const featured = selectPublicWorks(PUBLIC_WORKS, {
+          featuredOnly: true,
+          indexableOnly: true,
+        });
+
         createPortfolio(featured, 'portfolioContainer');
       });
     </script>
