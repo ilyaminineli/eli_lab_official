@@ -78,10 +78,10 @@ test("Geztålt event records sit outside the hero grid and use valid event route
 
 test("Concert at LA documentary images have contextual alternatives and named carousel controls", () => {
   const html = read("html/extra/live_events/la1.html");
-  const images = [...html.matchAll(/<img\\b[^>]*>/gi)].map((match) => match[0]);
+  const images = [...html.matchAll(/<img\b[^>]*>/gi)].map((match) => match[0]);
   assert.equal(images.length, 5, "the five existing event photographs remain present");
   for (const [index, image] of images.entries()) {
-    const alt = image.match(/\\balt="([^"]*)"/i)?.[1] || "";
+    const alt = image.match(/\balt="([^"]*)"/i)?.[1] || "";
     assert.ok(alt.trim().length > 0, "event photograph " + (index + 1) + " needs contextual alt text");
   }
   assert.match(html, /aria-label="Previous image"/);
