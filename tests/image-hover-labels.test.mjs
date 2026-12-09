@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
-  calculateImageLabelMetrics,
+  IMAGE_LABEL_SCALE_PRESETS,
   calculateImageLabelScale,
+  getImageReplacementType,
   formatJapaneseEraDate,
   resolveJapaneseTitle,
   buildImageHoverLabel,
@@ -24,24 +25,59 @@ class FakeElement {
 const fakeDocument = {
   createElement(tagName) { return new FakeElement(tagName); },
 };
+function fakeImage({ matches = [], closest = {} } = {}) {
+  return {
+    matches(selector) { return matches.includes(selector); },
+    closest(selector) { return closest[selector] || null; },
+  };
+}
 
-test("uses independent X/Y geometry scales and the limiting type scale for all five placeholders", () => {
-  const cases = [
-    [600, 300, 0.811, 0.612, 0.612],
-    [700, 450, 0.946, 0.918, 0.918],
-    [750, 450, 1.014, 0.918, 0.918],
-    [750, 500, 1.014, 1.02, 1.014],
-    [900, 300, 1.216, 0.612, 0.612],
-  ];
-  for (const [width, height, scaleX, scaleY, typeScale] of cases) {
-    assert.deepEqual(calculateImageLabelMetrics(width, height), {
-      scaleX, scaleY, typeScale,
-    });
-    assert.equal(calculateImageLabelScale(width, height), typeScale);
-  }
-  assert.deepEqual(calculateImageLabelMetrics(0, 0), {
-    scaleX: 1, scaleY: 1, typeScale: 1,
+test("uses one fixed uniform scale for the five authored mockups", () => {
+  assert.deepEqual(IMAGE_LABEL_SCALE_PRESETS, {
+    "600x300": 0.612,
+    "700x450": 0.918,
+    "750x450": 0.918,
+    "750x500": 1.014,
+    "900x300": 0.612,
   });
+  for (const [size, scale] of Object.entries(IMAGE_LABEL_SCALE_PRESETS)) {
+    const [width, height] = size.split("x").map(Number);
+    assert.equal(calculateImageLabelScale(width, height), scale);
+  }
+  assert.equal(calculateImageLabelScale(370, 245), 0.5);
+  assert.equal(calculateImageLabelScale(0, 0), 1);
+});
+
+test("enhances preview groups but leaves ordinary single images untouched", () => {
+  assert.equal(getImageReplacementType(fakeImage()), "");
+
+  assert.equal(getImageReplacementType(fakeImage({
+    closest: { ".img-portfolio": {} },
+  })), "portfolio-preview");
+
+  assert.equal(getImageReplacementType(fakeImage({
+    closest: { ".eli-image-preview-group": {} },
+  })), "preview-group");
+
+  assert.equal(getImageReplacementType(fakeImage({
+    closest: { ".carousel-inner": { querySelectorAll: () => [{}, {}] } },
+  })), "carousel");
+
+  assert.equal(getImageReplacementType(fakeImage({
+    closest: { ".carousel-inner": { querySelectorAll: () => [{}] } },
+  })), "");
+
+  assert.equal(getImageReplacementType(fakeImage({
+    closest: { ".eli-image-archive": { querySelectorAll: () => [{}, {}, {}] } },
+  })), "archive-gallery");
+
+  assert.equal(getImageReplacementType(fakeImage({
+    closest: { ".row": { querySelectorAll: () => [{}, {}] } },
+  })), "thumbnail-gallery");
+
+  assert.equal(getImageReplacementType(fakeImage({
+    matches: ["[data-eli-image-replacement]"],
+  })), "explicit");
 });
 
 test("recognizes generated carousel alt text without discarding real descriptions", () => {
@@ -50,14 +86,11 @@ test("recognizes generated carousel alt text without discarding real description
   assert.equal(isGeneratedImageAlt("A performer in a rehearsal room"), false);
 });
 
-test("formats the live stamp date in the Japanese imperial calendar and JST", () => {
-  assert.equal(
-    formatJapaneseEraDate(new Date("2026-12-09T03:00:00.000Z")),
-    "令和08年12月09日",
-  );
+test("formats the dynamic Japanese-era stamp date in JST", () => {
+  assert.equal(formatJapaneseEraDate(new Date("2026-12-09T03:00:00.000Z")), "令和08年12月09日");
 });
 
-test("resolves title readings from explicit metadata, known names and katakana", () => {
+test("resolves Japanese titles from explicit metadata, work IDs and katakana", () => {
   assert.equal(resolveJapaneseTitle({ id: "3d-essentials", title: "3D Essentials" }), "3D基本");
   assert.equal(resolveJapaneseTitle({ id: "triple-baka", title: "Triple Baka" }), "トリプルバカ");
   assert.equal(resolveJapaneseTitle({ title: "Triple Baka" }), "トリプルバカ");
@@ -66,7 +99,7 @@ test("resolves title readings from explicit metadata, known names and katakana",
   assert.equal(resolveJapaneseTitle({ titleJa: "半空間アパート", title: "Semi-Spatial Apartment" }), "半空間アパート");
 });
 
-test("builds the enlarged Figma title hierarchy and date seal", () => {
+test("builds the enlarged Figma title hierarchy and segmented date seal", () => {
   const label = buildImageHoverLabel({
     id: "triple-baka",
     title: "Triple Baka by Ilya Minin (Eli)",
@@ -74,11 +107,9 @@ test("builds the enlarged Figma title hierarchy and date seal", () => {
     titleJa: "トリプルバカ",
     date: new Date("2026-12-09T03:00:00.000Z"),
   }, fakeDocument);
-
   assert.equal(label.className, "eli-hover-label");
   assert.equal(label.attributes.role, "img");
   assert.equal(label.attributes["aria-label"], "トリプルバカ / Triple Baka");
-
   const canvas = label.children[0];
   assert.equal(canvas.className, "eli-hover-label__canvas");
   const poster = canvas.children[0];
@@ -87,35 +118,30 @@ test("builds the enlarged Figma title hierarchy and date seal", () => {
   const bilingual = titleGroup.children[0];
   assert.equal(bilingual.children[0].children[0].textContent, "トリプルバカ");
   assert.equal(bilingual.children[1].children[0].textContent, "Triple Baka");
-
   const stamp = titleGroup.children[1];
   assert.equal(stamp.children[0].textContent, "エ");
   assert.equal(stamp.children[1].textContent, "リ");
   const date = stamp.children[2];
   assert.equal(date.getAttribute("datetime"), "2026-12-09");
-  assert.deepEqual(date.children.map((part) => part.textContent), [
-    "令和", "08", "年", "12", "月", "09", "日",
-  ]);
+  assert.deepEqual(date.children.map((part) => part.textContent), ["令和", "08", "年", "12", "月", "09", "日"]);
 });
 
-test("CSS makes the replacement visible by default, uses SVG type sizes and preserves carousel frame sizing", async () => {
+test("one outer transform scales typography, frame and badge together", async () => {
   const { readFile } = await import("node:fs/promises");
   const css = await readFile(new URL("../css/modern-business.css", import.meta.url), "utf8");
-  assert.ok(css.includes(".eli-hover-label {"));
-  assert.ok(css.includes("opacity: 1;"));
-  assert.ok(css.includes("visibility: visible;"));
-  assert.ok(css.includes(".eli-hover-frame > img {"));
-  assert.ok(css.includes("opacity: 0 !important;"));
-  assert.ok(css.includes("visibility: hidden !important;"));
-  assert.ok(css.includes("font-size: calc(101px * var(--eli-hover-type-scale, 1));"));
-  assert.ok(css.includes("font-size: calc(57.0169px * var(--eli-hover-type-scale, 1));"));
-  assert.ok(css.includes('"MS UI Gothic"'));
-  assert.ok(css.includes('"Meiryo UI"'));
-  assert.ok(css.includes(".carousel-inner > .item > .eli-hover-frame {\n  display: table;"));
+  assert.match(css, /transform:\s*translate\(-50%,\s*-50%\) scale\(var\(--eli-image-scale, 1\)\)/);
+  assert.match(css, /\.eli-hover-label__stamp\s*\{[\s\S]*?width:\s*82px;[\s\S]*?height:\s*123px;/);
+  assert.match(css, /font-size:\s*101px;/);
+  assert.match(css, /font-size:\s*57\.0169px;/);
+  assert.doesNotMatch(css, /--eli-hover-scale-x|--eli-hover-scale-y|--eli-hover-type-scale/);
+  assert.match(css, /\.eli-hover-label\s*\{[\s\S]*?opacity:\s*1;[\s\S]*?visibility:\s*visible;/);
+  assert.match(css, /\.eli-hover-frame\s*>\s*img\s*\{[\s\S]*?opacity:\s*0\s*!important;[\s\S]*?visibility:\s*hidden\s*!important;/);
 });
 
-test("the enhancer targets every responsive image, including carousel images", async () => {
+test("the enhancer does not globally target ordinary img-responsive elements", async () => {
   const { readFile } = await import("node:fs/promises");
   const source = await readFile(new URL("../js/image-hover-labels.js", import.meta.url), "utf8");
-  assert.match(source, /'img.img-responsive'/);
+  assert.doesNotMatch(source, /'img\.img-responsive'/);
+  assert.match(source, /'\.img-portfolio img'/);
+  assert.match(source, /'\.carousel-inner > \.item > img'/);
 });

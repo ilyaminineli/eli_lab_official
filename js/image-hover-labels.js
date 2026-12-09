@@ -145,14 +145,44 @@ const CATEGORY_TITLES_JA = Object.freeze({
 });
 
 const IMAGE_SELECTOR = [
-  'img.img-responsive',
-  'img.img-hover',
-  '.eli-image-archive-item img',
+  '.img-portfolio img',
+  '.eli-image-preview-group img',
+  '.carousel-inner > .item > img',
+  '.carousel-inner > .item > a > img',
   '.eli-image-archive img',
-  '.eli-project-media img',
-  '[data-nxt-pattern="photo-series"] img',
   '.photo-collection-grid img',
+  '.row .thumbnail img.img-responsive',
+  'img[data-eli-image-replacement]',
 ].join(', ');
+
+export const IMAGE_LABEL_SCALE_PRESETS = Object.freeze({
+  "600x300": 0.612,
+  "700x450": 0.918,
+  "750x450": 0.918,
+  "750x500": 1.014,
+  "900x300": 0.612,
+});
+
+export function getImageReplacementType(image) {
+  if (!image || typeof image.closest !== "function") return "";
+  if (image.matches?.("[data-eli-image-replacement]")) return "explicit";
+  if (image.closest(".img-portfolio")) return "portfolio-preview";
+  if (image.closest(".eli-image-preview-group")) return "preview-group";
+
+  const carousel = image.closest(".carousel-inner");
+  if (carousel && carousel.querySelectorAll?.(".item").length > 1) return "carousel";
+
+  const archive = image.closest(".eli-image-archive");
+  if (archive && archive.querySelectorAll?.(".eli-image-archive-item").length > 1) return "archive-gallery";
+
+  const collection = image.closest(".photo-collection-grid");
+  if (collection && collection.querySelectorAll?.("figure").length > 1) return "photo-collection";
+
+  const row = image.closest(".row");
+  if (row && row.querySelectorAll?.(".thumbnail img.img-responsive").length > 1) return "thumbnail-gallery";
+
+  return "";
+}
 
 function text(value) {
   return value == null ? '' : String(value).trim();
@@ -178,30 +208,24 @@ function containsJapanese(value) {
   return /[\u3040-\u30ff\u3400-\u9fff]/u.test(text(value));
 }
 
-export function calculateImageLabelMetrics(width, height) {
+export function calculateImageLabelScale(width, height) {
   const renderedWidth = Number(width);
   const renderedHeight = Number(height);
+  if (!Number.isFinite(renderedWidth) || !Number.isFinite(renderedHeight) ||
+      renderedWidth <= 0 || renderedHeight <= 0) return 1;
+
+  const roundedWidth = Math.round(renderedWidth);
+  const roundedHeight = Math.round(renderedHeight);
+  const preset = IMAGE_LABEL_SCALE_PRESETS[roundedWidth + "x" + roundedHeight];
+
   if (
-    !Number.isFinite(renderedWidth) ||
-    !Number.isFinite(renderedHeight) ||
-    renderedWidth <= 0 ||
-    renderedHeight <= 0
-  ) {
-    return { scaleX: 1, scaleY: 1, typeScale: 1 };
-  }
+    preset &&
+    Math.abs(renderedWidth - roundedWidth) < 1 &&
+    Math.abs(renderedHeight - roundedHeight) < 1
+  ) return preset;
 
-  const scaleX = renderedWidth / 740;
-  const scaleY = renderedHeight / 490;
-  const typeScale = Math.min(2.5, Math.max(0.15, Math.min(scaleX, scaleY)));
-  return {
-    scaleX: Number(scaleX.toFixed(3)),
-    scaleY: Number(scaleY.toFixed(3)),
-    typeScale: Number(typeScale.toFixed(3)),
-  };
-}
-
-export function calculateImageLabelScale(width, height) {
-  return calculateImageLabelMetrics(width, height).typeScale;
+  const fittedScale = Math.min(renderedWidth / 740, renderedHeight / 490);
+  return Number(Math.min(2.5, Math.max(0.15, fittedScale)).toFixed(3));
 }
 
 export function formatJapaneseEraDate(date) {
@@ -467,11 +491,16 @@ function compactHoverTitle(value) {
     .replace(/\s+by\s+.+$/i, "")
     .replace(/\s*\((?:19|20)\d{2}(?:[–—-](?:19|20)\d{2})?\)\s*$/, "")
     .replace(/\s*[|—–]\s*(?:game|animation|audio|artwork)?\s*archive.*$/i, "")
+    .replace(/\s+(?:cgi(?:\s*\/\s*3d)?|3d|animation|installation|music video|album cover|photographic series|photo series|preview|study)(?:\s+(?:preview|study|work))?$/i, "")
     .trim();
 }
 
 export function isGeneratedImageAlt(value) {
-  return /\bimage\s*\d+$/i.test(text(value));
+  const alt = text(value);
+  return (
+    /\bimage\s*\d+$/i.test(alt) ||
+    /^(?:animation preview|archive preview|project preview)$/i.test(alt)
+  );
 }
 
 function readText(root, selectors) {
@@ -483,65 +512,49 @@ function readText(root, selectors) {
   return '';
 }
 
+function titleFromLinkedRoute(image) {
+  const anchor = image.closest("a[href]");
+  const href = text(anchor?.getAttribute("href") || anchor?.href);
+  if (!href) return "";
+  let leaf = href.split(/[?#]/, 1)[0].split("/").pop() || "";
+  try { leaf = decodeURIComponent(leaf); } catch {}
+  leaf = leaf.replace(/\.html?$/i, "").replace(/[()]/g, " ");
+  leaf = leaf.replace(/[_-]+/g, " ").replace(/\s+/g, " ").trim();
+  return leaf ? leaf.replace(/\b\w/g, (character) => character.toUpperCase()) : "";
+}
+
 function imageLabelData(image) {
   const main = image.closest("main");
-  const pageHeading = readText(main, [
-    ".archive-page-heading h1",
-    "h1.page-header",
-    "h1",
-  ]);
+  const pageHeading = readText(main, [".archive-page-heading h1", "h1.page-header", "h1"]);
   const card = image.closest(".img-portfolio");
   const archiveItem = image.closest(".eli-image-archive-item");
   const figure = image.closest("figure");
 
-  let rawTitle = firstText(
-    image.dataset && image.dataset.hoverTitleEn,
-    image.dataset && image.dataset.hoverTitle,
-  );
-  if (!rawTitle && card) {
-    rawTitle = readText(card, [".project-caption h3", "h3", "h2"]);
-  }
-  if (!rawTitle && archiveItem) {
-    rawTitle = readText(archiveItem, ["h3", "h2", "figcaption"]);
-  }
-  if (!rawTitle && figure) {
-    rawTitle = readText(figure, ["figcaption", "h3", "h2"]);
-  }
+  let rawTitle = firstText(image.dataset && image.dataset.hoverTitleEn,
+    image.dataset && image.dataset.hoverTitle);
+  if (!rawTitle && card) rawTitle = readText(card, [".project-caption h3", "h3", "h2"]);
+  if (!rawTitle && archiveItem) rawTitle = readText(archiveItem, ["h3", "h2", "figcaption"]);
+  if (!rawTitle && figure) rawTitle = readText(figure, ["figcaption h3", "h3", "h2", "figcaption"]);
 
   const carouselSlide = image.closest(".carousel-inner > .item");
   const altText = text(image.alt);
-  if (!rawTitle && carouselSlide && pageHeading) {
-    rawTitle = pageHeading;
-  }
-  if (!rawTitle && altText && !isGeneratedImageAlt(altText)) {
-    rawTitle = altText;
-  }
+  if (!rawTitle && carouselSlide && pageHeading) rawTitle = pageHeading;
+  if (!rawTitle && altText && !isGeneratedImageAlt(altText)) rawTitle = altText;
+  if (!rawTitle) rawTitle = titleFromLinkedRoute(image);
   if (!rawTitle) {
-    rawTitle = firstText(
-      pageHeading,
-      image.getAttribute && image.getAttribute("data-title"),
-      image.title,
-      document.title,
-      "Artwork",
-    );
+    rawTitle = firstText(pageHeading, image.getAttribute && image.getAttribute("data-title"),
+      image.title, document.title, "Artwork");
   }
 
   const titleEn = compactHoverTitle(rawTitle) || rawTitle;
   return {
-    id: firstText(
-      image.dataset && image.dataset.hoverId,
-      main && main.dataset && main.dataset.workId,
-    ),
-    category: firstText(
-      image.dataset && image.dataset.hoverCategoryKey,
-      main && main.dataset && main.dataset.workCategory,
-    ),
+    id: firstText(image.dataset && image.dataset.hoverId, main && main.dataset && main.dataset.workId),
+    category: firstText(image.dataset && image.dataset.hoverCategoryKey,
+      main && main.dataset && main.dataset.workCategory),
     title: titleEn,
     hoverTitleEn: firstText(image.dataset && image.dataset.hoverTitleEn, titleEn),
-    titleJa: firstText(
-      image.dataset && image.dataset.hoverTitleJa,
-      main && main.dataset && main.dataset.workTitleJa,
-    ),
+    titleJa: firstText(image.dataset && image.dataset.hoverTitleJa,
+      main && main.dataset && main.dataset.workTitleJa),
     date: new Date(),
   };
 }
@@ -567,11 +580,8 @@ function observeFrame(frame, label, image) {
     const rect = frame.getBoundingClientRect();
     const renderedWidth = Number(width) || rect.width;
     const renderedHeight = Number(height) || rect.height;
-    const metrics = calculateImageLabelMetrics(renderedWidth, renderedHeight);
-
-    frame.style.setProperty("--eli-hover-scale-x", String(metrics.scaleX));
-    frame.style.setProperty("--eli-hover-scale-y", String(metrics.scaleY));
-    frame.style.setProperty("--eli-hover-type-scale", String(metrics.typeScale));
+    const scale = calculateImageLabelScale(renderedWidth, renderedHeight);
+    frame.style.setProperty("--eli-image-scale", String(scale));
     fitLabelLines(label);
   };
 
@@ -585,40 +595,31 @@ function observeFrame(frame, label, image) {
   } else {
     measure(0, 0);
     globalThis.addEventListener && globalThis.addEventListener(
-      "resize",
-      () => measure(0, 0),
-      { passive: true },
+      "resize", () => measure(0, 0), { passive: true },
     );
   }
 
-  image.addEventListener && image.addEventListener(
-    "load",
-    () => measure(0, 0),
-    { once: true },
-  );
+  image.addEventListener && image.addEventListener("load", () => measure(0, 0), { once: true });
   if (globalThis.document && globalThis.document.fonts && globalThis.document.fonts.ready) {
     globalThis.document.fonts.ready.then(() => measure(0, 0));
   }
 }
 
 function enhanceImage(image) {
-  if (!image || image.closest('.eli-hover-frame') || !image.parentNode) return false;
+  if (
+    !image ||
+    !getImageReplacementType(image) ||
+    image.closest(".eli-hover-frame") ||
+    !image.parentNode
+  ) return false;
 
   const parent = image.parentNode;
-  const link = image.closest('a');
-  if (link && link.classList) link.classList.add('eli-hover-link');
+  const link = image.closest("a");
+  if (link && link.classList) link.classList.add("eli-hover-link");
 
-  const frame = document.createElement('span');
-  frame.className = 'eli-hover-frame';
-  frame.setAttribute('data-eli-hover-frame', 'true');
-
-  // Move the legacy portfolio spacing/entry animation to the wrapper, so the
-  // measured frame remains the exact rendered image box.
-  if (image.classList && image.classList.contains('img-portfolio')) {
-    image.classList.remove('img-portfolio');
-    frame.classList.add('img-portfolio');
-  }
-
+  const frame = document.createElement("span");
+  frame.className = "eli-hover-frame";
+  frame.setAttribute("data-eli-hover-frame", "true");
   parent.insertBefore(frame, image);
   frame.appendChild(image);
 
