@@ -1,54 +1,57 @@
-export function createVideoGallery(container, sectionsData) {
-  container.innerHTML = ""; // Clear existing content
+import {
+  resolvePortfolioContainer,
+  createPortfolioText,
+} from "./portfolio-core.js";
 
-  sectionsData.forEach(({ label, title, videos }) => {
-    // Create section element with aria-label
-    const section = document.createElement("section");
-    section.className = "video-section";
-    section.setAttribute("aria-label", label);
+/**
+ * Render grouped embedded-video records using the shared safe DOM helpers.
+ * Page-specific section/grid composition is preserved.
+ */
+export function createVideoGallery(target, sectionsData) {
+  const container = resolvePortfolioContainer(target);
+  if (!container) return false;
 
-    // Section title
-    const h2 = document.createElement("h2");
-    h2.className = "section-title";
-    h2.textContent = title;
-    section.appendChild(h2);
+  container.replaceChildren();
+  const sections = Array.isArray(sectionsData) ? sectionsData : [];
 
-    // Grid container for video items
-    const grid = document.createElement("div");
-    grid.className = "video-grid";
+  sections.forEach(({ label, title, videos } = {}) => {
+    const section = createPortfolioText("section", "", "video-section");
+    if (label) section.setAttribute("aria-label", String(label));
+
+    const heading = createPortfolioText("h2", title || "", "section-title");
+    section.appendChild(heading);
+
+    const grid = createPortfolioText("div", "", "video-grid");
     grid.setAttribute("role", "list");
 
-    videos.forEach(({ src, title, description }) => {
-      const item = document.createElement("div");
-      item.className = "video-item";
+    const entries = Array.isArray(videos) ? videos : [];
+    entries.forEach(({ src, title: videoTitle, description } = {}) => {
+      const item = createPortfolioText("div", "", "video-item");
       item.setAttribute("role", "listitem");
 
-      const wrapper = document.createElement("div");
-      wrapper.className = "video-wrapper";
+      if (src) {
+        const wrapper = createPortfolioText("div", "", "video-wrapper");
+        const iframe = document.createElement("iframe");
+        iframe.src = String(src);
+        iframe.title = String(videoTitle || title || "Embedded video");
+        iframe.loading = "lazy";
+        iframe.allowFullscreen = true;
+        wrapper.appendChild(iframe);
+        item.appendChild(wrapper);
+      }
 
-      const iframe = document.createElement("iframe");
-      iframe.src = src;
-      iframe.title = title;
-      iframe.loading = "lazy";
-      iframe.allowFullscreen = true;
-
-      wrapper.appendChild(iframe);
-      item.appendChild(wrapper);
-
-      const h3 = document.createElement("h3");
-      h3.className = "video-title";
-      h3.textContent = title;
-      item.appendChild(h3);
-
-      const p = document.createElement("p");
-      p.className = "video-description";
-      p.textContent = description;
-      item.appendChild(p);
-
+      if (videoTitle) {
+        item.appendChild(createPortfolioText("h3", videoTitle, "video-title"));
+      }
+      if (description) {
+        item.appendChild(createPortfolioText("p", description, "video-description"));
+      }
       grid.appendChild(item);
     });
 
     section.appendChild(grid);
     container.appendChild(section);
   });
+
+  return true;
 }
