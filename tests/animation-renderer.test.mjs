@@ -60,7 +60,7 @@ test("animation renderer tolerates incomplete media and keeps legacy row geometr
 
     const second = target.children[2];
     assert.equal(second.className, "row animation-work-row eli-image-preview-group");
-    assert.equal(second.children[0].children[0].tagName, "A");
+    assert.equal(second.children[0].children[0].tagName, "IMG", "unlinked preview remains a direct image");
     assert.equal(second.children[1].children.length, 1, "preview title is supplied by the image replacement");
     assert.equal(second.children[0].children[0].src, "/images/preview.png");
 
