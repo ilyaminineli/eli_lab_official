@@ -8,6 +8,7 @@ class FakeElement {
     this.tagName = tagName.toUpperCase();
     this.children = [];
     this.attributes = {};
+    this.dataset = {};
     this.className = "";
     this.classList = {
       add: (...names) => {
@@ -79,12 +80,14 @@ test("legacy image carousel builds accessible slides and controls with safe DOM 
   assert.equal(firstSlide.attributes["aria-hidden"], "false");
   assert.equal(firstSlide.children[0].src, "/images/one.jpg");
   assert.equal(firstSlide.children[0].alt, "A performer in a rehearsal room.");
+  assert.equal(firstSlide.children[0].dataset.hoverTitleEn, "Example project");
 
   assert.equal(secondSlide.className, "item");
   assert.equal(secondSlide.attributes["aria-label"], "2 of 2");
   assert.equal(secondSlide.attributes["aria-hidden"], "true");
   assert.equal(secondSlide.children[0].src, "/images/two.jpg");
   assert.equal(secondSlide.children[0].alt, "Example project image 2");
+  assert.equal(secondSlide.children[0].dataset.hoverTitleEn, "Example project");
 
   const previous = carousel.children[1];
   const next = carousel.children[2];
