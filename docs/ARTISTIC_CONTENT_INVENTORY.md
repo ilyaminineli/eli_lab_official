@@ -5,6 +5,29 @@ Primary structured source: data/public-works.mjs
 Page/archive sources: current HTML destination pages and ARCHIVE_INVENTORY.md  
 Status: source-backed working register, not a final artist-approved catalogue. `scripts/artistic-content-audit.mjs` now checks every `PUBLIC_WORKS` record against its local page, declared thumbnail files, page image references, generic-placeholder filenames and thumbnail reuse. CI stores the record-level JSON report at `artifacts/artistic-content-audit.json`. A manifest entry and existing page prove that the site currently represents a record; they do not independently prove authorship, medium, date, title history or collaborator roles.
 
+
+## Tracked media baseline
+
+A direct count of tracked Git blobs under `images/` on the current `dev` tree gives **631 files**: 525 PNG, 37 JPG, 30 JPEG, 35 MP4, two TTF, one SVG and one TXT. That is 592 raster image files plus video, typeface, vector and source-note files. Directory entries are not counted.
+
+| Tracked cluster | File count | What the count establishes |
+|---|---:|---|
+| `images/Animation/Tetopocalypsis*` | 16 | Ten numbered primary images and six additional images are present; identity as a standalone work remains unverified. |
+| `images/Animation/the_last_day_of_KT*` | 17 | JPG/PNG and additional stills are present; duplicate formats should be treated as export variants until checked. |
+| `images/Animation/triple_baka_screens*` | 5 | Five screenshot files are present across JPG/PNG variants. |
+| `images/CG/3D ESSENTIALS (2020-2021)/` | 12 | Twelve study files are present in the named cluster. |
+| `images/CG/Latest/` | 2 | Bloody and Bloody 2 are represented by two files. |
+| `images/CG/Teto/` | 52 | A large Teto-related CG cluster exists; it must not automatically be split into independent works. |
+| `images/CG Design Ilya Minin (Eli)/` | 24 | Design, mockup, motion-design and online-shop assets are tracked together. |
+| `images/CG For Site/` | 66 | Site-support material includes separate 3D, album-cover and event/design groupings. |
+| `images/Artwork/` | 49 | Physical-practice folders contain graphics, installation, mixed-technique, painting and single-photo material. |
+| `images/Photoseries/` | 46 | Named photographic series and their previews are present. |
+| `images/Serial Experiments Lens/` | 49 | Parent-series, set and Uncanny Bar imagery are present in one archive cluster. |
+| `images/Collaborations/` | 17 | Image material exists for the collaboration taxonomy; filenames do not prove individual roles. |
+| `images/Performances/` | 7 | Performance documentation and the Meatpacking source note/artwork files are present. |
+
+These counts are path-based. They are not counts of artworks, unique photographs, final exports or verified credits. The same visual may exist in multiple formats, and supporting design material may live beside portfolio assets. Use the source project, dated documentation or artist confirmation to determine identity and relationships.
+
 ## Verification states
 
 - **Page-backed:** the current manifest points to an existing page; the title and record structure are represented on the site.
