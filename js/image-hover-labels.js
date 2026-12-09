@@ -45,6 +45,7 @@ const JAPANESE_TITLES_BY_ID = Object.freeze({
 const JAPANESE_TITLES_BY_NAME = Object.freeze({
   '3d essentials': '3D基本',
   'eli lab': 'エリラボ',
+  'eli lab ilya minin': 'エリラボ',
   'semi-spatial apartment': 'セミ・スペーシャル・アパートメント',
   'painting studies': 'ペインティング・スタディーズ',
   'mixed technique': 'ミックスト・テクニック',
@@ -120,6 +121,7 @@ const KATAKANA_WORDS = Object.freeze({
   study: 'スタディ',
   technique: 'テクニック',
   unreal: 'アンリアル',
+  unlisted: 'アンリステッド',
   video: 'ビデオ',
 });
 const CATEGORY_TITLES_JA = Object.freeze({
@@ -318,8 +320,8 @@ export function resolveJapaneseTitle(item) {
   return title.replace(/[A-Za-z]+/g, (word) => {
     const key = word.toLowerCase();
     if (KATAKANA_WORDS[key]) return KATAKANA_WORDS[key];
-    // Preserve an unlisted proper name as katakana letter names rather than
-    // replacing it with an unrelated archive/category label.
+    // Approximate unlisted Latin words phonetically in katakana. Curated
+    // aliases above take precedence whenever a title has an established reading.
     return romanToKatakana(word);
   });
 }

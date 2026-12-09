@@ -605,7 +605,7 @@ header.carousel .ntitle {
   text-align: center;
   writing-mode: vertical-rl;
   text-orientation: mixed;
-  font-family: "Bahnshift", serif;
+  font-family: "Meiryo UI", "MS UI Gothic", "Yu Gothic UI", "Yu Gothic", "Noto Sans JP", sans-serif;
   font-size: calc(32px * var(--eli-hover-scale, 1));
   font-weight: 500;
   line-height: 0.98;
@@ -620,7 +620,7 @@ header.carousel .ntitle {
   overflow: hidden;
   writing-mode: vertical-rl;
   text-orientation: mixed;
-  font-family: "Bahnshift", serif;
+  font-family: "Meiryo UI", "MS UI Gothic", "Yu Gothic UI", "Yu Gothic", "Noto Sans JP", sans-serif;
   font-size: calc(8px * var(--eli-hover-scale, 1));
   font-weight: 500;
   line-height: 1.12;
