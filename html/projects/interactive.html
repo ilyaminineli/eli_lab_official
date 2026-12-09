@@ -64,7 +64,7 @@
         const items = PUBLIC_WORKS
           .filter((work) => work.category === 'interactive' && work.showInDirectory && work.indexable)
           .map((work) => ({ link: work.route, imgSrc: work.thumbnail, alt: work.alt }));
-        createPortfolio(items, 'portfolioContainer', 'Earlier interactive work');
+        createPortfolio(items, 'portfolioContainer');
       });
     </script>
 
