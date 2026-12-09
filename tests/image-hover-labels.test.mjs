@@ -83,7 +83,7 @@ test("a concise hover subtitle does not replace the full archive title", () => {
     hoverTitleEn: "Triple Baka",
     titleJa: "トリプルバカ",
   }, fakeDocument);
-  const subtitle = label.children[0].children[0].children[0].children[1];
+  const subtitle = label.children[0].children[0].children[0].children[0].children[1];
   assert.equal(subtitle.children[0].textContent, "Triple Baka");
 });
 

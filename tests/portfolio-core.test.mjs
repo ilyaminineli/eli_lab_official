@@ -7,6 +7,7 @@ test("normalizes current manifest fields without losing legacy aliases", () => {
     id: "no-skin",
     category: "installation",
     titleJa: "ノー・スキン",
+    hoverTitleEn: "",
     title: "No Skin",
     route: "/works/no-skin.html",
     thumbnail: "/images/no-skin.png",
