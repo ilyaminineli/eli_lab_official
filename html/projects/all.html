@@ -66,10 +66,7 @@
       </div>
       <div class="row">
         <div class="col-lg-12">
-          <p>
-            Browse animation, sound, physical work, CGI, interactive projects,
-            games, performances and collaborations.
-          </p>
+          <p>Browse animation, sound, physical work, CGI, interactive projects, games, performances and collaborations.</p>
         </div>
       </div>
       <div id="portfolioContainer"></div>
@@ -78,15 +75,15 @@
         import { PUBLIC_DIRECTORY_ROUTES } from "../../data/public-works.mjs";
 
         document.addEventListener("DOMContentLoaded", () => {
-          const cards = PUBLIC_DIRECTORY_ROUTES.filter(
-            (page) => page.directoryGroup === "portfolio",
-          ).map((page) => ({
-            route: page.route,
-            title: page.title,
-            thumbnail: page.thumbnail,
-            alt: page.alt,
-            description: page.description,
-          }));
+          const cards = PUBLIC_DIRECTORY_ROUTES
+            .filter((page) => page.directoryGroup === "portfolio")
+            .map((page) => ({
+              route: page.route,
+              title: page.title,
+              thumbnail: page.thumbnail,
+              alt: page.alt,
+              description: page.description,
+            }));
 
           createPortfolio(cards, "portfolioContainer", "Browse by field", {
             showCaptions: true,
@@ -98,7 +95,8 @@
         <div class="row">
           <div class="col-lg-12"><p>&copy; eli_lab 2027</p></div>
         </div>
-   </main>
+      </footer>
+    </main>
     
     
     
