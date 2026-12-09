@@ -154,7 +154,7 @@ These image clusters contain additional documentation but should remain tied to 
 
 ### Collaborations
 
-Existing records include Anna Mikhaylova, Asya Melnikova, Blikk, Dynakyris, E6, Georgiy Orlov Davydovsky, Igor Yanovsky, Julia Baranyuk, Marysia Izdebska, Nipagana, Oleg Makarov, Romaner, Sasha E__B and additional records requiring enumeration.
+Existing records include Anna Mikhaylova, Asya Melnikova, Blikk, Dynakyris, E6, Georgiy Orlov Davydovsky, Igor Yanovsky, Julia Baranyuk (Takismana), Marysia Izdebska, Nipagana, Oleg Makarov, Romaner, Sasha E__B and additional records requiring enumeration.
 
 ## Historical source
 

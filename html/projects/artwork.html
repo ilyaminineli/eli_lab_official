@@ -59,17 +59,31 @@
       </div>
       <section class="row" aria-label="Physical art introduction">
         <div class="col-lg-12">
-          <p>Painting, drawing, photographic work, mixed techniques, installation and object-based practice. The existing archive is being expanded into individual records as titles, dates and material details are confirmed.</p>
+          <p>
+            Painting, drawing, photographic work, mixed techniques, installation
+            and object-based practice. The existing archive is being expanded
+            into individual records as titles, dates and material details are
+            confirmed.
+          </p>
         </div>
       </section>
       <div id="portfolioContainer"></div>
       <script type="module">
-        import { createPortfolio, selectPublicWorks } from "../../js/projects_3.js";
+        import {
+          createPortfolio,
+          selectPublicWorks,
+        } from "../../js/projects_3.js";
         import { PUBLIC_WORKS } from "../../data/public-works.mjs";
 
         document.addEventListener("DOMContentLoaded", () => {
           const items = selectPublicWorks(PUBLIC_WORKS, {
-            categories: ["drawing", "painting", "mixed-media", "installation", "photography"],
+            categories: [
+              "drawing",
+              "painting",
+              "mixed-media",
+              "installation",
+              "photography",
+            ],
             indexableOnly: true,
           }).map((work) => ({
             link: work.route,
@@ -79,10 +93,15 @@
             description: work.description,
           }));
 
-          createPortfolio(items, "portfolioContainer", "Selected Physical Works", {
-            showCaptions: true,
-            emptyMessage: "No public physical works are available yet.",
-          });
+          createPortfolio(
+            items,
+            "portfolioContainer",
+            "Selected Physical Works",
+            {
+              showCaptions: true,
+              emptyMessage: "No public physical works are available yet.",
+            },
+          );
         });
       </script>
       <footer>

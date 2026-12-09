@@ -1,14 +1,31 @@
 // Shared text-effects carousel header. Keep the exact same slide structure
 // on every slide: .fill is the background layer and .carousel-caption is its
 // sibling. This keeps .ntitle positioning predictable in the original CSS.
-export function injectTextEffectsHeader(targetSelector = "#text-effects-header") {
+export function injectTextEffectsHeader(
+  targetSelector = "#text-effects-header",
+) {
   const container = document.querySelector(targetSelector);
   if (!container) return false;
 
   const slides = [
     [
-      "The", "extent", "of", "distress", "and", "absence", "of", "peace",
-      "and", "of", "regard", "for", "others", "is", "shocking", "to", "witness",
+      "The",
+      "extent",
+      "of",
+      "distress",
+      "and",
+      "absence",
+      "of",
+      "peace",
+      "and",
+      "of",
+      "regard",
+      "for",
+      "others",
+      "is",
+      "shocking",
+      "to",
+      "witness",
     ],
     ["From", "Chaos", "to", "Pieces", "of", "the", "Whole"],
     ["Freundschaft", "und", "Zusammenarbeit"],
@@ -48,7 +65,8 @@ export function injectTextEffectsHeader(targetSelector = "#text-effects-header")
       span.className = `title-nword title-nword-${(index % 7) + 1}`;
       span.textContent = word;
       title.appendChild(span);
-      if (index < words.length - 1) title.appendChild(document.createTextNode(" "));
+      if (index < words.length - 1)
+        title.appendChild(document.createTextNode(" "));
     });
 
     titleContainer.appendChild(title);
@@ -58,10 +76,13 @@ export function injectTextEffectsHeader(targetSelector = "#text-effects-header")
   });
 
   carousel.appendChild(inner);
-  carousel.insertAdjacentHTML("beforeend", `
+  carousel.insertAdjacentHTML(
+    "beforeend",
+    `
     <a class="left carousel-control" href="#myCarousel" data-slide="prev" aria-label="Previous slide"><span class="icon-prev" aria-hidden="true"></span></a>
     <a class="right carousel-control" href="#myCarousel" data-slide="next" aria-label="Next slide"><span class="icon-next" aria-hidden="true"></span></a>
-  `);
+  `,
+  );
   container.replaceChildren(carousel);
   return true;
 }

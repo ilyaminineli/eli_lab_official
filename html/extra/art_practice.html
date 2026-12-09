@@ -36,14 +36,11 @@
       rel="canonical"
       href="https://elilab.vercel.app/html/extra/art_practice.html"
     />
-    
-    
 
     <meta
       property="og:url"
       content="https://elilab.vercel.app/html/extra/art_practice.html"
     />
-    
 
     <meta
       property="og:image"
@@ -68,26 +65,41 @@
         <div class="col-lg-12">
           <h1 class="page-header">Art Practice</h1>
           <p>
-            The practice moves between physical and digital material: objects, images, sound, constructed environments and systems of interaction. This archive brings together finished works, ongoing investigations and earlier studies. The categories below describe materials and methods rather than separate disciplines.
+            The practice moves between physical and digital material: objects,
+            images, sound, constructed environments and systems of interaction.
+            This archive brings together finished works, ongoing investigations
+            and earlier studies. The categories below describe materials and
+            methods rather than separate disciplines.
           </p>
         </div>
       </div>
       <section class="row" aria-labelledby="current-systems-heading">
         <div class="col-lg-12">
-          <h2 id="current-systems-heading" class="page-header">Ongoing systems</h2>
+          <h2 id="current-systems-heading" class="page-header">
+            Ongoing systems
+          </h2>
           <p>Long-term projects that connect several areas of the practice.</p>
         </div>
         <div class="col-md-4">
           <h3><a href="../projects/interactive.html">REAWARP</a></h3>
-          <p>Generative composition, rhythmic rupture, break genealogy and algorithmic musical research.</p>
+          <p>
+            Generative composition, rhythmic rupture, break genealogy and
+            algorithmic musical research.
+          </p>
         </div>
         <div class="col-md-4">
           <h3><a href="../projects/interactive.html">JIHANKI</a></h3>
-          <p>A memory archive and liminal interactive world organised through a vending-machine metaphor.</p>
+          <p>
+            A memory archive and liminal interactive world organised through a
+            vending-machine metaphor.
+          </p>
         </div>
         <div class="col-md-4">
           <h3><a href="../projects/interactive.html">AVTranslator</a></h3>
-          <p>An audiovisual performance environment connecting real-time visual generation and sound.</p>
+          <p>
+            An audiovisual performance environment connecting real-time visual
+            generation and sound.
+          </p>
         </div>
       </section>
 
@@ -96,20 +108,26 @@
         import { renderArtPracticeSection } from "../../js/artPracticeGallery.js";
         import { PUBLIC_WORKS } from "../../data/public-works.mjs";
 
-        const artPracticeItems = PUBLIC_WORKS
-          .filter((work) =>
+        const artPracticeItems = PUBLIC_WORKS.filter(
+          (work) =>
             work.public === true &&
             work.publicationStatus === "published" &&
             work.indexable === true &&
-            ["cgi", "drawing", "painting", "mixed-media", "installation", "photography"].includes(work.category)
-          )
-          .map((work) => ({
-            route: work.route,
-            thumbnail: work.thumbnail,
-            alt: work.alt,
-            title: work.title,
-            description: work.description,
-          }));
+            [
+              "cgi",
+              "drawing",
+              "painting",
+              "mixed-media",
+              "installation",
+              "photography",
+            ].includes(work.category),
+        ).map((work) => ({
+          route: work.route,
+          thumbnail: work.thumbnail,
+          alt: work.alt,
+          title: work.title,
+          description: work.description,
+        }));
 
         renderArtPracticeSection("art-practice-root", artPracticeItems);
       </script>

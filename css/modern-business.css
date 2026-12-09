@@ -307,7 +307,6 @@ body {
   }
 }
 
-
 /* Small structural refinements for the existing portfolio system.
    Keep these overrides separate from Bootstrap and preserve the original grid. */
 .eli-page {
@@ -392,7 +391,6 @@ header.carousel .ntitle {
   }
 }
 
-
 /* Shared grid contract for manifest-driven portfolio cards. */
 .portfolio-grid {
   display: flex;
@@ -417,7 +415,6 @@ header.carousel .ntitle {
 .portfolio-grid .project-description {
   margin-bottom: 0.65em;
 }
-
 
 /* About page refinements moved out of page-local style tags. */
 .eli-page-about {

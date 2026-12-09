@@ -14,9 +14,19 @@ export function resolvePortfolioContainer(target) {
 export function normalizePortfolioItem(work = {}, options = {}) {
   const item = work && typeof work === "object" ? work : {};
   return {
-    title: item.title || item.name || item.alt || options.fallbackTitle || "Untitled work",
+    title:
+      item.title ||
+      item.name ||
+      item.alt ||
+      options.fallbackTitle ||
+      "Untitled work",
     link: item.route || item.link || item.url || "#",
-    image: item.featuredThumbnail || item.thumbnail || item.imgSrc || item.image || "",
+    image:
+      item.featuredThumbnail ||
+      item.thumbnail ||
+      item.imgSrc ||
+      item.image ||
+      "",
     alt: item.alt || item.imgAlt || item.title || options.fallbackAlt || "",
     description: item.description || "",
     year: item.year || "",

@@ -20,11 +20,15 @@ export function renderArtPracticeSection(containerId, items) {
 
   entries.forEach((entry, index) => {
     const item = normalizePortfolioItem(entry);
-    const row = createPortfolioText("div", "", "row align-items-center art-practice-item");
+    const row = createPortfolioText(
+      "div",
+      "",
+      "row align-items-center art-practice-item",
+    );
 
     const imageCol = createPortfolioText("div", "", "col-md-5");
     imageCol.appendChild(createPortfolioImageLink(item));
-    
+
     const titleCol = createPortfolioText("div", "", "col-md-7");
     const heading = createPortfolioText("h3", "");
     const titleLink = createPortfolioText("a", item.title);
@@ -38,12 +42,12 @@ export function renderArtPracticeSection(containerId, items) {
 
     row.append(imageCol, titleCol);
     container.appendChild(row);
-    if (index < entries.length - 1) container.appendChild(document.createElement("hr"));
+    if (index < entries.length - 1)
+      container.appendChild(document.createElement("hr"));
   });
 
   return true;
 }
-
 
 /**
  * Render a photographic collection using the site's existing Bootstrap
@@ -54,9 +58,10 @@ export function renderArtPracticeSection(containerId, items) {
  * Options: { columns: 1 | 2 | 3 }
  */
 export function renderPhotoCollection(containerId, items, options = {}) {
-  const container = typeof containerId === "string"
-    ? document.getElementById(containerId)
-    : containerId;
+  const container =
+    typeof containerId === "string"
+      ? document.getElementById(containerId)
+      : containerId;
   if (!container) return false;
 
   const columns = [1, 2, 3].includes(options.columns) ? options.columns : 3;

@@ -13,7 +13,9 @@ import {
 
 function renderWorkCard(work, options = {}) {
   const item = normalizePortfolioItem(work);
-  const columns = [2, 3, 4].includes(Number(options.columns)) ? Number(options.columns) : 3;
+  const columns = [2, 3, 4].includes(Number(options.columns))
+    ? Number(options.columns)
+    : 3;
   const columnClass = {
     2: "col-md-6 col-sm-6 img-portfolio",
     3: "col-md-4 col-sm-6 img-portfolio",
@@ -21,14 +23,19 @@ function renderWorkCard(work, options = {}) {
   }[columns];
   const column = createPortfolioText("div", "", columnClass);
 
-  column.appendChild(createPortfolioImageLink(item, {
-    imageClass: "img-responsive img-portfolio-image img-hover",
-  }));
+  column.appendChild(
+    createPortfolioImageLink(item, {
+      imageClass: "img-responsive img-portfolio-image img-hover",
+    }),
+  );
 
   if (options.showCaptions !== false && (item.title || item.description)) {
     const caption = createPortfolioText("div", "", "project-caption");
     if (item.title) caption.appendChild(createPortfolioText("h3", item.title));
-    if (item.description) caption.appendChild(createPortfolioText("p", item.description, "project-description"));
+    if (item.description)
+      caption.appendChild(
+        createPortfolioText("p", item.description, "project-description"),
+      );
     column.appendChild(caption);
   }
 
@@ -39,7 +46,12 @@ function renderWorkCard(work, options = {}) {
  * Render a list into a target element or its ID.
  * Options: columns (2, 3 or 4), showCaptions, description, emptyMessage.
  */
-export function createPortfolio(projectItems, containerId, heading = "Selected Projects", options = {}) {
+export function createPortfolio(
+  projectItems,
+  containerId,
+  heading = "Selected Projects",
+  options = {},
+) {
   const container = resolvePortfolioContainer(containerId);
   if (!container) return false;
 
@@ -66,7 +78,9 @@ export function createPortfolio(projectItems, containerId, heading = "Selected P
     if (options.emptyMessage) {
       const emptyRow = createPortfolioText("div", "", "row");
       const emptyCol = createPortfolioText("div", "", "col-lg-12");
-      emptyCol.appendChild(createPortfolioText("p", options.emptyMessage, "archive-empty"));
+      emptyCol.appendChild(
+        createPortfolioText("p", options.emptyMessage, "archive-empty"),
+      );
       emptyRow.appendChild(emptyCol);
       container.appendChild(emptyRow);
     }
@@ -86,7 +100,8 @@ export function selectPublicWorks(manifest, options = {}) {
   const categories = options.categories ? new Set(options.categories) : null;
 
   return works.filter((work) => {
-    if (!work || work.public !== true || work.publicationStatus !== "published") return false;
+    if (!work || work.public !== true || work.publicationStatus !== "published")
+      return false;
     if (options.category && work.category !== options.category) return false;
     if (categories && !categories.has(work.category)) return false;
     if (options.indexableOnly && work.indexable !== true) return false;

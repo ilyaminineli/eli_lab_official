@@ -4,7 +4,11 @@
  */
 import { createPortfolio } from "./projects_3.js";
 
-export function createPortfolioText(projectItems, containerId, heading = "Browse the archive") {
+export function createPortfolioText(
+  projectItems,
+  containerId,
+  heading = "Browse the archive",
+) {
   return createPortfolio(projectItems, containerId, heading, {
     columns: 2,
     showCaptions: true,

@@ -18,7 +18,9 @@ export function createArtContent(artworks, containerId) {
   container.replaceChildren();
 
   items.forEach((entry, index) => {
-    const item = normalizePortfolioItem(entry, { fallbackAlt: "Animation preview" });
+    const item = normalizePortfolioItem(entry, {
+      fallbackAlt: "Animation preview",
+    });
     const row = createPortfolioText("section", "", "row animation-work-row");
 
     const imageCol = createPortfolioText("div", "", "col-md-7");
@@ -26,11 +28,13 @@ export function createArtContent(artworks, containerId) {
 
     const textCol = createPortfolioText("div", "", "col-md-5");
     textCol.appendChild(createPortfolioText("h3", item.title));
-    if (item.description) textCol.appendChild(createPortfolioText("p", item.description));
+    if (item.description)
+      textCol.appendChild(createPortfolioText("p", item.description));
 
     row.append(imageCol, textCol);
     container.appendChild(row);
-    if (index < items.length - 1) container.appendChild(document.createElement("hr"));
+    if (index < items.length - 1)
+      container.appendChild(document.createElement("hr"));
   });
 
   return true;

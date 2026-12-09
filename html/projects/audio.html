@@ -54,10 +54,20 @@
           <ol class="breadcrumb"></ol>
         </div>
       </div>
-      <section class="eli-directory-intro"><p>Sound is both a medium and a compositional method in this practice: experimental music, electroacoustic work, vocal synthesis, sound art and collaborative projects. The archive includes releases as well as projects developed through software and performance.</p></section>
+      <section class="eli-directory-intro">
+        <p>
+          Sound is both a medium and a compositional method in this practice:
+          experimental music, electroacoustic work, vocal synthesis, sound art
+          and collaborative projects. The archive includes releases as well as
+          projects developed through software and performance.
+        </p>
+      </section>
       <div id="portfolioContainer"></div>
       <script type="module">
-        import { createPortfolio, selectPublicWorks } from "../../js/projects_3.js";
+        import {
+          createPortfolio,
+          selectPublicWorks,
+        } from "../../js/projects_3.js";
         import { PUBLIC_WORKS } from "../../data/public-works.mjs";
 
         document.addEventListener("DOMContentLoaded", () => {
@@ -70,7 +80,8 @@
           createPortfolio(items, "portfolioContainer", "Sound / Music", {
             columns: 2,
             showCaptions: true,
-            emptyMessage: "No public records are available in this category yet.",
+            emptyMessage:
+              "No public records are available in this category yet.",
           });
         });
       </script>
