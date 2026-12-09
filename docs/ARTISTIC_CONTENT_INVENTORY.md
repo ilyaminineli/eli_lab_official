@@ -141,6 +141,17 @@ The manifest still points to the generic \`images/workinprogress 750x500.png\` p
 
 The image file exists. Its presence is not evidence that it represents any of these works.
 
+### Page-level placeholder reuse and release-source checks
+
+The five manifest placeholder assignments are not all equivalent:
+
+- **Bogorodskoe**, **山は覚えている**, **しあわせがこわい** and **Someone's voice (だれかの声)** each call the page carousel with the same generic `workinprogress 750x500.png` image twice. The detail pages therefore repeat the placeholder rather than supplying a project-specific visual. No matching source media is identified in those page definitions.
+- **Lab Announcement 3** uses a Bandcamp release embed rather than a local static image. Its detail page already records `06.06, 2023` and `design & cover: Romaner`; the [Bandcamp release record](https://eliasadams.bandcamp.com/album/lab-announcement-3) independently confirms 6 June 2023 and credits Romaner for the cover. The tracked `images/eli_lab/mus_albums/laban3.png` is a plausible local candidate, but it has not been matched to the live artwork and must not yet replace the manifest placeholder.
+
+A repository filename scan found no clearly named project-specific image/video assets for the first four pages. That is a search result, not proof that the original project media does not exist. The 35 tracked MP4 files are mostly social-media highlight clips, plus motion-design demos; none is safely attributable to these four works from the current page/archive evidence.
+
+Do not promote a placeholder, a related event photograph, or an unrelated archive clip as a work thumbnail merely to make the directory look complete. Keep the current record and request/source-check the actual cover or representative frame.
+
 ### Shared preview assignments
 
 - \`images/Geztalt/geztalt_scr_2.png\` is assigned to Geztålt, Geztålt interview and Tanerlach.
