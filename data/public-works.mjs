@@ -35,6 +35,7 @@ export const PUBLIC_DIRECTORY_ROUTES = [
   ["/html/extra/art_practice/photoseries/unreal.html", "Unreal"],
   ["/html/extra/art_practice/cgi/essentials.html", "3D Essentials"],
   ["/html/extra/art_practice/cgi/semi_spatial_apartment.html", "Semi-Spatial Apartment"],
+
 ].map(([route, title]) => ({ route, title, language: "en" }));
 
 const published = (record) => ({
