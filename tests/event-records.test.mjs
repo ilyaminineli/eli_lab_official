@@ -110,6 +110,6 @@ test("live event adapter preserves the date/image/info row pattern", async () =>
     assert.equal(row.children[2].className, "col-md-6");
     assert.equal(row.children[2].children[0].tagName, "H3");
     assert.equal(row.children[2].children[0].children[0].textContent, "Concert at LA");
-    assert.equal(row.children[2].children[1].children[0].textContent, "Ilya Minin");
+    assert.equal(row.children[2].children[1].textContent, "Ilya Minin");
   });
 });
