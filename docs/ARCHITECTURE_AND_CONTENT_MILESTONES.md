@@ -55,7 +55,7 @@ Acceptance:
 
 ## M02 — Shared content model and renderer consolidation
 
-Status: shared image/text/link/container primitives now cover the project grid, animation rows, art-practice/photo collections, collaborator lists, event records and grouped video galleries; compatibility adapter migration remains in progress.
+Status: shared image/text/link/container primitives cover the project grid, animation rows, art-practice/photo collections, collaborator lists, event records and grouped video galleries. Legacy carousel controls now use DOM-created icon nodes rather than HTML strings, with dedicated DOM regression coverage; compatibility adapters remain intentionally thin while page-family call sites are retired.
 
 Current foundation:
 - data/public-works.mjs contains structured directory and work records, publication state, indexability, thumbnails and editorial descriptions.
@@ -139,7 +139,7 @@ Acceptance:
 
 ## M05 — Verified artistic content inventory
 
-Status: all 41 manifest work pages and all 38 declared thumbnail files pass the structural audit; five generic previews, three shared-preview groups and five empty alt values remain for editorial/visual proof. See docs/ARTISTIC_CONTENT_INVENTORY.md and the CI `artistic-content-audit.json` artifact.
+Status: all 41 manifest work pages and all 38 declared thumbnail files pass the structural audit; zero audited image alt attributes are empty. Five generic previews and three shared-preview groups remain for source-backed identity proof. Lab Announcement 3's June 6, 2023 release date and Romaner cover credit are confirmed by its Bandcamp record, but the local cover candidate still needs an image match. See docs/ARTISTIC_CONTENT_INVENTORY.md and the CI `artistic-content-audit.json` artifact.
 
 Priority clusters:
 - Animation: EWP, Daly Syndrome, Get Hit Below, Bogorodskoe, The Last Day of Kasane Teto, Triple Baka, 山は覚えている and the Tetopocalypsis image cluster.
