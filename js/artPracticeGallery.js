@@ -1,68 +1,53 @@
-// artPracticeGallery.js
+/**
+ * Art-practice renderer. Uses the same data contract as the project renderer
+ * while preserving the established horizontal image/title row layout.
+ */
 export function renderArtPracticeSection(containerId, items) {
-  const container = document.getElementById(containerId);
-  if (!container) {
-    console.error(`Container with id "${containerId}" not found.`);
-    return;
-  }
-  container.innerHTML = ""; // clear existing content
+  const container = typeof containerId === "string"
+    ? document.getElementById(containerId)
+    : containerId;
+  if (!container) return false;
 
-  items.forEach(
-    ({ iconClass = "", iconText = "", link, imgSrc, imgAlt, title }) => {
-      // Create row div
-      const row = document.createElement("div");
-      row.className = "row align-items-center";
+  const entries = Array.isArray(items) ? items : [];
+  container.replaceChildren();
 
-      // Icon column
-      const iconCol = document.createElement("div");
-      iconCol.className = "col-md-1 text-center";
-      if (iconClass || iconText) {
-        const iconP = document.createElement("p");
-        if (iconClass) {
-          const iconI = document.createElement("i");
-          iconI.className = iconClass;
-          iconP.appendChild(iconI);
-        }
-        if (iconText) {
-          const textP = document.createElement("p");
-          textP.textContent = iconText;
-          iconCol.appendChild(iconP);
-          iconCol.appendChild(textP);
-        } else {
-          iconCol.appendChild(iconP);
-        }
-      }
-      row.appendChild(iconCol);
+  entries.forEach((item) => {
+    const row = document.createElement("div");
+    row.className = "row align-items-center art-practice-item";
 
-      // Image/link column
-      const imgCol = document.createElement("div");
-      imgCol.className = "col-md-5";
+    const imageCol = document.createElement("div");
+    imageCol.className = "col-md-5";
+    const link = document.createElement("a");
+    link.href = item.route || item.link || "#";
 
-      const linkElem = document.createElement("a");
-      linkElem.href = link;
+    const image = document.createElement("img");
+    image.className = "img-responsive img-hover";
+    image.src = item.thumbnail || item.imgSrc || "";
+    image.alt = item.alt || item.imgAlt || item.title || "";
+    image.loading = "lazy";
+    image.decoding = "async";
+    link.appendChild(image);
+    imageCol.appendChild(link);
 
-      const imgElem = document.createElement("img");
-      imgElem.className = "img-responsive img-hover";
-      imgElem.src = imgSrc;
-      imgElem.alt = imgAlt || title || "";
-      linkElem.appendChild(imgElem);
+    const titleCol = document.createElement("div");
+    titleCol.className = "col-md-7";
+    const heading = document.createElement("h3");
+    const titleLink = document.createElement("a");
+    titleLink.href = item.route || item.link || "#";
+    titleLink.textContent = item.title || "Untitled work";
+    heading.appendChild(titleLink);
+    titleCol.appendChild(heading);
 
-      imgCol.appendChild(linkElem);
-      row.appendChild(imgCol);
+    if (item.description) {
+      const description = document.createElement("p");
+      description.textContent = item.description;
+      titleCol.appendChild(description);
+    }
 
-      // Title column
-      const titleCol = document.createElement("div");
-      titleCol.className = "col-md-6";
+    row.append(imageCol, titleCol);
+    container.appendChild(row);
+    container.appendChild(document.createElement("hr"));
+  });
 
-      const h3 = document.createElement("h3");
-      h3.textContent = title;
-      titleCol.appendChild(h3);
-
-      row.appendChild(titleCol);
-
-      // Append row and hr to container
-      container.appendChild(row);
-      container.appendChild(document.createElement("hr"));
-    },
-  );
+  return true;
 }
