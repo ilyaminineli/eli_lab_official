@@ -2,7 +2,7 @@ name: Phase 2 site validation
 
 on:
   push:
-    branches: [main, seo-phase2-implementation]
+    branches: [main, seo-phase2-implementation, dev]
   pull_request:
     branches: [main]
 
