@@ -71,21 +71,36 @@
       </div>
       <div id="portfolioContainer"></div>
       <script type="module">
-        import { createPortfolio } from "../../js/projects_3.js";
+        import { createPortfolio, selectPublicWorks } from "../../js/projects_3.js";
+        import { PUBLIC_DIRECTORY_ROUTES, PUBLIC_WORKS } from "../../data/public-works.mjs";
+
+        const directoryCards = [
+          { route: "/html/projects/animation.html", title: "Animation / Video Art", category: "animation", thumbnail: "/images/Animation/Tetopocalypsis (1).png", alt: "Animation and video art archive" },
+          { route: "/html/projects/cgi.html", title: "CGI / 3D", category: "cgi", thumbnail: "/images/CG/semi-spatial_apartment/semi-spatial_apartment_1.png", alt: "Semi-Spatial Apartment CGI study" },
+          { route: "/html/projects/audio.html", title: "Sound / Music", category: "audio", thumbnail: "/images/Geztalt/geztalt_scr_2_preview.png", alt: "Geztålt experimental music project" },
+          { route: "/html/projects/artwork.html", title: "Artwork / Physical Practice", category: "installation", thumbnail: "/images/Artwork/Installations/No Skin/full.png", alt: "No Skin object work" },
+          { route: "/html/projects/interactive.html", title: "Interactive Projects", category: "interactive", thumbnail: "/images/Belial/belial_soft_preview.png", alt: "Belial software preview" },
+          { route: "/html/projects/games.html", title: "Games", category: "games", thumbnail: "/images/Games/outsider_preview_2.png", alt: "Outsider game preview" },
+          { route: "/html/projects/collaborations.html", title: "Collaborations", category: "collaboration", thumbnail: "/images/Collaborations/Asya.png", alt: "Collaborative project archive" },
+          { route: "/html/extra/performances.html", title: "Performances", category: "performance", thumbnail: "/images/Performances/meatbiennale.png", alt: "Performance documentation" },
+        ];
+
         document.addEventListener("DOMContentLoaded", () => {
-          createPortfolio(
-            [
-              { link: "animation.html", imgSrc: "../../images/Animation/Tetopocalypsis (1).png", alt: "Animation and video art archive" },
-              { link: "cgi.html", imgSrc: "../../images/CG/semi-spatial_apartment/semi-spatial_apartment_1.png", alt: "Semi-Spatial Apartment CGI study" },
-              { link: "audio.html", imgSrc: "../../images/Geztalt/geztalt_scr_2_preview.png", alt: "Geztålt experimental music project" },
-              { link: "artwork.html", imgSrc: "../../images/Artwork/Installations/No Skin/full.png", alt: "No Skin object work" },
-              { link: "interactive.html", imgSrc: "../../images/Belial/belial_soft_preview.png", alt: "Belial software preview" },
-              { link: "games.html", imgSrc: "../../images/Games/outsider_preview_2.png", alt: "Outsider game preview" },
-              { link: "collaborations.html", imgSrc: "../../images/Collaborations/Asya.png", alt: "Collaborative project archive" },
-              { link: "../extra/performances.html", imgSrc: "../../images/Performances/meatbiennale.png", alt: "Performance documentation" },
-            ],
-            "portfolioContainer",
-          );
+          const publicWorks = selectPublicWorks(PUBLIC_WORKS, {
+            indexableOnly: true,
+          });
+          const cards = directoryCards.map((item) => ({
+            route: item.route,
+            title: item.title,
+            thumbnail: item.thumbnail,
+            alt: item.alt,
+            description: publicWorks.some((work) => work.category === item.category)
+              ? ""
+              : "Archive category",
+          }));
+          createPortfolio(cards, "portfolioContainer", "Browse by field", {
+            showCaptions: true,
+          });
         });
       </script>
 
