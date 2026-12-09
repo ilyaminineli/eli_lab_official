@@ -11,7 +11,7 @@ class FakeElement {
     this.className = "";
     this.classList = {
       add: (...names) => {
-        const current = new Set(this.className.split(/\\s+/).filter(Boolean));
+        const current = new Set(this.className.split(/\s+/).filter(Boolean));
         names.forEach((name) => current.add(name));
         this.className = [...current].join(" ");
       },
@@ -96,7 +96,7 @@ test("legacy image carousel builds accessible slides and controls with safe DOM 
   assert.equal(next.attributes["aria-controls"], carousel.id);
   assert.equal(next.children[0].className, "glyphicon glyphicon-chevron-right");
   assert.equal(next.children[0].attributes["aria-hidden"], "true");
-  assert.doesNotMatch(source, /\\.innerHTML\\s*=/);
+  assert.doesNotMatch(source, /\.innerHTML\s*=/);
 });
 
 test("legacy image carousel exits cleanly when the target container is absent", async () => {
