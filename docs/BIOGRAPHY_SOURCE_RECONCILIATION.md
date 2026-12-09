@@ -86,3 +86,28 @@ Check against source material before treating the history as current:
 - preferred public spelling for organizations, aliases, titles and collaborator roles.
 
 Until then, preserve the existing page and mark discrepancies here. Do not silently correct or erase historical claims.
+
+## Cross-source page review
+
+This pass compares the historical page with other tracked site sources. Agreement between two portfolio pages is useful editorial evidence, but it is not independent proof such as an event programme, contract, release record or artist-approved CV.
+
+| Claim | Tracked corroborating page/source | What agrees | What remains unresolved |
+|---|---|---|---|
+| Current practice | `html/nav/about.html` | The current About page describes work across CGI, experimental animation, video art, sound, interactive media and performance. | Keep this present-tense practice summary separate from the historical biography's longer project, education and employment chronology. |
+| EWP Project | `html/projects/animation/ewp_project.html`; `ARCHIVE_INVENTORY.md` | The dedicated page and historical biography both give 2019–2023; the dedicated page describes CG animation about a traveler returning to a changed hometown. | The dedicated page uses “CG animation”; the historical biography says “CG Animation Installation”. Do not standardize the installation/film distinction without source confirmation. |
+| Daly Syndrome | `html/projects/animation/daly_syndrome.html`; `ARCHIVE_INVENTORY.md` | The dedicated page describes an animation project in development; the archive inventory also treats it as in development. | The historical biography gives “2023–present”. The page does not establish a start/end range or current status date. Confirm the intended public status and whether 2023 is the correct start year. |
+| The Last Day of Kasane Teto | `html/projects/animation/the_last_day_of_kasane_teto.html`; `ARCHIVE_INVENTORY.md` | A dedicated page and archive record now exist for the work, replacing the older unrelated image assignment. | The 2025 year is still sourced from the historical biography and archive inventory; the dedicated page metadata does not independently establish a release date or complete credits. |
+| Triple Baka | `html/projects/animation/triple_baka_by_ilya_minin_(eli).html`; `ARCHIVE_INVENTORY.md` | A dedicated page and archive record now exist for the work, replacing the older unrelated image assignment. | The 2025 year and final credit/version wording still need release/source confirmation. |
+| Meatpacking Biennale: Part 1 | `html/extra/performances.html`; `html/extra/performances/meatpacking_biennale.html`; `html/extra/exhibitions.html` | The performance index and detail page both carry February 22, 2022, 19:00; the history page also lists February 2022. | No venue or official programme is linked. The index/detail wording “19:00 PM” is internally redundant; do not silently normalize the event record without checking its source. |
+| Meatpacking Biennale: Part 2 | `html/extra/brief_history.html` | The historical biography lists a Part 2 in October 2022. | No separate dedicated event route or programme source was found in the current page set. Keep it as a historical-page claim until its distinct event identity is documented. |
+| 2021 performances and exhibitions | `html/extra/brief_history.html`; exhibition/performance indexes | The historical biography lists several 2021 activities by title or programme. | The 2021 entries are compressed in the biography and do not yet map cleanly to separate event records. Do not create duplicate event records without programmes or dated documentation. |
+| Lectures and master classes | `html/extra/brief_history.html` | The historical page names Peredelano Conf and Moscow State University, both in October 2023. | These remain historical-page-only claims in the tracked page set; event programme links, official lecture titles and organizer wording are absent. |
+| Professional engagements | `html/extra/brief_history.html` | The historical page supplies organization/project names, role descriptions and date ranges. | No independent employment/commission source is linked. The Merry's duration conflicts with its displayed dates; VATAGA and freelance durations are stale snapshots; the Studio SHUM/Lachesis/Museum/GRIG Film group does not establish one employer/client. |
+
+### Reconciliation decisions
+
+- Keep `html/extra/brief_history.html` intact as a historical source while the current About page remains the present-practice entry point.
+- Only copy cross-page-agreed facts into a new structured biography/timeline after checking whether the sources represent the same underlying event or work.
+- Prefer exact start/end dates and source fields over duration strings such as “5 years 2 months”. A duration is a time-sensitive display, not a stable historical fact.
+- Preserve project-format wording differences where the source record has not resolved them.
+- Do not add a venue, participant role, release date, employer relationship or lecture title from inference.
