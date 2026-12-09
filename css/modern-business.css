@@ -678,3 +678,27 @@ body {
   .eli-button, .eli-system-card, .eli-practice-grid a { transition: none; }
   .eli-system-card:hover, .eli-system-card:focus { transform: none; }
 }
+
+
+/* Shared editorial treatment for directory pages */
+.eli-directory-intro {
+  max-width: 880px;
+  margin: 22px 0 34px;
+  padding: 22px 26px;
+  border-left: 3px solid var(--eli-accent, #a4473e);
+  background: rgba(255,255,255,.42);
+}
+.eli-directory-intro p {
+  margin: 0;
+  color: #514f4b;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(18px, 2vw, 22px) !important;
+  line-height: 1.55 !important;
+}
+.eli-home + .container,
+.eli-footer-container {
+  padding-top: 12px;
+}
+@media (max-width: 640px) {
+  .eli-directory-intro { margin: 16px 0 25px; padding: 18px; }
+}
