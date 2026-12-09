@@ -83,17 +83,19 @@ Pattern hook: [data-nxt-pattern="exhibition"]
 
 Shared renderers create their DOM from text values; they should not inject untrusted record descriptions through innerHTML. Preserve page-specific layout using the existing Bootstrap columns. Keep legacy entry points callable while their internals move behind portfolio-core.js. The separate js/my-carousel.js helper remains a page-level carousel utility, not a record renderer.
 
-## Unified bilingual image hover labels
+## PSD-calibrated bilingual image hover replacement
 
-The image-hover label is a shared presentation layer, not a page-specific caption system.
+The shared hover component replaces the thumbnail visually while active; it is not a semi-transparent caption overlay.
 
-- `js/image-hover-labels.js` enhances existing portfolio and NXT image elements; it is initialized by the shared `js/nav-menu.js` entry point.
-- Supported images include legacy `.img-hover` images, project media, photo-series figures, photo collections and `.eli-image-archive-item` sequences.
-- The label carries Japanese and English category/title pairs. Each pair uses the same computed type size and the same scale variable.
-- The five supplied placeholder canvases (600×300, 700×450, 750×450, 750×500 and 900×300) calibrate the scale. The 700×450 canvas is the reference; a `ResizeObserver` recalculates the scale from the rendered frame dimensions.
-- The vertical stamp uses a live Japanese-era date in `Asia/Tokyo` (JST). It is a label-generation timestamp, not an artwork creation date. Verified artwork dates remain separate metadata.
-- Public-work IDs provide curated Japanese title labels. Legacy images use explicit Japanese title data where available, then a Japanese category/sequence fallback. Do not invent artwork dates or credits.
-- Preserve the current Bahnshift typeface, monochrome hierarchy, restrained dark-red stamp, Bootstrap geometry, image links and alt text. The overlay is revealed on pointer hover, focus and active states, with reduced-motion support.
+- `js/image-hover-labels.js` enhances existing `.img-hover` images and NXT image/archive figures, initialized from the shared `js/nav-menu.js` entry point.
+- The source image remains in the DOM for its native dimensions, loading behavior and alt text, but becomes fully transparent while the replacement card is active.
+- The replacement reproduces the 700×450 PSD composition: white canvas, inset black frame, small Japanese title, large English title, large Japanese title, small English title, and a right-hand vertical stamp. The same record title is repeated in the four typography positions; category text does not replace the work title.
+- All four title strings are data-driven from the image's record/page context. Explicit `titleJa` / `data-hover-title-ja` values take precedence, then known Japanese title mappings, native Japanese titles and Japanese category fallbacks.
+- The base typography and positions use the supplied PSD measurements. A `ResizeObserver` scales them uniformly from the rendered image box using the 700×450 reference, with width and height constraints so short/wide placeholders do not clip.
+- The five calibration canvases are 600×300, 700×450, 750×450, 750×500 and 900×300. The 700×450 canvas is the 1× reference.
+- The vertical stamp includes the エリ signature and a live Japanese-era date in `Asia/Tokyo` (JST). This date is a label-generation timestamp, not the artwork's creation date.
+- Preserve Bootstrap image geometry, existing image links and alt text, and support pointer hover, keyboard focus, touch activation and reduced-motion preferences.
+
 
 ## Carousel and ntitle contract
 
