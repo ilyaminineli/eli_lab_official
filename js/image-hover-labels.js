@@ -471,7 +471,7 @@ function compactHoverTitle(value) {
 }
 
 function isGeneratedImageAlt(value) {
-  return /^(?:game archive|archive|project|featured work)?\s*image\s*\d+$/i.test(text(value));
+  return /\\bimage\\s*\\d+$/i.test(text(value));
 }
 
 function readText(root, selectors) {
