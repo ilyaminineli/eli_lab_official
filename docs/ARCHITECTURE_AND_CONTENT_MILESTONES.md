@@ -187,7 +187,7 @@ Acceptance:
 
 ## M07 — Regression, CI and release readiness
 
-Status: full CI is green on commit `3fce3ef6c0a58f59c297ad77101c110925f981c4` (run [48297789511](https://github.com/ilyaminineli/eli_lab_official/actions/runs/48297789511)). The run passed 36/36 Node tests, strict route/dependency inventory, the manifest-backed artistic audit and 120 browser route/viewport checks. Browser QA reported zero axe violations, horizontal overflows, broken links, failed assets, page errors, canonical failures or failed interactions.
+Status: full CI is green on commit `501a72352acbec78a046f9d292cd2e3489af94b6` (run [48300655186](https://github.com/ilyaminineli/eli_lab_official/actions/runs/48300655186)). The run passed 40/40 Node tests, strict route/dependency inventory, the manifest-backed artistic audit and 120 browser route/viewport checks. Browser QA reported zero axe violations, horizontal overflows, broken links, failed assets, page errors, canonical failures or failed interactions. The artistic report now also records zero empty image alt attributes after visual review of the Concert at LA carousel.
 
 Existing coverage:
 - Node 22 workflow on dev pushes and PRs.
@@ -199,6 +199,7 @@ Existing coverage:
 Remaining:
 - Keep the latest green CI run and its route, artistic and browser evidence artifacts as the regression baseline for follow-up changes.
 - Review the 16 classified non-work archive routes when their historical credits or publication state are edited.
+- Run the carousel DOM regression and final browser QA again after the current carousel helper consolidation.
 - Expand tests around manifest-to-page consistency, route aliases, media references and NXT copying.
 - Distinguish source-level checks, local browser fixtures and production deployment verification.
 - Keep physical-device and assistive-technology checks as explicit manual release gates.
