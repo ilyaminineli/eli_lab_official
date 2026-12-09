@@ -98,7 +98,7 @@ Acceptance:
 
 ## M03 — NXT template as the canonical source
 
-Status: implemented baseline; template-drift coverage should continue to expand.
+Status: the canonical v1 template is tracked and drift tests now protect its five pattern snippets, single active shell, dependency order, placeholder removal, social/SEO metadata uniqueness and root/category/nested path expansion.
 
 Canonical source: templates/NXT_PAGE_TEMPLATE.html.
 
