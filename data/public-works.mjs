@@ -17,22 +17,13 @@ export const PUBLIC_DIRECTORY_ROUTES = [
   ["/html/projects/games.html", "Games"],
   ["/html/projects/interactive.html", "Interactive Projects"],
   ["/html/extra/art_practice.html", "Art Practice"],
-  ["/html/extra/live_events/la1.html", "Concert at LA"],
   ["/html/extra/brief_history.html", "Biography and Artist History"],
   ["/html/extra/exhibitions.html", "Exhibitions"],
   ["/html/extra/live_events.html", "Live Events"],
   ["/html/extra/performances.html", "Performances"],
   ["/html/extra/videoart.html", "Video Art"],
   ["/html/extra/art_practice/cgi.html", "CGI / 3D Practice Archive"],
-  ["/html/extra/art_practice/graphics.html", "Graphics"],
-  ["/html/extra/art_practice/installations.html", "Installations"],
-  ["/html/extra/art_practice/mixed_tech.html", "Mixed Technique"],
-  ["/html/extra/art_practice/painting.html", "Painting"],
   ["/html/extra/art_practice/photoseries.html", "Photoseries"],
-  ["/html/extra/art_practice/single_photos.html", "Single Photos"],
-  ["/html/extra/art_practice/photoseries/autoportrait.html", "Autoportrait"],
-  ["/html/extra/art_practice/cgi/essentials.html", "3D Essentials"],
-  ["/html/extra/art_practice/cgi/semi_spatial_apartment.html", "Semi-Spatial Apartment"],
 
 
 ].map(([route, title]) => ({ route, title, language: "en" }));
