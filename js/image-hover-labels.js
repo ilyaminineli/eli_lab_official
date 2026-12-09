@@ -508,7 +508,11 @@ function imageLabelData(image) {
     rawTitle = readText(figure, ["figcaption", "h3", "h2"]);
   }
 
+  const carouselSlide = image.closest(".carousel-inner > .item");
   const altText = text(image.alt);
+  if (!rawTitle && carouselSlide && pageHeading) {
+    rawTitle = pageHeading;
+  }
   if (!rawTitle && altText && !isGeneratedImageAlt(altText)) {
     rawTitle = altText;
   }
@@ -617,11 +621,6 @@ function enhanceImage(image) {
 
   parent.insertBefore(frame, image);
   frame.appendChild(image);
-
-  if (!link) {
-    frame.setAttribute('tabindex', '0');
-    frame.setAttribute('role', 'group');
-  }
 
   const label = buildImageHoverLabel(imageLabelData(image), document);
   if (label) frame.appendChild(label);
