@@ -108,6 +108,11 @@ test("active HTML pages retain one balanced shell and valid shared dependencies"
       if (actual !== 1) pageErrors.push(name + " count " + actual);
     }
 
+    for (const tag of ["html", "head", "body", "main", "footer"]) {
+      const closing = count(stripped, new RegExp("</" + tag + "\\s*>", "gi"));
+      if (closing !== 1) pageErrors.push("closing </" + tag + "> count " + closing);
+    }
+
     const h1 = [...stripped.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)];
     const h1Text = h1[0]?.[1]?.replace(/<[^>]*>/g, "").replace(/&nbsp;/g, " ").trim();
     if (!h1Text) pageErrors.push("empty or missing H1");
