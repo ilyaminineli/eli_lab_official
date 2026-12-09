@@ -139,7 +139,7 @@ Acceptance:
 
 ## M05 — Verified artistic content inventory
 
-Status: all 41 manifest work pages and all 38 declared thumbnail files pass the structural audit; zero audited image alt attributes are empty. Five generic previews and three shared-preview groups remain for source-backed identity proof. Lab Announcement 3's June 6, 2023 release date and Romaner cover credit are confirmed by its Bandcamp record, but the local cover candidate still needs an image match. See docs/ARTISTIC_CONTENT_INVENTORY.md and the CI `artistic-content-audit.json` artifact.
+Status: all 41 manifest work pages and all 38 declared thumbnail files have page-backed local previews; zero audited image alt attributes are empty. Three page-backed preview assignments were corrected: Autoportrait now uses its own digital portrait, Tanerlach uses the preview historically selected by its page, and Lab Announcement 3 uses the local cover linked beside its release title in the archive. Four generic WIP previews remain for Bogorodskoe, 山は覚えている, しあわせがこわい and Someone's voice. Three shared-thumbnail groups remain: Geztålt/interview (provisional project-family association), Tanerlach/Inorganic Structures (archive index and first release), and the unresolved WIP group. See docs/ARTISTIC_CONTENT_INVENTORY.md and the CI `artistic-content-audit.json` artifact.
 
 Priority clusters:
 - Animation: EWP, Daly Syndrome, Get Hit Below, Bogorodskoe, The Last Day of Kasane Teto, Triple Baka, 山は覚えている and the Tetopocalypsis image cluster.
