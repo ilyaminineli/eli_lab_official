@@ -23,7 +23,7 @@ Working branch: dev. This roadmap extends the systems already present on that br
 - Legacy adapters: projects_3.js, projects_4.js, projects_text.js, animaContent.js, artPracticeGallery.js, collaborators and event renderers.
 - scripts/generate-sitemap.mjs — manifest validation and sitemap generation.
 - scripts/validate-site.mjs — canonical, metadata, public-route, local-reference, sitemap and robots validation.
-- scripts/route-dependency-inventory.mjs — read-only whole-site route/dependency inventory for active, historical and template HTML plus CSS/JS references.
+- scripts/route-dependency-inventory.mjs — strict, read-only route and reachable-dependency inventory across active, historical and template HTML, with a separate non-work route policy.
 - scripts/browser-qa.mjs — desktop/mobile browser and accessibility checks.
 - Regression tests for the NXT template, page shells, event records, portfolio core, sitemap and validator.
 - .github/workflows/phase2-validation.yml — Node 22 validation, tests and Playwright/axe browser QA on dev pushes and pull requests.
@@ -32,7 +32,7 @@ The supplementary scripts/site-audit.mjs and tests/site-contract.test.mjs transf
 
 ## M01 — Page-shell and dependency normalization
 
-Status: route/dependency inventory tooling and initial shell fixes are in place; route-by-route exception review remains open.
+Status: active page shells are normalized to NXT v1 except the documented homepage exception; non-work routes and reachable dependencies have explicit policy coverage.
 
 Existing coverage:
 - NXT v1 defines one nav#main-nav, one main#main-content.container[data-nxt-shell="v1"], one H1, shared footer and ordered shared dependencies.
@@ -42,9 +42,8 @@ Existing coverage:
 - scripts/route-dependency-inventory.mjs inventories active routes, separates old_pages and templates, compares routes with the manifest, and resolves HTML, CSS, JavaScript and manifest media-path references. CI uploads its JSON report.
 
 Remaining:
-- Review the generated route/dependency artifact and classify active routes absent from the public manifest.
-- Review non-NXT pages and add only narrowly scoped exceptions with reason, owner and review date.
-- Verify unresolved local references before deciding whether they are broken, generated, dynamic or intentionally external.
+- Review the route/dependency artifact after each route or asset change; CI now fails unclassified active routes, stale policy entries, unresolved reachable dependencies and metadata gaps.
+- Keep index.html as the sole narrowly scoped shell exception; review it by its recorded date.
 - Normalize only confirmed shell/dependency inconsistencies; retain valid legacy entry points and page-specific layout.
 
 Acceptance:
@@ -117,7 +116,7 @@ Acceptance:
 
 ## M04 — Route, asset and metadata integrity
 
-Status: manifest validation remains authoritative for publication; whole-site route/dependency coverage has been added.
+Status: 60 work/directory routes remain in the public manifest; 16 non-work routes are separately classified, noindexed and excluded from sitemap output.
 
 Existing coverage:
 - data/public-works.mjs is the source of public directory and work routes.
@@ -126,8 +125,8 @@ Existing coverage:
 - scripts/site-audit.mjs adds a broader active-HTML pass; scripts/route-dependency-inventory.mjs also scans non-manifest active routes and CSS/JS dependencies.
 
 Remaining:
-- Review active routes outside the manifest and decide whether each is public, noindex archive, redirected or intentionally unpublished.
-- Resolve missing local dependencies and document generated/dynamic references instead of excluding whole directories.
+- Keep data/route-classifications.json synchronized when a non-work route is added, retired or promoted into the work manifest.
+- Resolve missing reachable local dependencies and document generated/dynamic references instead of excluding whole directories.
 - Audit case-sensitive paths and filenames containing spaces/non-ASCII characters.
 - Keep noindex archival records discoverable internally but out of sitemap output.
 

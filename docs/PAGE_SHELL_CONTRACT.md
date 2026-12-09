@@ -26,13 +26,13 @@ This contract formalizes the current NXT v1 architecture. It is not a redesign o
 
 ## Legacy exceptions
 
-Use docs/page-shell-exceptions.json for narrowly scoped exceptions to this contract. Every entry must contain path, rule, reason, owner and reviewAfter. Do not add wildcard exceptions to hide a class of regressions.
+Use docs/page-shell-exceptions.json for narrowly scoped exceptions to this contract. Every entry must contain path, rule, reason, owner and reviewAfter. The homepage is the only current exception because it retains its distinct hero-carousel composition. Do not add wildcard exceptions to hide a class of regressions.
 
 ## Validation
 
 - npm run build: generate and validate sitemap plus public route/source metadata.
 - npm test: run the Node regression suite, including NXT and whole-page shell checks.
-- npm run inventory:routes: read-only inventory of all active routes, historical pages, NXT templates and local HTML/CSS/JavaScript dependencies. CI stores the JSON report as an artifact; review its unmanifested routes and unresolved references before enabling strict mode.
+- npm run inventory:routes: strict, read-only inventory of all active routes, historical pages, NXT templates and reachable HTML/CSS/JavaScript dependencies. Every active non-work route must have a policy classification; every shell exception must match a live page. CI stores the JSON report as an artifact.
 - npm run audit:site: supplementary metadata, duplicate-ID, local-reference and breadcrumb audit for active HTML pages. Historical pages and template files are classified separately.
 - npm run qa:browser: run desktop/mobile browser and accessibility checks.
 - Passing local source checks does not establish production deployment, physical-device behavior or full screen-reader conformance.
