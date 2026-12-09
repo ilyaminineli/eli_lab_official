@@ -247,3 +247,53 @@ button:focus-visible,
 .skip-link:focus-visible {
   transform: translateY(0);
 }
+
+/* Bahnshift is the site's single typeface. The file is stored with the
+   existing Font Awesome assets to preserve the old frontend structure. */
+html,
+body,
+button,
+input,
+select,
+textarea,
+.navbar,
+.dropdown-menu {
+  font-family: "Bahnshift", sans-serif;
+}
+
+/* Keep the original visual scale and grid while making reading text consistent. */
+body {
+  color: #252525;
+  font-size: 16px;
+}
+.container p,
+.container li,
+.container blockquote {
+  line-height: 1.6;
+}
+.breadcrumb {
+  font-size: 14px;
+}
+@media (max-width: 767px) {
+  .container {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+  .page-header {
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+  .navbar-fixed-top .navbar-collapse {
+    max-height: calc(100vh - 52px);
+    overflow-y: auto;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
