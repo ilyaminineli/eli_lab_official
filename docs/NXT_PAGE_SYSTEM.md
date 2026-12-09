@@ -89,12 +89,15 @@ The Figma composition replaces preview imagery only. Ordinary standalone `img-re
 
 - Supported preview contexts: `.img-portfolio` project cards, explicitly grouped renderer rows, multi-slide Bootstrap carousels, multi-item `.eli-image-archive` galleries, multi-figure `.photo-collection-grid` galleries, multi-thumbnail rows, and explicit `data-eli-image-replacement` targets.
 - A one-slide carousel, a one-image archive/collection, and ordinary standalone content images remain unchanged. The enhancer does not select every `img-responsive` element.
-- The complete Figma canvas is 740×490. One fixed scale is applied to that canvas as a whole; the inner 700×450 poster, 652×402 keyline, title hierarchy, and 82×123 date seal inherit exactly the same scale.
-- Fixed presets: 600×300 → 0.612244897959; 700×450 → 0.918367346939; 750×450 → 0.918367346939; 750×500 → 1.013513513514; 900×300 → 0.612244897959. Other responsive sizes use one contain-fit fallback against the same 740×490 reference.
-- The badge is not independently resized or reflowed: its 82×123 geometry and dynamic Japanese-era date remain inside the unified canvas transform.
+- The complete Figma canvas is 740×490. One responsive scale is applied to the full canvas, so the poster, keyline, title group, signature seal and date share one geometric scale.
+- The Japanese and English title lines use one shared content-fit factor, calculated from the wider line. This preserves their relative typography and keeps both centered; neither language receives an independent fit scale.
+- The title uses larger 132px Japanese and 78px English reference sizes. The poster keyline is 3px and the date seal border is 4px.
+- The poster paper is `#fbfffe`, sampled from the site's page background; the surrounding frame, stamp and interior use the same tone rather than a separate white rectangle.
+- Semantic field translations are curated: Animation / Video Art → 映像・アニメーション; Artwork / Physical Practice → アートワーク・身体表現; Sound / Music → 音声・音楽; CGI / 3D → CGI・3D; Collaborations → 共同制作; Games → ゲーム; Interactive Projects → 対話型企画; Performance → 性能.
+- The badge remains 82×123 in design coordinates and inherits the same canvas scale. Its Japanese-era date is still generated at runtime.
 - Preview cards no longer output a duplicate title `h3`; the bilingual title is part of the generated card. Descriptions, years, alt text, links, and full archive metadata remain.
 - Carousel source images stay inside their original Bootstrap `.item` nodes for loading, intrinsic sizing and slide ownership. The replacement is always visible, and carousel controls and slide count remain intact.
-- Typography remains MS UI Gothic for label text, Meiryo UI for Japanese names/signature, and Noto Sans JP for the date. The canvas, title, keyline, seal and date share one geometric scale; text is not given a second independent scale.
+- Typography remains MS UI Gothic for English label text, Meiryo UI for Japanese title/signature, and Noto Sans JP for the date.
 
 
 ## Carousel and ntitle contract

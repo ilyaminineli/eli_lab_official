@@ -43,28 +43,39 @@ const JAPANESE_TITLES_BY_ID = Object.freeze({
 });
 
 const JAPANESE_TITLES_BY_NAME = Object.freeze({
-  '3d essentials': '3D基本',
-  'triple baka': 'トリプルバカ',
-  elysium: 'エリュシオン',
-  'eli lab': 'エリラボ',
-  'eli lab ilya minin': 'エリラボ',
-  'semi-spatial apartment': 'セミ・スペーシャル・アパートメント',
-  'painting studies': 'ペインティング・スタディーズ',
-  'mixed technique': 'ミックスト・テクニック',
-  'single photographs': 'シングル・フォトグラフズ',
-  autoportrait: '自画像',
-  portraits: '肖像',
-  unreal: '非現実',
-  installations: 'インスタレーション',
-  'serial experiments lens': 'レンズの連続実験',
-  'uncanny bar': '不気味なバー',
-  'concert at la': 'LAでのコンサート',
-  'no skin': 'ノー・スキン',
-  'pacansky ballet': 'パツァンスキー・バレエ',
-  orthofuture: 'オルソフューチャー',
-  'london hello': 'ロンドン・ハロー',
-  'a gift to a jewish fund': 'ユダヤ基金への贈り物',
-  'meatpacking biennale': 'ミートパッキング・ビエンナーレ',
+  "3d essentials": "3D基本",
+  "triple baka": "トリプルバカ",
+  elysium: "エリュシオン",
+  "eli lab": "エリラボ",
+  "eli lab ilya minin": "エリラボ",
+  "semi-spatial apartment": "セミ・スペーシャル・アパートメント",
+  "painting studies": "ペインティング・スタディーズ",
+  "mixed technique": "ミックスト・テクニック",
+  "single photographs": "シングル・フォトグラフズ",
+  autoportrait: "自画像",
+  portraits: "肖像",
+  unreal: "非現実",
+  installations: "インスタレーション",
+  "serial experiments lens": "レンズの連続実験",
+  "uncanny bar": "不気味なバー",
+  "concert at la": "LAでのコンサート",
+  "no skin": "ノー・スキン",
+  "pacansky ballet": "パツァンスキー・バレエ",
+  orthofuture: "オルソフューチャー",
+  "london hello": "ロンドン・ハロー",
+  "a gift to a jewish fund": "ユダヤ基金への贈り物",
+  "meatpacking biennale": "ミートパッキング・ビエンナーレ",
+  "animation video art": "映像・アニメーション",
+  "moving image animation": "映像・アニメーション",
+  "artwork physical practice": "アートワーク・身体表現",
+  "physical practice": "身体表現",
+  "sound music": "音声・音楽",
+  "cgi 3d": "CGI・3D",
+  collaborations: "共同制作",
+  "interactive projects": "対話型企画",
+  "interactive systems": "対話型企画",
+  performance: "性能",
+  performances: "性能",
 });
 
 const KATAKANA_WORDS = Object.freeze({
@@ -127,21 +138,21 @@ const KATAKANA_WORDS = Object.freeze({
   video: 'ビデオ',
 });
 const CATEGORY_TITLES_JA = Object.freeze({
-  animation: 'アニメーション作品',
-  audio: '音楽作品',
-  'audio-release': '音源作品',
-  interview: 'インタビュー作品',
-  interactive: 'インタラクティブ作品',
-  games: 'ゲーム作品',
-  cgi: 'CGI・3D作品',
-  drawing: 'ドローイング作品',
-  painting: '絵画作品',
-  'mixed-media': 'ミクストメディア作品',
-  photography: '写真作品',
-  installation: 'インスタレーション作品',
-  'live-event': 'ライブイベント',
-  performance: 'パフォーマンス作品',
-  collaboration: '共同制作作品',
+  animation: "映像・アニメーション",
+  audio: "音声・音楽",
+  "audio-release": "音源作品",
+  interview: "インタビュー作品",
+  interactive: "対話型企画",
+  games: "ゲーム",
+  cgi: "CGI・3D",
+  drawing: "ドローイング作品",
+  painting: "絵画作品",
+  "mixed-media": "ミクストメディア作品",
+  photography: "写真作品",
+  installation: "インスタレーション作品",
+  "live-event": "ライブイベント",
+  performance: "性能",
+  collaboration: "共同制作",
 });
 
 const IMAGE_SELECTOR = [
@@ -226,6 +237,18 @@ export function calculateImageLabelScale(width, height) {
 
   const fittedScale = Math.min(renderedWidth / 740, renderedHeight / 490);
   return Number(Math.min(2.5, Math.max(0.15, fittedScale)).toFixed(3));
+}
+
+/**
+ * One content-fit factor for both language lines. The Japanese and English
+ * title remain a single typographic unit and never receive separate scales.
+ */
+export function calculateBilingualTitleFitScale(japaneseWidth, englishWidth, availableWidth = 386) {
+  const requiredWidth = Math.max(Number(japaneseWidth) || 0, Number(englishWidth) || 0);
+  const available = Number(availableWidth);
+  if (!Number.isFinite(requiredWidth) || !Number.isFinite(available) ||
+      requiredWidth <= 0 || available <= 0) return 1;
+  return Number(Math.min(1, available / requiredWidth).toFixed(3));
 }
 
 export function formatJapaneseEraDate(date) {
@@ -559,6 +582,26 @@ function imageLabelData(image) {
   };
 }
 
+function fitBilingualTitle(label) {
+  const bilingualTitle = label?.querySelector?.(".eli-hover-label__bilingual-title");
+  if (!bilingualTitle || typeof bilingualTitle.querySelectorAll !== "function") return;
+
+  const lines = Array.from(
+    bilingualTitle.querySelectorAll(".eli-hover-label__line-text"),
+  );
+  if (lines.length < 2) return;
+
+  const japaneseWidth = lines[0].scrollWidth || 0;
+  const englishWidth = lines[1].scrollWidth || 0;
+  const availableWidth = bilingualTitle.clientWidth || 386;
+  const fitScale = calculateBilingualTitleFitScale(
+    japaneseWidth,
+    englishWidth,
+    availableWidth,
+  );
+  bilingualTitle.style.setProperty("--eli-title-fit-scale", String(fitScale));
+}
+
 function observeFrame(frame, label, image) {
   const measure = (width, height) => {
     const rect = frame.getBoundingClientRect();
@@ -566,6 +609,7 @@ function observeFrame(frame, label, image) {
     const renderedHeight = Number(height) || rect.height;
     const scale = calculateImageLabelScale(renderedWidth, renderedHeight);
     frame.style.setProperty("--eli-image-scale", String(scale));
+    fitBilingualTitle(label);
   };
 
   if (typeof globalThis.ResizeObserver === "function") {
@@ -582,7 +626,9 @@ function observeFrame(frame, label, image) {
     );
   }
 
-  image.addEventListener && image.addEventListener("load", () => measure(0, 0), { once: true });
+  image.addEventListener && image.addEventListener(
+    "load", () => measure(0, 0), { once: true },
+  );
   if (globalThis.document && globalThis.document.fonts && globalThis.document.fonts.ready) {
     globalThis.document.fonts.ready.then(() => measure(0, 0));
   }

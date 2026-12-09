@@ -443,7 +443,8 @@ header.carousel .ntitle {
 
 
 /* Unified-scale replacement for preview groups and multi-image galleries.
-   Ordinary standalone images are intentionally not enhanced. */
+   The poster and site surface share the same paper tone. The entire Figma
+   canvas uses one responsive scale; both title languages share one fit factor. */
 .eli-hover-link {
   display: inline-block;
   max-width: 100%;
@@ -482,8 +483,8 @@ header.carousel .ntitle {
   display: block;
   overflow: hidden;
   box-sizing: border-box;
-  background: #fff;
-  color: #292929;
+  background: #fbfffe;
+  color: #252525;
   opacity: 1;
   visibility: visible;
   pointer-events: none;
@@ -497,9 +498,9 @@ header.carousel .ntitle {
   height: 490px;
   overflow: hidden;
   box-sizing: border-box;
-  border: 1px solid rgba(0, 0, 0, 0.1);
+  border: 2px solid rgba(37, 37, 37, 0.16);
   border-radius: 2px;
-  background: #fff;
+  background: #fbfffe;
   transform: translate(-50%, -50%) scale(var(--eli-image-scale, 1));
   transform-origin: center center;
 }
@@ -510,7 +511,7 @@ header.carousel .ntitle {
   top: 20px;
   width: 700px;
   height: 450px;
-  background: #fff;
+  background: #fbfffe;
 }
 
 .eli-hover-label__frame::before {
@@ -521,16 +522,16 @@ header.carousel .ntitle {
   top: 24px;
   width: 652px;
   height: 402px;
-  border: 2px solid #292929;
-  background: #fff;
+  border: 3px solid #252525;
+  background: #fbfffe;
 }
 
 .eli-hover-label__title-group {
   position: absolute;
   left: 96px;
-  top: 139px;
+  top: 108px;
   width: 508px;
-  height: 172px;
+  height: 236px;
 }
 
 .eli-hover-label__bilingual-title {
@@ -538,7 +539,9 @@ header.carousel .ntitle {
   left: 0;
   top: 0;
   width: 386px;
-  height: 172px;
+  height: 236px;
+  transform: scale(var(--eli-title-fit-scale, 1));
+  transform-origin: center center;
 }
 
 .eli-hover-label__title-ja,
@@ -556,30 +559,30 @@ header.carousel .ntitle {
 
 .eli-hover-label__title-ja {
   left: -1.24px;
-  top: 5.85px;
+  top: 0;
   width: 372px;
-  height: 103px;
-  color: #292929;
-  font-family: "Meiryo UI", "MS UI Gothic", "Yu Gothic UI", "Yu Gothic", "Noto Sans JP", sans-serif;
+  height: 136px;
+  color: #252525;
+  font-family: "Meiryo UI", "Yu Gothic UI", "Yu Gothic", "Noto Sans JP", sans-serif;
   font-style: normal;
-  font-weight: 700;
-  font-size: 101px;
-  line-height: 103px;
-  letter-spacing: 9.76px;
+  font-weight: 800;
+  font-size: 132px;
+  line-height: 136px;
+  letter-spacing: 5px;
 }
 
 .eli-hover-label__subtitle-en {
   left: 0.21px;
-  top: 115.07px;
+  top: 154px;
   width: 372px;
-  height: 64px;
-  color: #292929;
-  font-family: "MS UI Gothic", "Meiryo UI", "Yu Gothic UI", "Yu Gothic", "Noto Sans JP", sans-serif;
+  height: 82px;
+  color: #252525;
+  font-family: "MS UI Gothic", "Meiryo UI", "Yu Gothic UI", "Yu Gothic", sans-serif;
   font-style: normal;
-  font-weight: 500;
-  font-size: 57.0169px;
-  line-height: 64px;
-  letter-spacing: 0.2px;
+  font-weight: 700;
+  font-size: 78px;
+  line-height: 82px;
+  letter-spacing: 0;
 }
 
 .eli-hover-label__line-text {
@@ -588,16 +591,17 @@ header.carousel .ntitle {
   width: max-content;
   max-width: none;
   white-space: nowrap;
+  font: inherit;
 }
 
 .eli-hover-label__bilingual-title::after {
   position: absolute;
   content: "";
   left: 4px;
-  top: 112.94px;
+  top: 140px;
   width: 364.69px;
-  height: 1px;
-  background: #f3f3f3;
+  height: 2px;
+  background: #dfe5e3;
 }
 
 .eli-hover-label__stamp {
@@ -607,8 +611,8 @@ header.carousel .ntitle {
   width: 82px;
   height: 123px;
   box-sizing: border-box;
-  border: 3px solid #522c2d;
-  background: #fff;
+  border: 4px solid #522c2d;
+  background: #fbfffe;
   color: #522c2d;
 }
 
@@ -622,31 +626,31 @@ header.carousel .ntitle {
   color: #522c2d;
   font-family: "Meiryo UI", "MS UI Gothic", "Yu Gothic UI", "Yu Gothic", "Noto Sans JP", sans-serif;
   font-style: normal;
-  font-weight: 500;
+  font-weight: 700;
   line-height: 1;
   text-align: center;
 }
 
 .eli-hover-label__signature-エ {
-  left: 9.46px;
-  top: 8.67px;
+  left: 8.5px;
+  top: 7.5px;
   width: 40.21px;
   height: 41.79px;
-  font-size: 39px;
+  font-size: 42px;
 }
 
 .eli-hover-label__signature-リ {
-  left: 14.98px;
-  top: 63.08px;
+  left: 14px;
+  top: 61px;
   width: 29.17px;
   height: 51.25px;
-  font-size: 34px;
+  font-size: 37px;
 }
 
 .eli-hover-label__date {
   position: absolute;
-  left: 54.5px;
-  top: 8px;
+  left: 53px;
+  top: 7px;
   width: 21px;
   height: 99px;
   color: #522c2d;
@@ -668,7 +672,7 @@ header.carousel .ntitle {
 .eli-hover-label__date-era {
   top: -0.8px;
   height: 12.3px;
-  font-size: 7.3px;
+  font-size: 8.2px;
   line-height: 9px;
 }
 
@@ -676,7 +680,7 @@ header.carousel .ntitle {
 .eli-hover-label__date-month,
 .eli-hover-label__date-day {
   height: 17px;
-  font-size: 12px;
+  font-size: 13px;
   line-height: 14px;
 }
 
@@ -688,7 +692,7 @@ header.carousel .ntitle {
 .eli-hover-label__date-month-unit,
 .eli-hover-label__date-day-unit {
   height: 19px;
-  font-size: 14px;
+  font-size: 15px;
   line-height: 17px;
 }
 

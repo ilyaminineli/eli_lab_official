@@ -440,6 +440,18 @@ async function main() {
       const frameRect = frame?.getBoundingClientRect();
       const canvasRect = canvas?.getBoundingClientRect();
       const scale = Number.parseFloat(getComputedStyle(frame).getPropertyValue("--eli-image-scale"));
+      const titleGroup = canvas?.querySelector(".eli-hover-label__bilingual-title");
+      const titleFitScale = Number.parseFloat(
+        getComputedStyle(titleGroup).getPropertyValue("--eli-title-fit-scale"),
+      );
+      const japaneseFontSize = getComputedStyle(
+        canvas?.querySelector(".eli-hover-label__title-ja"),
+      ).fontSize;
+      const englishFontSize = getComputedStyle(
+        canvas?.querySelector(".eli-hover-label__subtitle-en"),
+      ).fontSize;
+      const keyline = canvas?.querySelector(".eli-hover-label__frame");
+      const stamp = canvas?.querySelector(".eli-hover-label__stamp");
       return {
         slideCount: items.length,
         activeIndex,
@@ -454,6 +466,12 @@ async function main() {
         canvasWidth: canvasRect?.width || 0,
         canvasHeight: canvasRect?.height || 0,
         scale,
+        titleFitScale,
+        japaneseFontSize,
+        englishFontSize,
+        keylineBorderWidth: keyline ? getComputedStyle(keyline, "::before").borderTopWidth : "",
+        stampBorderWidth: stamp ? getComputedStyle(stamp).borderTopWidth : "",
+        paperBackground: canvas ? getComputedStyle(canvas).backgroundColor : "",
         centerDeltaX: frameRect && canvasRect
           ? Math.abs((frameRect.left + frameRect.width / 2) - (canvasRect.left + canvasRect.width / 2))
           : Infinity,
@@ -484,6 +502,13 @@ async function main() {
       carouselBefore.labelOpacity === "1" &&
       Boolean(carouselBefore.japaneseTitle) &&
       Boolean(carouselBefore.englishSubtitle) &&
+      carouselBefore.titleFitScale > 0 &&
+      carouselBefore.titleFitScale <= 1 &&
+      carouselBefore.japaneseFontSize === "132px" &&
+      carouselBefore.englishFontSize === "78px" &&
+      carouselBefore.keylineBorderWidth === "3px" &&
+      carouselBefore.stampBorderWidth === "4px" &&
+      carouselBefore.paperBackground === "rgb(251, 255, 254)" &&
       Math.abs(carouselBefore.canvasWidth - 740 * carouselBefore.scale) < 2 &&
       Math.abs(carouselBefore.canvasHeight - 490 * carouselBefore.scale) < 2 &&
       carouselBefore.centerDeltaX < 2 &&

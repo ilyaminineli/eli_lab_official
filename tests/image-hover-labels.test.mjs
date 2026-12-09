@@ -3,6 +3,7 @@ import test from "node:test";
 import {
   IMAGE_LABEL_SCALE_PRESETS,
   calculateImageLabelScale,
+  calculateBilingualTitleFitScale,
   getImageReplacementType,
   formatJapaneseEraDate,
   resolveJapaneseTitle,
@@ -88,6 +89,23 @@ test("recognizes generated carousel alt text without discarding real description
 
 test("formats the dynamic Japanese-era stamp date in JST", () => {
   assert.equal(formatJapaneseEraDate(new Date("2026-12-09T03:00:00.000Z")), "令和08年12月09日");
+});
+
+test("uses semantic Japanese names for portfolio fields instead of blanket katakana", () => {
+  assert.equal(resolveJapaneseTitle({ title: "Animation / Video Art" }), "映像・アニメーション");
+  assert.equal(resolveJapaneseTitle({ title: "Artwork / Physical Practice" }), "アートワーク・身体表現");
+  assert.equal(resolveJapaneseTitle({ title: "Sound / Music" }), "音声・音楽");
+  assert.equal(resolveJapaneseTitle({ title: "CGI / 3D" }), "CGI・3D");
+  assert.equal(resolveJapaneseTitle({ title: "Collaborations" }), "共同制作");
+  assert.equal(resolveJapaneseTitle({ title: "Games" }), "ゲーム");
+  assert.equal(resolveJapaneseTitle({ title: "Interactive Projects" }), "対話型企画");
+  assert.equal(resolveJapaneseTitle({ title: "Performance" }), "性能");
+});
+
+test("fits Japanese and English title lines with one shared content scale", () => {
+  assert.equal(calculateBilingualTitleFitScale(700, 820, 386), 0.471);
+  assert.equal(calculateBilingualTitleFitScale(250, 300, 386), 1);
+  assert.equal(calculateBilingualTitleFitScale(0, 0, 386), 1);
 });
 
 test("resolves Japanese titles from explicit metadata, work IDs and katakana", () => {
