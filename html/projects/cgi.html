@@ -61,17 +61,25 @@
       </div>
       <div id="portfolioContainer"></div>
       <script type="module">
-        import { createPortfolio } from "../../js/projects_3.js";
+        import { createPortfolio, selectPublicWorks } from "../../js/projects_3.js";
+        import { PUBLIC_WORKS } from "../../data/public-works.mjs";
+
         document.addEventListener("DOMContentLoaded", () => {
-          createPortfolio(
-            [
-              { link: "../extra/art_practice/cgi/semi_spatial_apartment.html", imgSrc: "../../images/CG/semi-spatial_apartment/semi-spatial_apartment_1.png", alt: "Semi-Spatial Apartment CGI study" },
-              { link: "../extra/art_practice/cgi/essentials.html", imgSrc: "../../images/CG/3D ESSENTIALS (2020-2021)/3D ESSENTIALS (2020-2021) – 1.png", alt: "3D Essentials CGI study" },
-              { link: "../extra/art_practice/cgi.html", imgSrc: "../../images/CG/Latest/Bloody.png", alt: "Recent CGI study" },
-              { link: "../extra/art_practice/cgi.html", imgSrc: "../../images/CG/Dessigns/2019-04-17 17.36.05.png", alt: "Earlier CGI design study" },
-            ],
-            "portfolioContainer",
-          );
+          const items = selectPublicWorks(PUBLIC_WORKS, {
+            categories: ["cgi"],
+            indexableOnly: true,
+          }).map((work) => ({
+            link: work.route,
+            imgSrc: work.thumbnail,
+            alt: work.alt,
+            title: work.title,
+            description: work.description,
+          }));
+
+          createPortfolio(items, "portfolioContainer", "CGI / 3D", {
+            showCaptions: true,
+            emptyMessage: "No public CGI records are available yet.",
+          });
         });
       </script>
       <footer>
