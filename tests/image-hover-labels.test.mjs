@@ -6,6 +6,7 @@ import {
   formatJapaneseEraDate,
   resolveJapaneseTitle,
   buildImageHoverLabel,
+  isGeneratedImageAlt,
 } from "../js/image-hover-labels.js";
 
 class FakeElement {
@@ -41,6 +42,12 @@ test("uses independent X/Y geometry scales and the limiting type scale for all f
   assert.deepEqual(calculateImageLabelMetrics(0, 0), {
     scaleX: 1, scaleY: 1, typeScale: 1,
   });
+});
+
+test("recognizes generated carousel alt text without discarding real descriptions", () => {
+  assert.equal(isGeneratedImageAlt("Triple Baka image 1"), true);
+  assert.equal(isGeneratedImageAlt("Game archive image 2"), true);
+  assert.equal(isGeneratedImageAlt("A performer in a rehearsal room"), false);
 });
 
 test("formats the live stamp date in the Japanese imperial calendar and JST", () => {

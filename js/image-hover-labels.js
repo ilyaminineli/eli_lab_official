@@ -470,8 +470,8 @@ function compactHoverTitle(value) {
     .trim();
 }
 
-function isGeneratedImageAlt(value) {
-  return /\\bimage\\s*\\d+$/i.test(text(value));
+export function isGeneratedImageAlt(value) {
+  return /\bimage\s*\d+$/i.test(text(value));
 }
 
 function readText(root, selectors) {
