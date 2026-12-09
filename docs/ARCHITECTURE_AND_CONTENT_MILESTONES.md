@@ -139,7 +139,7 @@ Acceptance:
 
 ## M05 — Verified artistic content inventory
 
-Status: all 41 manifest work pages and all 38 declared thumbnail files are present, with zero broken image references and zero empty alt attributes. Three page-backed preview assignments were corrected: Autoportrait now uses its own digital portrait; Tanerlach uses its historical page-selected preview; Lab Announcement 3 uses the cover linked beside its release title in the archive. Four generic WIP previews remain for Bogorodskoe, 山は覚えている, しあわせがこわい and Someone's voice. The remaining three shared-thumbnail groups are documented as two page-related associations plus one unresolved WIP group. Latest full CI: run [48325640669](https://github.com/ilyaminineli/eli_lab_official/actions/runs/48325640669), 48/48 tests passed and browser QA reported zero findings across 120 checks. See docs/ARTISTIC_CONTENT_INVENTORY.md and the CI `artistic-content-audit.json` artifact.
+Status: all 41 manifest work pages and all 38 declared thumbnail files are present, with zero broken image references and zero empty alt attributes. Three page-backed preview assignments were corrected: Autoportrait now uses its own digital portrait; Tanerlach uses its historical page-selected preview; Lab Announcement 3 uses the cover linked beside its release title in the archive. Four generic WIP previews remain for Bogorodskoe, 山は覚えている, しあわせがこわい and Someone's voice. The remaining three shared-thumbnail groups are documented as two page-related associations plus one unresolved WIP group. Latest full CI on commit `b140acc19f409d3bfd262a88b8c92181800f28cb`: run [48327341744](https://github.com/ilyaminineli/eli_lab_official/actions/runs/48327341744), 49/49 tests passed and browser QA reported zero findings across 120 checks. See docs/ARTISTIC_CONTENT_INVENTORY.md and the CI `artistic-content-audit.json` artifact.
 
 Priority clusters:
 - Animation: EWP, Daly Syndrome, Get Hit Below, Bogorodskoe, The Last Day of Kasane Teto, Triple Baka, 山は覚えている and the Tetopocalypsis image cluster.
@@ -187,10 +187,10 @@ Acceptance:
 
 ## M07 — Regression, CI and release readiness
 
-Status: full CI is green on commit `d47b6b6024dd54c4400c01ee47b796ed1437793e` (run [48301523539](https://github.com/ilyaminineli/eli_lab_official/actions/runs/48301523539)). The run passed 43/43 Node tests, strict route/dependency inventory, the manifest-backed artistic audit and 120 browser route/viewport checks. Browser QA reported zero axe violations, horizontal overflows, broken links, failed assets, page errors, canonical failures or failed interactions. The report also records zero empty image alt attributes after visual review of the Concert at LA carousel.
+Status: full CI is green on commit `b140acc19f409d3bfd262a88b8c92181800f28cb` (run [48327341744](https://github.com/ilyaminineli/eli_lab_official/actions/runs/48327341744)). The run passed 49/49 Node tests, strict route/dependency inventory, the manifest-backed artistic audit and 120 browser route/viewport checks. Browser QA reported zero axe violations, horizontal overflows, broken links, failed assets, page errors, canonical failures or failed interactions. The workflow is pinned to Ubuntu 24.04 to keep Playwright's system-dependency installation stable.
 
 Existing coverage:
-- Node 22 workflow on dev pushes and PRs.
+- Node 22 workflow on dev pushes and PRs; hosted runner pinned to Ubuntu 24.04.
 - Sitemap generation and source validation.
 - Node regression suite across the existing test files.
 - Playwright desktop/mobile browser checks with axe-core.
