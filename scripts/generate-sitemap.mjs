@@ -16,6 +16,7 @@ export function validateManifest({ origin = SITE_ORIGIN } = {}) {
     }
     if (ids.has(work.id)) throw new Error("Duplicate work id: " + work.id);
     if (routes.has(work.route)) throw new Error("Duplicate work route: " + work.route);
+    if (typeof work.public !== "boolean" || typeof work.indexable !== "boolean") throw new Error("Work must declare public and indexable booleans: " + work.id);
     ids.add(work.id);
     routes.add(work.route);
     if (!work.route.startsWith("/") || work.route.includes("?") || work.route.includes("#") || work.route.includes("\\")) {
@@ -26,9 +27,12 @@ export function validateManifest({ origin = SITE_ORIGIN } = {}) {
     if (work.indexable && (!work.public || work.publicationStatus !== "published")) throw new Error("Indexable work is not public and published: " + work.id);
     if (work.thumbnail && (!work.thumbnail.startsWith("/") || work.thumbnail.includes(".."))) throw new Error("Thumbnail must be root-relative: " + work.id);
   }
+  const directoryRoutes = new Set();
   for (const item of PUBLIC_DIRECTORY_ROUTES) {
     if (!item || typeof item.route !== "string" || !item.route.startsWith("/")) throw new Error("Invalid directory route");
-    if (routes.has(item.route)) throw new Error("Duplicate directory/work route: " + item.route);
+    if (directoryRoutes.has(item.route)) throw new Error("Duplicate directory route: " + item.route);
+    if (routes.has(item.route)) throw new Error("Directory route shadows a work route: " + item.route);
+    directoryRoutes.add(item.route);
     routes.add(item.route);
   }
   const sitemapRoutes = getSitemapRoutes();
