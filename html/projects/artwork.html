@@ -86,6 +86,9 @@
             ],
             indexableOnly: true,
           }).map((work) => ({
+            id: work.id,
+            category: work.category,
+            titleJa: work.titleJa,
             link: work.route,
             imgSrc: work.thumbnail,
             alt: work.alt,
