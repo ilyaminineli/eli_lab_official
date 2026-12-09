@@ -361,37 +361,37 @@ export function buildImageHoverLabel(item, doc) {
   label.className = 'eli-hover-label';
   label.setAttribute('aria-hidden', 'true');
 
-  // These four positions and their independent type sizes reproduce the PSD.
-  // Both languages are populated from the same record title, not category labels.
-  label.appendChild(makeTextNode(
+  // The whole canvas is scaled and centered as one PSD composition.
+  const canvas = documentRef.createElement('span');
+  canvas.className = 'eli-hover-label__canvas';
+
+  canvas.appendChild(makeTextNode(
     documentRef, 'span', 'eli-hover-label__title-ja-small', titleJa, 'ja',
   ));
-  label.appendChild(makeTextNode(
+  canvas.appendChild(makeTextNode(
     documentRef, 'span', 'eli-hover-label__title-en-main', titleEn, 'en',
   ));
-  label.appendChild(makeTextNode(
+  canvas.appendChild(makeTextNode(
     documentRef, 'span', 'eli-hover-label__title-ja-main', titleJa, 'ja',
   ));
-  label.appendChild(makeTextNode(
+  canvas.appendChild(makeTextNode(
     documentRef, 'span', 'eli-hover-label__title-en-small', titleEn, 'en',
   ));
 
   const stamp = documentRef.createElement('span');
   stamp.className = 'eli-hover-label__stamp';
-
-  const signature = makeTextNode(
+  stamp.appendChild(makeTextNode(
     documentRef, 'span', 'eli-hover-label__signature', 'エリラボ', 'ja',
-  );
-  stamp.appendChild(signature);
-
+  ));
   const dateNode = makeTextNode(
     documentRef, 'time', 'eli-hover-label__date', formatJapaneseEraDate(date), 'ja',
   );
   dateNode.setAttribute('datetime', dateInTokyo(date));
   stamp.appendChild(dateNode);
 
-  label.appendChild(stamp);
-  return label;
+  canvas.appendChild(stamp);
+  label.appendChild(canvas);
+
 }
 
 function readText(root, selectors) {
@@ -501,6 +501,13 @@ function enhanceImage(image) {
   const frame = document.createElement('span');
   frame.className = 'eli-hover-frame';
   frame.setAttribute('data-eli-hover-frame', 'true');
+
+  // Move the legacy portfolio spacing/entry animation to the wrapper, so the
+  // measured frame remains the exact rendered image box.
+  if (image.classList && image.classList.contains('img-portfolio')) {
+    image.classList.remove('img-portfolio');
+    frame.classList.add('img-portfolio');
+  }
 
   parent.insertBefore(frame, image);
   frame.appendChild(image);

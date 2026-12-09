@@ -443,8 +443,8 @@ header.carousel .ntitle {
 
 
 /* PSD-calibrated image hover replacement.
-   The 700×450 coordinates are retained as percentages; typography scales
-   uniformly from the rendered frame dimensions through --eli-hover-scale. */
+   Coordinates below are the source 700×450 measurements. The complete
+   canvas scales uniformly and remains centered inside the rendered image. */
 .eli-hover-link {
   display: block;
   width: 100%;
@@ -453,8 +453,7 @@ header.carousel .ntitle {
 
 .eli-hover-frame {
   position: relative;
-  display: block;
-  width: 100%;
+  display: inline-block;
   max-width: 100%;
   vertical-align: top;
   line-height: 0;
@@ -463,17 +462,17 @@ header.carousel .ntitle {
 
 .eli-hover-frame > img {
   display: block;
-  width: 100%;
   max-width: 100%;
   height: auto;
-  transition: opacity 180ms ease;
 }
 
 .eli-hover-label {
   position: absolute;
   z-index: 3;
   inset: 0;
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   overflow: hidden;
   box-sizing: border-box;
   background: #fff;
@@ -484,21 +483,10 @@ header.carousel .ntitle {
   transition: opacity 180ms ease, visibility 180ms ease;
 }
 
-.eli-hover-label::before {
-  position: absolute;
-  box-sizing: border-box;
-  content: "";
-  left: 3.77%;
-  top: 3.77%;
-  width: 92.46%;
-  height: 92.46%;
-  border: max(1px, calc(5px * var(--eli-hover-scale, 1))) solid #000306;
-}
-
 .eli-hover-frame:hover > img,
-.eli-hover-link:hover .eli-hover-frame > img,
 .eli-hover-frame:focus > img,
 .eli-hover-frame:focus-within > img,
+.eli-hover-link:hover .eli-hover-frame > img,
 .eli-hover-link:focus-visible .eli-hover-frame > img,
 .eli-hover-link:focus .eli-hover-frame > img,
 .eli-hover-link:active .eli-hover-frame > img {
@@ -516,35 +504,57 @@ header.carousel .ntitle {
   visibility: visible;
 }
 
+.eli-hover-label__canvas {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(700px * var(--eli-hover-scale, 1));
+  height: calc(450px * var(--eli-hover-scale, 1));
+  transform: translate(-50%, -50%);
+  background: #fff;
+}
+
+.eli-hover-label__canvas::before {
+  position: absolute;
+  z-index: 0;
+  box-sizing: border-box;
+  content: "";
+  left: calc(26.39px * var(--eli-hover-scale, 1));
+  top: calc(16.96px * var(--eli-hover-scale, 1));
+  width: calc(647.23px * var(--eli-hover-scale, 1));
+  height: calc(416.08px * var(--eli-hover-scale, 1));
+  border: calc(5px * var(--eli-hover-scale, 1)) solid #000306;
+}
+
 .eli-hover-label__title-ja-small,
 .eli-hover-label__title-en-main,
 .eli-hover-label__title-ja-main,
 .eli-hover-label__title-en-small {
   position: absolute;
+  z-index: 1;
   display: flex;
+  align-items: center;
+  justify-content: center;
   overflow: hidden;
+  box-sizing: border-box;
+  text-align: center;
   white-space: nowrap;
   text-overflow: clip;
   font-family: "MS UI Gothic", "Meiryo UI", "Yu Gothic UI", "Yu Gothic", "Noto Sans JP", sans-serif;
   font-style: normal;
   font-weight: 700;
-  text-align: center;
-  align-items: center;
-  justify-content: center;
 }
 
 .eli-hover-label__title-ja-small,
-.eli-hover-label__title-ja-main,
-.eli-hover-label__signature,
-.eli-hover-label__date {
+.eli-hover-label__title-ja-main {
   font-family: "Meiryo UI", "MS UI Gothic", "Yu Gothic UI", "Yu Gothic", "Noto Sans JP", sans-serif;
 }
 
 .eli-hover-label__title-ja-small {
-  left: 21.60%;
-  top: 20.29%;
-  width: 28.29%;
-  height: 12.67%;
+  left: calc(151.17px * var(--eli-hover-scale, 1));
+  top: calc(91.32px * var(--eli-hover-scale, 1));
+  width: calc(198px * var(--eli-hover-scale, 1));
+  height: calc(57px * var(--eli-hover-scale, 1));
   color: #ccc;
   font-size: calc(53.9px * var(--eli-hover-scale, 1) * var(--eli-line-fit, 1));
   line-height: calc(57px * var(--eli-hover-scale, 1));
@@ -552,10 +562,10 @@ header.carousel .ntitle {
 }
 
 .eli-hover-label__title-en-main {
-  left: 7.43%;
-  top: 33.44%;
-  width: 56.71%;
-  height: 14.45%;
+  left: calc(52.04px * var(--eli-hover-scale, 1));
+  top: calc(150.5px * var(--eli-hover-scale, 1));
+  width: calc(397px * var(--eli-hover-scale, 1));
+  height: calc(65px * var(--eli-hover-scale, 1));
   color: #000;
   font-size: calc(60.4px * var(--eli-hover-scale, 1) * var(--eli-line-fit, 1));
   line-height: calc(65px * var(--eli-hover-scale, 1));
@@ -563,10 +573,10 @@ header.carousel .ntitle {
 }
 
 .eli-hover-label__title-ja-main {
-  left: 7.62%;
-  top: 47.66%;
-  width: 55.86%;
-  height: 25.11%;
+  left: calc(53.32px * var(--eli-hover-scale, 1));
+  top: calc(214.45px * var(--eli-hover-scale, 1));
+  width: calc(391px * var(--eli-hover-scale, 1));
+  height: calc(113px * var(--eli-hover-scale, 1));
   color: #522c2d;
   font-size: calc(106.8px * var(--eli-hover-scale, 1) * var(--eli-line-fit, 1));
   line-height: calc(113px * var(--eli-hover-scale, 1));
@@ -574,10 +584,10 @@ header.carousel .ntitle {
 }
 
 .eli-hover-label__title-en-small {
-  left: 21.69%;
-  top: 73.15%;
-  width: 28.29%;
-  height: 7.34%;
+  left: calc(151.83px * var(--eli-hover-scale, 1));
+  top: calc(329.19px * var(--eli-hover-scale, 1));
+  width: calc(198px * var(--eli-hover-scale, 1));
+  height: calc(33px * var(--eli-hover-scale, 1));
   color: #808180;
   font-size: calc(30.1px * var(--eli-hover-scale, 1) * var(--eli-line-fit, 1));
   line-height: calc(32px * var(--eli-hover-scale, 1));
@@ -586,18 +596,19 @@ header.carousel .ntitle {
 
 .eli-hover-label__stamp {
   position: absolute;
-  left: 79.29%;
-  top: 31.33%;
-  width: 14.86%;
-  height: 34.67%;
+  z-index: 2;
+  left: calc(555px * var(--eli-hover-scale, 1));
+  top: calc(141px * var(--eli-hover-scale, 1));
+  width: calc(104px * var(--eli-hover-scale, 1));
+  height: calc(156px * var(--eli-hover-scale, 1));
   display: flex;
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
   box-sizing: border-box;
   overflow: hidden;
-  padding: 2.2% 1.5%;
-  border: max(1px, calc(3px * var(--eli-hover-scale, 1))) solid #762d2d;
+  padding: calc(3px * var(--eli-hover-scale, 1));
+  border: calc(3px * var(--eli-hover-scale, 1)) solid #762d2d;
   background: #fff;
   color: #762d2d;
 }
