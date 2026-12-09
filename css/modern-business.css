@@ -445,7 +445,7 @@ header.carousel .ntitle {
    canvas uses one responsive scale; both title languages share one fit factor. */
 .eli-hover-link {
   display: block;
-  flex: 0 0 100%;
+  flex: 0 0 auto;
   align-self: stretch;
   width: 100% !important;
   min-width: 0;
@@ -458,7 +458,7 @@ header.carousel .ntitle {
 }
 
 .portfolio-grid > .img-portfolio > .eli-hover-link {
-  flex: 0 0 100%;
+  flex: 0 0 auto;
   width: 100% !important;
 }
 
