@@ -113,3 +113,21 @@ test("live event adapter preserves the date/image/info row pattern", async () =>
     assert.equal(row.children[2].children[1].textContent, "Ilya Minin");
   });
 });
+
+test("multi-image event archive uses image titles instead of duplicate H2/H3 headings", async () => {
+  await withFakeDocument((createTarget) => {
+    const target = createTarget("events");
+    const ok = createExhibitions([
+      { title: "Opening One", url: "/one.html", imgSrc: "/one.jpg", date: "2021" },
+      { title: "Opening Two", url: "/two.html", imgSrc: "/two.jpg", date: "2022" },
+    ], "events");
+
+    assert.equal(ok, true);
+    for (const row of target.children.filter((child) => child.tagName === "DIV")) {
+      assert.match(row.className, /eli-image-preview-group/);
+      const column = row.children[0];
+      assert.equal(column.children.some((child) => child.tagName === "H2"), false);
+      assert.equal(column.children.some((child) => child.tagName === "A"), true);
+    }
+  });
+});

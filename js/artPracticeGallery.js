@@ -16,6 +16,8 @@ export function renderArtPracticeSection(containerId, items) {
   const container = resolvePortfolioContainer(containerId);
   if (!container) return false;
   const entries = Array.isArray(items) ? items : [];
+  const previewImageCount = entries.filter((entry) => Boolean(normalizePortfolioItem(entry).image)).length;
+  const isPreviewGroup = previewImageCount > 1;
   container.replaceChildren();
 
   entries.forEach((entry, index) => {
@@ -23,7 +25,7 @@ export function renderArtPracticeSection(containerId, items) {
     const row = createPortfolioText(
       "div",
       "",
-      "row align-items-center art-practice-item" + (entries.length > 1 ? " eli-image-preview-group" : ""),
+      "row align-items-center art-practice-item" + (item.image && isPreviewGroup ? " eli-image-preview-group" : ""),
     );
     const imageCol = createPortfolioText("div", "", "col-md-5");
     const image = createPortfolioImageLink(item, {
@@ -31,7 +33,7 @@ export function renderArtPracticeSection(containerId, items) {
     });
     if (image) imageCol.appendChild(image);
     const titleCol = createPortfolioText("div", "", "col-md-7");
-    if (entries.length <= 1) {
+    if (!item.image || !isPreviewGroup) {
       const heading = createPortfolioText("h3", "");
       if (item.link) {
         const titleLink = createPortfolioText("a", item.title);

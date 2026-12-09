@@ -59,10 +59,14 @@ test("animation renderer tolerates incomplete media and keeps legacy row geometr
     assert.equal(first.children[1].children[0].textContent, "Unlinked archive record");
 
     const second = target.children[2];
-    assert.equal(second.children[0].children[0].tagName, "IMG");
+    assert.equal(second.className, "row animation-work-row eli-image-preview-group");
+    assert.equal(second.children[0].children[0].tagName, "A");
+    assert.equal(second.children[1].children.length, 1, "preview title is supplied by the image replacement");
     assert.equal(second.children[0].children[0].src, "/images/preview.png");
 
     const third = target.children[4];
+    assert.equal(third.className, "row animation-work-row eli-image-preview-group");
+    assert.equal(third.children[1].children.length, 0, "no duplicate H3 beside a preview image");
     assert.equal(third.children[0].children[0].tagName, "A");
     assert.equal(third.children[0].children[0].href, "/work.html");
     assert.equal(third.children[0].children[0].children[0].tagName, "IMG");

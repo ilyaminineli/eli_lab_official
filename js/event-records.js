@@ -49,7 +49,7 @@ function createArchiveRecord(record, kind, previewGroup) {
     "row eli-event-record eli-event-record-" + kind + (previewGroup ? " eli-image-preview-group" : ""),
   );
   const column = element("div", "col-md-8");
-  if (!previewGroup) appendText(column, "h2", item.title, "display-1");
+  if (!previewGroup || !item.image) appendText(column, "h2", item.title, "display-1");
   appendDate(column, record.date);
   appendImage(column, record, item);
   appendText(column, "p", record.description);
@@ -77,7 +77,7 @@ function createListingRecord(record, previewGroup) {
   appendImage(imageColumn, record, item);
   const infoColumn = element("div", "col-md-6");
 
-  if (!previewGroup) {
+  if (!previewGroup || !item.image) {
     const heading = element("h3");
     if (item.link) {
       const titleLink = createPortfolioText("a", item.title);
@@ -122,7 +122,9 @@ export function createEventRecords(records, target, options = {}) {
   const kind = options.kind || "event";
   container.replaceChildren();
   const entries = Array.isArray(records) ? records : [];
-  const previewGroup = entries.length > 1;
+  const previewGroup = entries.filter((record) =>
+    Boolean(record && (record.imgSrc || record.image || record.thumbnail))
+  ).length > 1;
   entries.forEach((record, index) => {
     const row = layout === "listing"
       ? createListingRecord(record || {}, previewGroup)

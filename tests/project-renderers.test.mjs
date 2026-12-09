@@ -88,8 +88,9 @@ test("project grid renders safe record text and preserves Bootstrap columns", as
     assert.equal(card.children[0].children[0].decoding, "async");
 
     const caption = card.children[1];
-    assert.equal(caption.children[0].textContent, "<script>not markup</script>");
-    assert.equal(caption.children[1].textContent, "<em>literal description</em>");
+    assert.equal(caption.children.length, 1, "preview title is rendered inside the image replacement");
+    assert.equal(caption.children[0].tagName, "P");
+    assert.equal(caption.children[0].textContent, "<em>literal description</em>");
   });
 });
 

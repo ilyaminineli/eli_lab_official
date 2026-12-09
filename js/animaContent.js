@@ -15,6 +15,10 @@ export function createArtContent(artworks, containerId) {
   if (!container) return false;
 
   const items = Array.isArray(artworks) ? artworks : [];
+  const previewImageCount = items.filter((entry) =>
+    Boolean(normalizePortfolioItem(entry, { fallbackAlt: "Animation preview" }).image)
+  ).length;
+  const isPreviewGroup = previewImageCount > 1;
   container.replaceChildren();
 
   items.forEach((entry, index) => {
@@ -24,7 +28,7 @@ export function createArtContent(artworks, containerId) {
     const row = createPortfolioText(
       "section",
       "",
-      "row animation-work-row" + (items.length > 1 ? " eli-image-preview-group" : ""),
+      "row animation-work-row" + (item.image && isPreviewGroup ? " eli-image-preview-group" : ""),
     );
 
     const imageCol = createPortfolioText("div", "", "col-md-7");
@@ -32,7 +36,7 @@ export function createArtContent(artworks, containerId) {
     if (image) imageCol.appendChild(image);
 
     const textCol = createPortfolioText("div", "", "col-md-5");
-    if (items.length <= 1) {
+    if (!item.image || !isPreviewGroup) {
       textCol.appendChild(createPortfolioText("h3", item.title));
     }
     if (item.description)
