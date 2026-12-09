@@ -34,7 +34,7 @@ function appendImage(parent, record, item) {
   parent.appendChild(media);
 }
 
-function createArchiveRecord(record, kind) {
+function createArchiveRecord(record, kind, previewGroup) {
   const item = normalizePortfolioItem(
     {
       ...record,
@@ -44,9 +44,12 @@ function createArchiveRecord(record, kind) {
     },
     { fallbackTitle: "Untitled event" },
   );
-  const row = element("div", "row eli-event-record eli-event-record-" + kind);
+  const row = element(
+    "div",
+    "row eli-event-record eli-event-record-" + kind + (previewGroup ? " eli-image-preview-group" : ""),
+  );
   const column = element("div", "col-md-8");
-  appendText(column, "h2", item.title, "display-1");
+  if (!previewGroup) appendText(column, "h2", item.title, "display-1");
   appendDate(column, record.date);
   appendImage(column, record, item);
   appendText(column, "p", record.description);
@@ -54,7 +57,7 @@ function createArchiveRecord(record, kind) {
   return row;
 }
 
-function createListingRecord(record) {
+function createListingRecord(record, previewGroup) {
   const item = normalizePortfolioItem(
     {
       ...record,
@@ -64,22 +67,27 @@ function createListingRecord(record) {
     },
     { fallbackTitle: "Untitled event" },
   );
-  const row = element("div", "row eli-event-record eli-event-record-live");
+  const row = element(
+    "div",
+    "row eli-event-record eli-event-record-live" + (previewGroup ? " eli-image-preview-group" : ""),
+  );
   const dateColumn = element("div", "col-md-1 text-center");
   appendText(dateColumn, "p", record.date);
   const imageColumn = element("div", "col-md-5");
   appendImage(imageColumn, record, item);
   const infoColumn = element("div", "col-md-6");
 
-  const heading = element("h3");
-  if (item.link) {
-    const titleLink = createPortfolioText("a", item.title);
-    titleLink.href = item.link;
-    heading.appendChild(titleLink);
-  } else {
-    heading.textContent = item.title;
+  if (!previewGroup) {
+    const heading = element("h3");
+    if (item.link) {
+      const titleLink = createPortfolioText("a", item.title);
+      titleLink.href = item.link;
+      heading.appendChild(titleLink);
+    } else {
+      heading.textContent = item.title;
+    }
+    infoColumn.appendChild(heading);
   }
-  infoColumn.appendChild(heading);
 
   if (record.authorName) {
     const author = element("p");
@@ -114,10 +122,11 @@ export function createEventRecords(records, target, options = {}) {
   const kind = options.kind || "event";
   container.replaceChildren();
   const entries = Array.isArray(records) ? records : [];
+  const previewGroup = entries.length > 1;
   entries.forEach((record, index) => {
     const row = layout === "listing"
-      ? createListingRecord(record || {})
-      : createArchiveRecord(record || {}, kind);
+      ? createListingRecord(record || {}, previewGroup)
+      : createArchiveRecord(record || {}, kind, previewGroup);
     container.appendChild(row);
     if (index < entries.length - 1) container.appendChild(element("hr"));
   });

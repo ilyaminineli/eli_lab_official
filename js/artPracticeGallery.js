@@ -20,20 +20,28 @@ export function renderArtPracticeSection(containerId, items) {
 
   entries.forEach((entry, index) => {
     const item = normalizePortfolioItem(entry);
-    const row = createPortfolioText("div", "", "row align-items-center art-practice-item");
+    const row = createPortfolioText(
+      "div",
+      "",
+      "row align-items-center art-practice-item" + (entries.length > 1 ? " eli-image-preview-group" : ""),
+    );
     const imageCol = createPortfolioText("div", "", "col-md-5");
-    const image = createPortfolioImageLink(item);
+    const image = createPortfolioImageLink(item, {
+      imageClass: "img-responsive img-hover",
+    });
     if (image) imageCol.appendChild(image);
     const titleCol = createPortfolioText("div", "", "col-md-7");
-    const heading = createPortfolioText("h3", "");
-    if (item.link) {
-      const titleLink = createPortfolioText("a", item.title);
-      titleLink.href = item.link;
-      heading.appendChild(titleLink);
-    } else {
-      heading.textContent = item.title;
+    if (entries.length <= 1) {
+      const heading = createPortfolioText("h3", "");
+      if (item.link) {
+        const titleLink = createPortfolioText("a", item.title);
+        titleLink.href = item.link;
+        heading.appendChild(titleLink);
+      } else {
+        heading.textContent = item.title;
+      }
+      titleCol.appendChild(heading);
     }
-    titleCol.appendChild(heading);
     if (item.description) titleCol.appendChild(createPortfolioText("p", item.description));
     row.append(imageCol, titleCol);
     container.appendChild(row);
@@ -69,13 +77,11 @@ export function renderPhotoCollection(containerId, items, options = {}) {
     if (image) figure.appendChild(image);
     if (item.title || item.year || item.description) {
       const caption = createPortfolioText("figcaption", "", "caption");
-      if (item.title) {
-        const heading = createPortfolioText("h3", item.title);
-        if (item.year) {
-          heading.appendChild(document.createElement("br"));
-          heading.appendChild(createPortfolioText("small", item.year));
-        }
-        caption.appendChild(heading);
+      if (item.title && entries.length <= 1) {
+        caption.appendChild(createPortfolioText("h3", item.title));
+      }
+      if (item.year) {
+        caption.appendChild(createPortfolioText("small", item.year, "archive-year"));
       }
       if (item.description) caption.appendChild(createPortfolioText("p", item.description));
       figure.appendChild(caption);

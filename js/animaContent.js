@@ -21,14 +21,20 @@ export function createArtContent(artworks, containerId) {
     const item = normalizePortfolioItem(entry, {
       fallbackAlt: "Animation preview",
     });
-    const row = createPortfolioText("section", "", "row animation-work-row");
+    const row = createPortfolioText(
+      "section",
+      "",
+      "row animation-work-row" + (items.length > 1 ? " eli-image-preview-group" : ""),
+    );
 
     const imageCol = createPortfolioText("div", "", "col-md-7");
     const image = createPortfolioImageLink(item);
     if (image) imageCol.appendChild(image);
 
     const textCol = createPortfolioText("div", "", "col-md-5");
-    textCol.appendChild(createPortfolioText("h3", item.title));
+    if (items.length <= 1) {
+      textCol.appendChild(createPortfolioText("h3", item.title));
+    }
     if (item.description)
       textCol.appendChild(createPortfolioText("p", item.description));
 

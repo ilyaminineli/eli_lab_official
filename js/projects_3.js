@@ -27,11 +27,9 @@ function renderWorkCard(work, options = {}) {
   });
   if (image) column.appendChild(image);
 
-  if (options.showCaptions !== false && (item.title || item.description)) {
+  if (options.showCaptions !== false && item.description) {
     const caption = createPortfolioText("div", "", "project-caption");
-    if (item.title) caption.appendChild(createPortfolioText("h3", item.title));
-    if (item.description)
-      caption.appendChild(createPortfolioText("p", item.description, "project-description"));
+    caption.appendChild(createPortfolioText("p", item.description, "project-description"));
     column.appendChild(caption);
   }
   return column;
