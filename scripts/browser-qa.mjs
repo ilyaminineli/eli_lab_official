@@ -418,6 +418,73 @@ async function main() {
     });
     await history.close();
 
+    // Exercise the actual PSD-calibrated image replacement on a manifest card.
+    const hoverPage = await browser.newPage({
+      viewport: { width: 1440, height: 900 },
+    });
+    await hoverPage.goto(localOrigin + "/html/projects/cgi.html", {
+      waitUntil: "domcontentloaded",
+    });
+    await hoverPage.waitForFunction(
+      () => Boolean(document.querySelector("#portfolioContainer .eli-hover-frame .eli-hover-label")),
+      null,
+      { timeout: 12000 },
+    );
+    await hoverPage.waitForTimeout(1100);
+    const hoverFrame = hoverPage.locator("#portfolioContainer .eli-hover-frame").first();
+    await hoverFrame.hover();
+    await hoverPage.waitForFunction(() => {
+      const frame = document.querySelector("#portfolioContainer .eli-hover-frame");
+      const label = frame?.querySelector(".eli-hover-label");
+      return label && getComputedStyle(label).opacity === "1";
+    }, null, { timeout: 5000 });
+    const hoverResult = await hoverPage.evaluate(() => {
+      const frame = document.querySelector("#portfolioContainer .eli-hover-frame");
+      const image = frame?.querySelector("img");
+      const label = frame?.querySelector(".eli-hover-label");
+      const canvas = label?.querySelector(".eli-hover-label__canvas");
+      const stamp = canvas?.querySelector(".eli-hover-label__stamp");
+      const frameRect = frame?.getBoundingClientRect();
+      const canvasRect = canvas?.getBoundingClientRect();
+      const scale = Number.parseFloat(
+        getComputedStyle(frame).getPropertyValue("--eli-hover-scale"),
+      );
+      return {
+        imageOpacity: image ? getComputedStyle(image).opacity : "",
+        labelOpacity: label ? getComputedStyle(label).opacity : "",
+        japaneseTitle: canvas?.querySelector(".eli-hover-label__title-ja-main")?.textContent || "",
+        englishTitle: canvas?.querySelector(".eli-hover-label__title-en-main")?.textContent || "",
+        stamp: stamp?.querySelector(".eli-hover-label__signature")?.textContent || "",
+        scale,
+        canvasWidth: canvasRect?.width || 0,
+        canvasHeight: canvasRect?.height || 0,
+        centerDeltaX: frameRect && canvasRect
+          ? Math.abs((frameRect.left + frameRect.width / 2) - (canvasRect.left + canvasRect.width / 2))
+          : Infinity,
+        centerDeltaY: frameRect && canvasRect
+          ? Math.abs((frameRect.top + frameRect.height / 2) - (canvasRect.top + canvasRect.height / 2))
+          : Infinity,
+        expectedWidth: 700 * scale,
+        expectedHeight: 450 * scale,
+      };
+    });
+    const hoverPassed =
+      hoverResult.imageOpacity === "0" &&
+      hoverResult.labelOpacity === "1" &&
+      Boolean(hoverResult.japaneseTitle) &&
+      Boolean(hoverResult.englishTitle) &&
+      hoverResult.stamp === "エリラボ" &&
+      Math.abs(hoverResult.canvasWidth - hoverResult.expectedWidth) < 2 &&
+      Math.abs(hoverResult.canvasHeight - hoverResult.expectedHeight) < 2 &&
+      hoverResult.centerDeltaX < 2 &&
+      hoverResult.centerDeltaY < 2;
+    report.interactions.push({
+      name: "portfolio-image-hover-replaces-thumbnail-with-centered-psd-card",
+      passed: hoverPassed,
+      result: hoverResult,
+    });
+    await hoverPage.close();
+
     report.summary.failedChecks = report.checks.filter(
       (item) =>
         item.status !== 200 ||
