@@ -61,40 +61,17 @@
       </div>
       <div id="portfolioContainer"></div>
       <script type="module">
-        import { createPortfolioText } from "../../js/projects_text.js";
+        import { createPortfolio } from "../../js/projects_3.js";
         document.addEventListener("DOMContentLoaded", () => {
-          createPortfolioText(
+          createPortfolio(
             [
-              {
-                link: "../extra/art_practice/cgi/semi_spatial_apartment.html",
-                imgSrc: "../../images/CG/semi-spatial_apartment/semi-spatial_apartment_1.png",
-                alt: "Semi-Spatial Apartment CGI sequence",
-                title: "Semi-Spatial Apartment",
-                description: "33-image CGI study.",
-              },
-              {
-                link: "../extra/art_practice/cgi/essentials.html",
-                imgSrc: "../../images/CG/3D ESSENTIALS (2020-2021)/3D ESSENTIALS (2020-2021) – 1.png",
-                alt: "3D Essentials CGI study",
-                title: "3D Essentials / 2020–2021",
-                description: "12-image archive of CGI and 3D studies.",
-              },
-              {
-                link: "../extra/art_practice/cgi.html",
-                imgSrc: "../../images/CG/Latest/Bloody.png",
-                alt: "Bloody CGI image",
-                title: "Recent CGI studies",
-                description: "Later computer-generated image experiments from the archive.",
-              },
-              {
-                link: "../extra/art_practice/cgi.html",
-                imgSrc: "../../images/CG/Dessigns/2019-04-17 17.36.05.png",
-                alt: "CG design study",
-                title: "CG design studies",
-                description: "Earlier visual-design and rendering experiments.",
-              },
+              { link: "../extra/art_practice/cgi/semi_spatial_apartment.html", imgSrc: "../../images/CG/semi-spatial_apartment/semi-spatial_apartment_1.png", alt: "Semi-Spatial Apartment CGI study" },
+              { link: "../extra/art_practice/cgi/essentials.html", imgSrc: "../../images/CG/3D ESSENTIALS (2020-2021)/3D ESSENTIALS (2020-2021) – 1.png", alt: "3D Essentials CGI study" },
+              { link: "../extra/art_practice/cgi.html", imgSrc: "../../images/CG/Latest/Bloody.png", alt: "Recent CGI study" },
+              { link: "../extra/art_practice/cgi.html", imgSrc: "../../images/CG/Dessigns/2019-04-17 17.36.05.png", alt: "Earlier CGI design study" },
             ],
             "portfolioContainer",
+            "CGI / 3D studies",
           );
         });
       </script>
