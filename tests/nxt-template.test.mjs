@@ -12,16 +12,16 @@ function count(source, expression) {
   return [...source.matchAll(expression)].length;
 }
 function stripComments(source) {
-  return source.replace(/<!--[\\s\\S]*?-->/g, "");
+  return source.replace(/<!--[\s\S]*?-->/g, "");
 }
-function instantiate(source, route, title, section) {
+function instantiate(source, route, title, section, sectionIndexPath) {
   const directory = path.posix.dirname(route);
   const depth = directory === "." ? 0 : directory.split("/").length;
   const relativeRoot = depth ? "../".repeat(depth) : ".";
   return source
     .replaceAll("RELATIVE_ROOT", relativeRoot)
     .replaceAll("PAGE/PATH.html", route.replace(/^\//, ""))
-    .replaceAll("SECTION_INDEX_PATH", relativeRoot + "/html/projects/all.html")
+    .replaceAll("SECTION_INDEX_PATH", sectionIndexPath)
     .replaceAll("WORK TITLE", title)
     .replaceAll("SECTION", section)
     .replaceAll("WORK TYPE", "Object work")
@@ -75,12 +75,12 @@ test("NXT template keeps one versioned shell and all five optional patterns in c
 test("NXT placeholder substitution resolves from root, category and nested-detail depths", async () => {
   const source = await readFile(templatePath, "utf8");
   const destinations = [
-    ["new-work.html", "Root work", "Projects"],
-    ["html/projects/new-work.html", "Category work", "Projects"],
-    ["html/projects/games/new-work.html", "Nested work", "Games"],
+    ["new-work.html", "Root work", "Projects", "html/projects/all.html"],
+    ["html/projects/new-work.html", "Category work", "Projects", "all.html"],
+    ["html/projects/games/new-work.html", "Nested work", "Games", "../games.html"],
   ];
-  for (const [route, title, section] of destinations) {
-    const rendered = instantiate(source, route, title, section);
+  for (const [route, title, section, sectionIndexPath] of destinations) {
+    const rendered = instantiate(source, route, title, section, sectionIndexPath);
     const active = stripComments(rendered);
     assert.doesNotMatch(active, /RELATIVE_ROOT|PAGE\/PATH\.html|SECTION_INDEX_PATH/);
     assertUniqueMetadata(active);
@@ -95,13 +95,10 @@ test("NXT placeholder substitution resolves from root, category and nested-detai
     const directory = path.posix.dirname(route);
     const prefix = directory === "." ? "./" : "../".repeat(directory.split("/").length);
     for (const target of ["css/bootstrap.min.css", "css/modern-business.css", "font-awesome/css/font-awesome.min.css", "js/jquery.js", "js/bootstrap.min.js", "js/nav-menu.js", "js/breadcrumb.js", "js/breadcrumb-map.js"]) {
-      const resolved = path.resolve(root, directory, prefix + target);
-      await access(resolved);
+      await access(path.resolve(root, directory, prefix + target));
     }
-    const home = path.resolve(root, directory, prefix + "index.html");
-    await access(home);
-    const sectionIndex = path.resolve(root, directory, prefix + "html/projects/all.html");
-    await access(sectionIndex);
+    await access(path.resolve(root, directory, prefix + "index.html"));
+    await access(path.resolve(root, directory, sectionIndexPath));
   }
 });
 

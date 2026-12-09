@@ -91,7 +91,7 @@ function resolveReference(raw, sourceFile, kind, scope, root, siteOrigin) {
 
 function htmlReferences(source) {
   const refs = [];
-  const html = source.replace(/<!--[\\s\\S]*?-->/g, "");
+  const html = source.replace(/<!--[\s\S]*?-->/g, "");
   for (const match of html.matchAll(/<(a|area|img|script|iframe|source|video|audio|link|embed|object)\b[^>]*>/gi)) {
     const tagName = match[1].toLowerCase();
     const attr = attributes(match[0]);

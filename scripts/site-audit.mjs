@@ -73,7 +73,7 @@ stats.templates = templateHtml.length;
 const canonicalOwners = new Map();
 for (const file of activeHtml) {
   const source = fs.readFileSync(file, "utf8");
-  const html = source.replace(/<!--[\\s\\S]*?-->/g, "");
+  const html = source.replace(/<!--[\s\S]*?-->/g, "");
   const tags = [...html.matchAll(/<(?:meta|link)\b[^>]*>/gi)].map((match) => match[0]);
   const metadata = tags.map(parseAttributes);
   const descriptions = metadata.filter((item) => item.name?.toLowerCase() === "description");
