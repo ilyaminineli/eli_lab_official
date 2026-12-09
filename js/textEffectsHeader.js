@@ -1,74 +1,67 @@
-// textEffectsHeader.js
-export function injectTextEffectsHeader(
-  targetSelector = "#text-effects-header",
-) {
+// Shared text-effects carousel header. Keep the exact same slide structure
+// on every slide: .fill is the background layer and .carousel-caption is its
+// sibling. This keeps .ntitle positioning predictable in the original CSS.
+export function injectTextEffectsHeader(targetSelector = "#text-effects-header") {
   const container = document.querySelector(targetSelector);
-  if (!container) return;
+  if (!container) return false;
 
-  const headerHTML = `
-      <header id="myCarousel" class="carousel slide">
-        <div class="carousel-inner">
-          <div class="item active">
-            <div class="fill" style="background-color:  #010203;"></div>
-            <div class="carousel-caption">
-              <div class="ncontainer">
-                <h2 class="ntitle">
-                  <span class="title-nword title-nword-1">The</span>
-                  <span class="title-nword title-nword-2">extent</span>
-                  <span class="title-nword title-nword-3">of</span>
-                  <span class="title-nword title-nword-4">distress</span>
-                  <span class="title-nword title-nword-5">and</span>
-                  <span class="title-nword title-nword-6">absence</span>
-                  <span class="title-nword title-nword-7">of</span>
-                  <span class="title-nword title-nword-1">peace</span>
-                  <span class="title-nword title-nword-2">and</span>
-                  <span class="title-nword title-nword-3">of</span>
-                  <span class="title-nword title-nword-4">regard</span>
-                  <span class="title-nword title-nword-5">for</span>
-                  <span class="title-nword title-nword-6">others</span>
-                  <span class="title-nword title-nword-7">is</span>
-                  <span class="title-nword title-nword-1">shocking</span>
-                  <span class="title-nword title-nword-2">to</span>
-                  <span class="title-nword title-nword-3">witness</span>
-                </h2>
-              </div>
-            </div>
-          </div>
-          <div class="item">
-            <div class="fill" style="background-color:  #010203;">
-              <div class="carousel-caption">
-                <div class="ncontainer">
-                  <h2 class="ntitle">
-                    <span class="title-nword title-nword-1">From</span>
-                    <span class="title-nword title-nword-2">Chaos</span>
-                    <span class="title-nword title-nword-3">to</span>
-                    <span class="title-nword title-nword-4">Pieces</span>
-                    <span class="title-nword title-nword-5">of</span>
-                    <span class="title-nword title-nword-6">the</span>
-                    <span class="title-nword title-nword-7">Whole</span>
-                  </h2>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="item">
-            <div class="fill" style="background-color:  #010203;">
-              <div class="carousel-caption">
-                <div class="ncontainer">
-                  <h2 class="ntitle">
-                    <span class="title-nword title-nword-1">[translate:Freundschaft und Zusammenarbeit]</span>
-                  </h2>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-  
-        <!-- Controls -->
-        <a class="left carousel-control" href="#myCarousel" data-slide="prev"><span class="icon-prev"></span></a>
-        <a class="right carousel-control" href="#myCarousel" data-slide="next"><span class="icon-next"></span></a>
-      </header>
-    `;
+  const slides = [
+    [
+      "The", "extent", "of", "distress", "and", "absence", "of", "peace",
+      "and", "of", "regard", "for", "others", "is", "shocking", "to", "witness",
+    ],
+    ["From", "Chaos", "to", "Pieces", "of", "the", "Whole"],
+    ["Freundschaft", "und", "Zusammenarbeit"],
+  ];
 
-  container.innerHTML = headerHTML;
+  const carousel = document.createElement("header");
+  carousel.id = "myCarousel";
+  carousel.className = "carousel slide";
+  carousel.setAttribute("role", "region");
+  carousel.setAttribute("aria-label", "Text effects");
+  carousel.setAttribute("aria-roledescription", "carousel");
+
+  const inner = document.createElement("div");
+  inner.className = "carousel-inner";
+
+  slides.forEach((words, slideIndex) => {
+    const slide = document.createElement("div");
+    slide.className = slideIndex === 0 ? "item active" : "item";
+    slide.setAttribute("role", "group");
+    slide.setAttribute("aria-roledescription", "slide");
+    slide.setAttribute("aria-label", `${slideIndex + 1} of ${slides.length}`);
+    slide.setAttribute("aria-hidden", slideIndex === 0 ? "false" : "true");
+
+    const fill = document.createElement("div");
+    fill.className = "fill";
+    fill.style.backgroundColor = "#010203";
+
+    const caption = document.createElement("div");
+    caption.className = "carousel-caption";
+    const titleContainer = document.createElement("div");
+    titleContainer.className = "ncontainer";
+    const title = document.createElement("h2");
+    title.className = "ntitle";
+
+    words.forEach((word, index) => {
+      const span = document.createElement("span");
+      span.className = `title-nword title-nword-${(index % 7) + 1}`;
+      span.textContent = word;
+      title.appendChild(span);
+      if (index < words.length - 1) title.appendChild(document.createTextNode(" "));
+    });
+
+    titleContainer.appendChild(title);
+    caption.appendChild(titleContainer);
+    slide.append(fill, caption);
+    inner.appendChild(slide);
+  });
+
+  carousel.appendChild(inner);
+  carousel.insertAdjacentHTML("beforeend", `
+    <a class="left carousel-control" href="#myCarousel" data-slide="prev" aria-label="Previous slide"><span class="icon-prev" aria-hidden="true"></span></a>
+    <a class="right carousel-control" href="#myCarousel" data-slide="next" aria-label="Next slide"><span class="icon-next" aria-hidden="true"></span></a>
+  `);
+  container.replaceChildren(carousel);
+  return true;
 }
