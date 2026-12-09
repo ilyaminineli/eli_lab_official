@@ -5,29 +5,26 @@
 export const SITE_ORIGIN = "https://elilab.vercel.app";
 
 export const PUBLIC_DIRECTORY_ROUTES = [
-  ["/", "Home"],
-  ["/html/nav/about.html", "About"],
-  ["/html/nav/contact.html", "Contact"],
-  ["/html/projects/all.html", "All Projects"],
-  ["/html/projects/animation.html", "Animation / Video Art"],
-  ["/html/projects/artwork.html", "Artwork / Physical Practice"],
-  ["/html/projects/audio.html", "Sound / Music"],
-  ["/html/projects/cgi.html", "CGI / 3D"],
-  ["/html/projects/collaborations.html", "Collaborations"],
-  ["/html/projects/games.html", "Games"],
-  ["/html/projects/interactive.html", "Interactive Projects"],
-  ["/html/extra/art_practice.html", "Art Practice"],
-  ["/html/extra/brief_history.html", "Biography and Artist History"],
-  ["/html/extra/exhibitions.html", "Exhibitions"],
-  ["/html/extra/live_events.html", "Live Events"],
-  ["/html/extra/performances.html", "Performances"],
-  ["/html/extra/videoart.html", "Video Art"],
-  ["/html/extra/art_practice/cgi.html", "CGI / 3D Practice Archive"],
-  ["/html/extra/art_practice/photoseries.html", "Photoseries"],
-
-
-].map(([route, title]) => ({ route, title, language: "en" }));
-
+  { route: "/", title: "Home", language: "en" },
+  { route: "/html/nav/about.html", title: "About", language: "en" },
+  { route: "/html/nav/contact.html", title: "Contact", language: "en" },
+  { route: "/html/projects/all.html", title: "All Projects", language: "en" },
+  { route: "/html/projects/animation.html", title: "Animation / Video Art", language: "en", directoryGroup: "portfolio", thumbnail: "/images/Animation/Tetopocalypsis (1).png", alt: "Animation and video art archive", description: "Moving image, experimental animation and video art" },
+  { route: "/html/projects/artwork.html", title: "Artwork / Physical Practice", language: "en", directoryGroup: "portfolio", thumbnail: "/images/Artwork/Installations/No Skin/full.png", alt: "No Skin object work", description: "Painting, drawing, photography and object-based work" },
+  { route: "/html/projects/audio.html", title: "Sound / Music", language: "en", directoryGroup: "portfolio", thumbnail: "/images/Geztalt/geztalt_scr_2_preview.png", alt: "Geztålt experimental music project", description: "Experimental music, sound art and vocal synthesis" },
+  { route: "/html/projects/cgi.html", title: "CGI / 3D", language: "en", directoryGroup: "portfolio", thumbnail: "/images/CG/semi-spatial_apartment/semi-spatial_apartment_1.png", alt: "Semi-Spatial Apartment CGI study", description: "CGI, 3D environments and digital image-making" },
+  { route: "/html/projects/collaborations.html", title: "Collaborations", language: "en", directoryGroup: "portfolio", thumbnail: "/images/Collaborations/Asya.png", alt: "Collaborative project archive", description: "Projects made with artists and creative collaborators" },
+  { route: "/html/projects/games.html", title: "Games", language: "en", directoryGroup: "portfolio", thumbnail: "/images/Games/outsider_preview_2.png", alt: "Outsider game archive preview", description: "Game projects and liminal environments" },
+  { route: "/html/projects/interactive.html", title: "Interactive Projects", language: "en", directoryGroup: "portfolio", thumbnail: "/images/Belial/belial_soft_preview.png", alt: "Belial interactive software", description: "Interactive software, generative systems and audiovisual tools" },
+  { route: "/html/extra/art_practice.html", title: "Art Practice", language: "en" },
+  { route: "/html/extra/brief_history.html", title: "Biography and Artist History", language: "en" },
+  { route: "/html/extra/exhibitions.html", title: "Exhibitions", language: "en" },
+  { route: "/html/extra/live_events.html", title: "Live Events", language: "en" },
+  { route: "/html/extra/performances.html", title: "Performances", language: "en", directoryGroup: "portfolio", thumbnail: "/images/Performances/meatbiennale.png", alt: "Performance documentation", description: "Performance and live audiovisual documentation" },
+  { route: "/html/extra/videoart.html", title: "Video Art", language: "en" },
+  { route: "/html/extra/art_practice/cgi.html", title: "CGI / 3D Practice Archive", language: "en" },
+  { route: "/html/extra/art_practice/photoseries.html", title: "Photoseries", language: "en" },
+];
 const published = (record) => ({
   language: "en",
   public: true,
