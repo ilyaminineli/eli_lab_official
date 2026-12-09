@@ -1,8 +1,8 @@
 /**
- * Shared work-card renderer.
+ * Shared work-card renderer for directory and collection pages.
  *
- * The data manifest owns project information; this module owns card markup.
- * Legacy pages may still pass local project arrays while being migrated.
+ * The public manifest owns content data; this module owns the presentation.
+ * Legacy callers can continue passing {link, imgSrc, alt} objects.
  */
 function createElement(tag, className, text) {
   const element = document.createElement(tag);
@@ -11,37 +11,38 @@ function createElement(tag, className, text) {
   return element;
 }
 
-function normalizeWork(work, basePath) {
+function normalizeWork(work) {
   return {
-    id: work.id || "",
     title: work.title || work.alt || "Untitled work",
     link: work.route || work.link || "#",
     image: work.featuredThumbnail || work.thumbnail || work.imgSrc || "",
     alt: work.alt || work.imgAlt || work.title || "",
     description: work.description || "",
-    year: work.year || "",
-    basePath,
   };
 }
 
-function renderWorkCard(work, basePath) {
-  const item = normalizeWork(work, basePath);
-  const column = createElement("div", "col-md-4 col-sm-6 img-portfolio");
-  const link = createElement("a");
-  link.href = item.link;
+function renderWorkCard(work, options = {}) {
+  const item = normalizeWork(work);
+  const columnClass = options.columns === 2
+    ? "col-md-6 col-sm-6 img-portfolio"
+    : "col-md-4 col-sm-6 img-portfolio";
+  const column = createElement("div", columnClass);
 
-  const image = createElement("img", "img-responsive img-hover");
+  const anchor = createElement("a");
+  anchor.href = item.link;
+
+  const image = createElement("img", "img-responsive img-portfolio-image img-hover");
   image.src = item.image;
   image.alt = item.alt;
   image.loading = "lazy";
   image.decoding = "async";
-  link.appendChild(image);
-  column.appendChild(link);
+  anchor.appendChild(image);
+  column.appendChild(anchor);
 
-  if (item.title || item.description) {
+  if (options.showCaptions !== false && (item.title || item.description)) {
     const caption = createElement("div", "project-caption");
     if (item.title) caption.appendChild(createElement("h3", "", item.title));
-    if (item.description) caption.appendChild(createElement("p", "", item.description));
+    if (item.description) caption.appendChild(createElement("p", "project-description", item.description));
     column.appendChild(caption);
   }
 
@@ -49,8 +50,8 @@ function renderWorkCard(work, basePath) {
 }
 
 /**
- * Render a list into an existing container.
- * Options: heading, description, columns (default 3), showCaptions.
+ * Render a list into a target element or its ID.
+ * Options: columns (2 or 3), showCaptions, description, emptyMessage.
  */
 export function createPortfolio(projectItems, containerId, heading = "Selected Projects", options = {}) {
   const container = typeof containerId === "string"
@@ -62,53 +63,55 @@ export function createPortfolio(projectItems, containerId, heading = "Selected P
   container.replaceChildren();
 
   if (heading) {
-    const headingRow = createElement("div", "row");
-    const headingColumn = createElement("div", "col-lg-12");
-    headingColumn.appendChild(createElement("h2", "page-header", heading));
-    headingRow.appendChild(headingColumn);
-    container.appendChild(headingRow);
+    const headerRow = createElement("div", "row");
+    const headerCol = createElement("div", "col-lg-12");
+    headerCol.appendChild(createElement("h2", "page-header", heading));
+    headerRow.appendChild(headerCol);
+    container.appendChild(headerRow);
   }
 
   if (options.description) {
     const descriptionRow = createElement("div", "row");
-    const descriptionColumn = createElement("div", "col-lg-12");
-    descriptionColumn.appendChild(createElement("p", "", options.description));
-    descriptionRow.appendChild(descriptionColumn);
+    const descriptionCol = createElement("div", "col-lg-12");
+    descriptionCol.appendChild(createElement("p", "", options.description));
+    descriptionRow.appendChild(descriptionCol);
     container.appendChild(descriptionRow);
   }
 
   if (!items.length) {
     if (options.emptyMessage) {
       const emptyRow = createElement("div", "row");
-      emptyRow.appendChild(createElement("div", "col-lg-12", options.emptyMessage));
+      const emptyCol = createElement("div", "col-lg-12");
+      emptyCol.appendChild(createElement("p", "archive-empty", options.emptyMessage));
+      emptyRow.appendChild(emptyCol);
       container.appendChild(emptyRow);
     }
     return true;
   }
 
-  const row = createElement("div", "row");
-  items.forEach((work) => {
-    const card = renderWorkCard(work);
-    if (options.showCaptions === false) {
-      card.querySelector(".project-caption")?.remove();
-    }
-    row.appendChild(card);
-  });
+  // A single row is the Bootstrap grid owner; columns flow into subsequent rows.
+  const row = createElement("div", "row portfolio-grid");
+  items.forEach((work) => row.appendChild(renderWorkCard(work, options)));
   container.appendChild(row);
   return true;
 }
 
-/** Return manifest works by category with publication filters applied. */
+/** Return published public records matching category and discoverability filters. */
 export function selectPublicWorks(manifest, options = {}) {
   const works = Array.isArray(manifest) ? manifest : [];
+  const categories = options.categories
+    ? new Set(options.categories)
+    : null;
+
   return works.filter((work) => {
+    if (!work || work.public !== true || work.publicationStatus !== "published") return false;
     if (options.category && work.category !== options.category) return false;
-    if (options.categories && !options.categories.includes(work.category)) return false;
+    if (categories && !categories.has(work.category)) return false;
     if (options.indexableOnly && work.indexable !== true) return false;
     if (options.directoryOnly && work.showInDirectory !== true) return false;
     if (options.featuredOnly && work.featured !== true) return false;
-    if (work.public === false || work.publicationStatus !== "published") return false;
-    if (work.route && !work.thumbnail && !work.featuredThumbnail) return false;
-    return Boolean(work.route);
+    if (!work.route) return false;
+    if (!work.thumbnail && !work.featuredThumbnail) return false;
+    return true;
   });
 }
