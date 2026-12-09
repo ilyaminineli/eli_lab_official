@@ -1,4 +1,7 @@
 {
+  "scripts": {
+    "audit:site": "node scripts/site-audit.mjs"
+  },
   "dependencies": {
     "@vercel/analytics": "^1.5.0"
   }
