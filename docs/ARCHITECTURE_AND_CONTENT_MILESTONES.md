@@ -187,7 +187,7 @@ Acceptance:
 
 ## M07 — Regression, CI and release readiness
 
-Status: baseline browser blockers are cleared. CI runs 48292581927 (commit 4196c04) and 48292463830 (commit 42aaae0) passed all browser checks with zero axe violations, overflows, failed assets, broken links, page errors, canonical failures or failed interactions. The strict route inventory passed on commit 7cfb70e (run 48293425604); the newest renderer changes still require their own full CI run.
+Status: full CI is green on commit `3fce3ef6c0a58f59c297ad77101c110925f981c4` (run [48297789511](https://github.com/ilyaminineli/eli_lab_official/actions/runs/48297789511)). The run passed 36/36 Node tests, strict route/dependency inventory, the manifest-backed artistic audit and 120 browser route/viewport checks. Browser QA reported zero axe violations, horizontal overflows, broken links, failed assets, page errors, canonical failures or failed interactions.
 
 Existing coverage:
 - Node 22 workflow on dev pushes and PRs.
@@ -197,8 +197,8 @@ Existing coverage:
 - Browser screenshots and the whole-site route/dependency inventory are uploaded as workflow artifacts.
 
 Remaining:
-- Confirm the current CI run for the grouped-video/collaborator renderer tests passes the full browser suite.
-- Review the route inventory artifact and triage any remaining legacy debt.
+- Keep the latest green CI run and its route, artistic and browser evidence artifacts as the regression baseline for follow-up changes.
+- Review the 16 classified non-work archive routes when their historical credits or publication state are edited.
 - Expand tests around manifest-to-page consistency, route aliases, media references and NXT copying.
 - Distinguish source-level checks, local browser fixtures and production deployment verification.
 - Keep physical-device and assistive-technology checks as explicit manual release gates.
