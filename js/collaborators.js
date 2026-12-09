@@ -1,35 +1,32 @@
 /**
- * Creates a collaborators list inside a container.
- *
- * @param {Array} collaborators - Array of objects { name, href, role }.
- * @param {string} containerId - ID of container div to insert content.
+ * Backwards-compatible collaborator list renderer.
+ * Record text is inserted with textContent, never HTML interpolation.
  */
-function createCollaboratorsList(collaborators, containerId) {
-  const container = document.getElementById(containerId);
-  if (!container) return;
+import {
+  resolvePortfolioContainer,
+  createPortfolioText,
+} from "./portfolio-core.js";
 
-  container.innerHTML = "";
-
-  collaborators.forEach(({ name, href, role }, idx) => {
-    const p = document.createElement("p");
-
+function createCollaboratorsList(collaborators, target) {
+  const container = resolvePortfolioContainer(target);
+  if (!container) return false;
+  container.replaceChildren();
+  const entries = Array.isArray(collaborators) ? collaborators : [];
+  entries.forEach(({ name, href, role } = {}) => {
+    const paragraph = createPortfolioText("p", "");
+    const label = createPortfolioText("strong", name || "");
     if (href) {
-      const a = document.createElement("a");
-      a.href = href;
-      const strong = document.createElement("strong");
-      strong.textContent = name;
-      a.appendChild(strong);
-
-      p.appendChild(a);
-      p.append(` - ${role}`);
+      const link = createPortfolioText("a", "");
+      link.href = href;
+      link.appendChild(label);
+      paragraph.appendChild(link);
     } else {
-      const strong = document.createElement("strong");
-      strong.textContent = name;
-      p.appendChild(strong);
+      paragraph.appendChild(label);
     }
-
-    container.appendChild(p);
+    if (role) paragraph.append(" — " + String(role));
+    container.appendChild(paragraph);
   });
+  return true;
 }
 
 export { createCollaboratorsList };

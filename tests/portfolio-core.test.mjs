@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { normalizePortfolioItem } from "../js/portfolio-core.js";
 
-test("normalizes current manifest fields without losing work metadata", () => {
+test("normalizes current manifest fields without losing legacy aliases", () => {
   const result = normalizePortfolioItem({
     title: "No Skin",
     route: "/works/no-skin.html",
@@ -12,7 +12,6 @@ test("normalizes current manifest fields without losing work metadata", () => {
     year: "2022",
     medium: "installation",
   });
-
   assert.deepEqual(result, {
     title: "No Skin",
     link: "/works/no-skin.html",
@@ -31,27 +30,33 @@ test("normalizes legacy NXT renderer fields", () => {
     imgSrc: "../images/portrait.png",
     imgAlt: "Portrait series",
   });
-
   assert.equal(result.link, "../portraits.html");
   assert.equal(result.image, "../images/portrait.png");
   assert.equal(result.alt, "Portrait series");
 });
 
-test("supports url/image aliases and safe fallbacks", () => {
+test("supports url, image, src, summary and date-label aliases", () => {
   const result = normalizePortfolioItem({
     url: "work.html",
-    image: "work.jpg",
+    src: "work.jpg",
+    summary: "Archive record",
+    dateLabel: "2021",
   });
-
-  assert.equal(result.title, "Untitled work");
   assert.equal(result.link, "work.html");
   assert.equal(result.image, "work.jpg");
-  assert.equal(result.alt, "");
-  assert.equal(result.description, "");
+  assert.equal(result.description, "Archive record");
+  assert.equal(result.year, "2021");
 });
 
-test("does not invent missing routes or images", () => {
+test("keeps missing routes and images absent instead of inventing destinations", () => {
   const result = normalizePortfolioItem({});
-  assert.equal(result.link, "#");
+  assert.equal(result.link, "");
   assert.equal(result.image, "");
+  assert.equal(result.alt, "");
+});
+
+test("accepts incomplete and non-object records without throwing", () => {
+  assert.equal(normalizePortfolioItem(null).title, "Untitled work");
+  assert.equal(normalizePortfolioItem("legacy").link, "");
+  assert.equal(normalizePortfolioItem({ year: 0, title: "Dated" }).year, "0");
 });

@@ -2,18 +2,16 @@ import {
   createPortfolioImageLink,
   normalizePortfolioItem,
   resolvePortfolioContainer,
+  createPortfolioText,
 } from "./portfolio-core.js";
 
 function element(tag, className = "") {
-  const node = document.createElement(tag);
-  if (className) node.className = className;
-  return node;
+  return createPortfolioText(tag, "", className);
 }
 
 function appendText(parent, tag, value, className = "") {
   if (value == null || value === "") return null;
-  const node = element(tag, className);
-  node.textContent = String(value);
+  const node = createPortfolioText(tag, value, className);
   parent.appendChild(node);
   return node;
 }
@@ -30,11 +28,10 @@ function appendDate(parent, value) {
 
 function appendImage(parent, record, item) {
   if (!item.image) return;
-  const link = createPortfolioImageLink(item, {
-    imageClass: "img-responsive img-hover",
-  });
-  link.href = record.url || record.eventUrl || item.link;
-  parent.appendChild(link);
+  const media = createPortfolioImageLink(item, { imageClass: "img-responsive img-hover" });
+  if (!media) return;
+  if (record.url || record.eventUrl) media.href = record.url || record.eventUrl;
+  parent.appendChild(media);
 }
 
 function createArchiveRecord(record, kind) {
@@ -75,18 +72,20 @@ function createListingRecord(record) {
   const infoColumn = element("div", "col-md-6");
 
   const heading = element("h3");
-  const titleLink = element("a");
-  titleLink.href = item.link;
-  titleLink.textContent = item.title;
-  heading.appendChild(titleLink);
+  if (item.link) {
+    const titleLink = createPortfolioText("a", item.title);
+    titleLink.href = item.link;
+    heading.appendChild(titleLink);
+  } else {
+    heading.textContent = item.title;
+  }
   infoColumn.appendChild(heading);
 
   if (record.authorName) {
     const author = element("p");
     if (record.authorUrl) {
-      const link = element("a");
+      const link = createPortfolioText("a", record.authorName);
       link.href = record.authorUrl;
-      link.textContent = record.authorName;
       author.appendChild(link);
     } else {
       author.textContent = record.authorName;
@@ -94,7 +93,6 @@ function createListingRecord(record) {
     infoColumn.appendChild(author);
   }
   appendText(infoColumn, "p", record.description);
-
   row.appendChild(dateColumn);
   row.appendChild(imageColumn);
   row.appendChild(infoColumn);
@@ -112,25 +110,16 @@ export function createEventRecords(records, target, options = {}) {
     console.error("Event-record container not found:", target);
     return false;
   }
-
   const layout = options.layout === "listing" ? "listing" : "archive";
   const kind = options.kind || "event";
   container.replaceChildren();
-
   const entries = Array.isArray(records) ? records : [];
   entries.forEach((record, index) => {
-    const row =
-      layout === "listing"
-        ? createListingRecord(record || {})
-        : createArchiveRecord(record || {}, kind);
+    const row = layout === "listing"
+      ? createListingRecord(record || {})
+      : createArchiveRecord(record || {}, kind);
     container.appendChild(row);
-    if (layout === "listing" && index < entries.length - 1) {
-      container.appendChild(element("hr"));
-    }
-    if (layout === "archive" && index < entries.length - 1) {
-      container.appendChild(element("hr"));
-    }
+    if (index < entries.length - 1) container.appendChild(element("hr"));
   });
-
   return true;
 }
