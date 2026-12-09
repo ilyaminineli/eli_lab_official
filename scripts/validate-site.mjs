@@ -62,13 +62,13 @@ async function validatePage(route, indexable) {
   for (const [key, list] of duplicateKeys) if (list.length > 1) failures.push({ type: "duplicate-social-metadata", route, key, count: list.length });
   if (property("og:url").length === 1 && property("og:url")[0].attrs.content !== expected) failures.push({ type: "og-url-mismatch", route, actual: property("og:url")[0].attrs.content, expected });
 
-  // The artist's visual identity uses the local Bahnshift typeface. Public
-  // pages must load a shared stylesheet instead of silently falling back.
+  // Public pages must reference the shared site stylesheet. Bahnshift is
+  // registered centrally in that stylesheet; no per-page font declaration is needed.
   const stylesheetRefs = links
     .filter((tag) => (tag.attrs.rel || "").toLowerCase().split(/\s+/).includes("stylesheet"))
     .map((tag) => tag.attrs.href || "");
-  if (!stylesheetRefs.some((href) => /modern-business\.css|site-style\.css/i.test(href))) {
-    failures.push({ type: "missing-site-font-stylesheet", route });
+  if (!stylesheetRefs.some((href) => /modern-business\.css/i.test(href))) {
+    failures.push({ type: "missing-site-stylesheet", route });
   }
 }
 
