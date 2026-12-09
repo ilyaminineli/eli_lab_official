@@ -445,6 +445,12 @@ header.carousel .ntitle {
 /* PSD-calibrated image hover replacement.
    The 700×450 coordinates are retained as percentages; typography scales
    uniformly from the rendered frame dimensions through --eli-hover-scale. */
+.eli-hover-link {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+}
+
 .eli-hover-frame {
   position: relative;
   display: block;

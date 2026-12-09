@@ -247,7 +247,7 @@ const KANA_SYLLABLES = Object.freeze({
 });
 
 function romanToKatakana(value) {
-  let input = text(value).toLowerCase();
+  let input = text(value).toLowerCase().replace(/l/g, 'r');
   input = input
     .replace(/tion\b/g, 'shon')
     .replace(/sion\b/g, 'jon')
