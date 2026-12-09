@@ -75,13 +75,13 @@ Pattern hook: [data-nxt-pattern="exhibition"]
 - js/projects_4.js is a backwards-compatible four-column adapter.
 - js/projects_text.js is a backwards-compatible text-caption adapter.
 - js/artPracticeGallery.js provides the existing art rows and photo-collection renderer; both use portfolio-core.js for record normalization and DOM creation.
-- js/animaContent.js provides the established animation/video-art rows.
+- js/animaContent.js provides the established animation/video-art rows through the shared portfolio-core primitives.
 - js/collaborators.js renders collaborator and role lists using safe text nodes and the shared container/text helpers.
 - js/event-records.js is the shared event-record DOM renderer. js/exhibitions.js and js/liveEvents.js remain backwards-compatible adapters for the archive-card and live-event-list layouts.
 - js/my-carousel.js is only for pages that genuinely need an image carousel. It must not be loaded twice or included by pages that do not call createCarousel().
-- js/videoGallery.js is for embedded video groups, not artwork-image collections.
+- js/videoGallery.js is for embedded video groups, not artwork-image collections; it uses the shared container/text helpers while preserving the existing section/grid/iframe composition.
 
-Shared renderers create their DOM from text values; they should not inject untrusted record descriptions through innerHTML. Preserve page-specific layout using the existing Bootstrap columns. Keep legacy entry points callable while their internals move behind portfolio-core.js.
+Shared renderers create their DOM from text values; they should not inject untrusted record descriptions through innerHTML. Preserve page-specific layout using the existing Bootstrap columns. Keep legacy entry points callable while their internals move behind portfolio-core.js. The separate js/my-carousel.js helper remains a page-level carousel utility, not a record renderer.
 
 ## Carousel and ntitle contract
 

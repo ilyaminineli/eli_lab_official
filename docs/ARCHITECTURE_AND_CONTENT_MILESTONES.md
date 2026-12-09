@@ -20,12 +20,12 @@ Working branch: dev. This roadmap extends the systems already present on that br
 - docs/NXT_PAGE_SYSTEM.md — NXT patterns, rendering rules, asset rules and authoring checklist.
 - data/public-works.mjs — public directory/work manifest, publication flags, indexability and sitemap route source.
 - js/portfolio-core.js — shared record normalization and safe DOM primitives.
-- Legacy adapters: projects_3.js, projects_4.js, projects_text.js, animaContent.js, artPracticeGallery.js, collaborators and event renderers.
+- Shared renderers: projects_3.js, animaContent.js, artPracticeGallery.js, collaborators.js, event-records.js and videoGallery.js use portfolio-core.js. projects_4.js, projects_text.js, exhibitions.js and liveEvents.js remain compatibility adapters.
 - scripts/generate-sitemap.mjs — manifest validation and sitemap generation.
 - scripts/validate-site.mjs — canonical, metadata, public-route, local-reference, sitemap and robots validation.
 - scripts/route-dependency-inventory.mjs — strict, read-only route and reachable-dependency inventory across active, historical and template HTML, with a separate non-work route policy.
 - scripts/browser-qa.mjs — desktop/mobile browser and accessibility checks.
-- Regression tests for the NXT template, page shells, event records, portfolio core, sitemap and validator.
+- Regression tests for the NXT template, page shells, event records, animation/video/collaborator renderers, portfolio core, route inventory, sitemap and validator.
 - .github/workflows/phase2-validation.yml — Node 22 validation, tests and Playwright/axe browser QA on dev pushes and pull requests.
 
 The supplementary scripts/site-audit.mjs and tests/site-contract.test.mjs transferred from main are additional whole-site checks. They do not replace the existing validator or test suite.
@@ -54,12 +54,12 @@ Acceptance:
 
 ## M02 — Shared content model and renderer consolidation
 
-Status: shared image/text/link primitives have been extended; adapter migration is in progress.
+Status: shared image/text/link/container primitives now cover the project grid, animation rows, art-practice/photo collections, collaborator lists, event records and grouped video galleries; compatibility adapter migration remains in progress.
 
 Current foundation:
 - data/public-works.mjs contains structured directory and work records, publication state, indexability, thumbnails and editorial descriptions.
 - js/portfolio-core.js normalizes manifest fields and historical aliases, creates safe DOM nodes, and leaves missing routes absent instead of creating href="#".
-- projects_3.js, artPracticeGallery.js, event-records.js and collaborators.js now use the shared core. Compatibility adapters remain.
+- projects_3.js, animaContent.js, artPracticeGallery.js, event-records.js, collaborators.js and videoGallery.js now use the shared core. projects_4.js, projects_text.js, exhibitions.js and liveEvents.js remain compatibility adapters.
 
 Target record contract, extending the existing manifest incrementally:
 - id: stable record key.
@@ -186,7 +186,7 @@ Acceptance:
 
 ## M07 — Regression, CI and release readiness
 
-Status: build and regression checks passed on the prior revision; browser blockers have been fixed in source and require fresh CI confirmation.
+Status: baseline browser blockers are cleared. CI runs 48292581927 (commit 4196c04) and 48292463830 (commit 42aaae0) passed all browser checks with zero axe violations, overflows, failed assets, broken links, page errors, canonical failures or failed interactions. The strict route inventory passed on commit 7cfb70e (run 48293425604); the newest renderer changes still require their own full CI run.
 
 Existing coverage:
 - Node 22 workflow on dev pushes and PRs.
@@ -196,8 +196,8 @@ Existing coverage:
 - Browser screenshots and the whole-site route/dependency inventory are uploaded as workflow artifacts.
 
 Remaining:
-- Confirm the current CI run passes the expanded tests and browser QA.
-- Review the route inventory artifact and triage remaining legacy debt.
+- Confirm the current CI run for the grouped-video/collaborator renderer tests passes the full browser suite.
+- Review the route inventory artifact and triage any remaining legacy debt.
 - Expand tests around manifest-to-page consistency, route aliases, media references and NXT copying.
 - Distinguish source-level checks, local browser fixtures and production deployment verification.
 - Keep physical-device and assistive-technology checks as explicit manual release gates.
