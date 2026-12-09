@@ -417,3 +417,23 @@ header.carousel .ntitle {
 .portfolio-grid .project-description {
   margin-bottom: 0.65em;
 }
+
+
+/* About page refinements moved out of page-local style tags. */
+.eli-page-about {
+  margin-top: 20px;
+}
+.eli-page-about .about-copy p {
+  text-align: left;
+  line-height: 1.6;
+}
+.eli-page-about .archive-note {
+  color: #6b6b6b;
+  font-size: 0.95em;
+}
+.eli-page-about .project-caption p {
+  margin-bottom: 0;
+}
+.eli-page .archive-links {
+  margin-top: 30px;
+}
