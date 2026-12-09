@@ -418,80 +418,76 @@ async function main() {
     });
     await history.close();
 
-    // Verify the Figma-calibrated complete replacement in the real animation index.
+    // Verify the always-visible image replacement and Bootstrap carousel slide ownership.
     const hoverPage = await browser.newPage({
       viewport: { width: 1440, height: 900 },
     });
-    await hoverPage.goto(localOrigin + "/html/projects/animation.html", {
+    await hoverPage.goto(localOrigin + "/html/projects/games/elysium.html", {
       waitUntil: "domcontentloaded",
     });
     await hoverPage.waitForFunction(
-      () => Boolean(document.querySelector(".animation-work-row .eli-hover-frame .eli-hover-label")),
+      () => document.querySelectorAll("#carousel-example-generic .carousel-inner .item .eli-hover-label").length === 4,
       null,
       { timeout: 12000 },
     );
-    await hoverPage.waitForTimeout(1100);
-    const hoverFrame = hoverPage.locator(".animation-work-row .eli-hover-frame").first();
-    await hoverFrame.hover();
-    await hoverPage.waitForFunction(() => {
-      const frame = document.querySelector(".animation-work-row .eli-hover-frame");
-      const label = frame?.querySelector(".eli-hover-label");
-      return label && getComputedStyle(label).opacity === "1";
-    }, null, { timeout: 5000 });
-    const hoverResult = await hoverPage.evaluate(() => {
-      const frame = document.querySelector(".animation-work-row .eli-hover-frame");
+    const carouselBefore = await hoverPage.evaluate(() => {
+      const items = [...document.querySelectorAll("#carousel-example-generic .carousel-inner > .item")];
+      const activeIndex = items.findIndex((item) => item.classList.contains("active"));
+      const frame = items[activeIndex]?.querySelector(".eli-hover-frame");
       const image = frame?.querySelector("img");
       const label = frame?.querySelector(".eli-hover-label");
       const canvas = label?.querySelector(".eli-hover-label__canvas");
-      const poster = canvas?.querySelector(".eli-hover-label__frame");
-      const titleJa = canvas?.querySelector(".eli-hover-label__title-ja");
-      const subtitleEn = canvas?.querySelector(".eli-hover-label__subtitle-en");
-      const seal = canvas?.querySelector(".eli-hover-label__stamp");
       const frameRect = frame?.getBoundingClientRect();
       const canvasRect = canvas?.getBoundingClientRect();
-      const posterRect = poster?.getBoundingClientRect();
-      const scale = Number.parseFloat(getComputedStyle(frame).getPropertyValue("--eli-hover-scale"));
       return {
+        slideCount: items.length,
+        activeIndex,
         imageVisibility: image ? getComputedStyle(image).visibility : "",
         imageOpacity: image ? getComputedStyle(image).opacity : "",
+        labelVisibility: label ? getComputedStyle(label).visibility : "",
         labelOpacity: label ? getComputedStyle(label).opacity : "",
-        japaneseTitle: titleJa?.textContent || "",
-        englishSubtitle: subtitleEn?.textContent || "",
-        signature: seal?.querySelector(".eli-hover-label__signature-エ")?.textContent || "",
-        scale,
+        japaneseTitle: canvas?.querySelector(".eli-hover-label__title-ja")?.textContent || "",
+        englishSubtitle: canvas?.querySelector(".eli-hover-label__subtitle-en")?.textContent || "",
+        frameWidth: frameRect?.width || 0,
+        frameHeight: frameRect?.height || 0,
         canvasWidth: canvasRect?.width || 0,
         canvasHeight: canvasRect?.height || 0,
-        posterWidth: posterRect?.width || 0,
-        posterHeight: posterRect?.height || 0,
-        centerDeltaX: frameRect && canvasRect
-          ? Math.abs((frameRect.left + frameRect.width / 2) - (canvasRect.left + canvasRect.width / 2))
-          : Infinity,
-        centerDeltaY: frameRect && canvasRect
-          ? Math.abs((frameRect.top + frameRect.height / 2) - (canvasRect.top + canvasRect.height / 2))
-          : Infinity,
-        expectedWidth: 740 * scale,
-        expectedHeight: 490 * scale,
-        expectedPosterWidth: 700 * scale,
-        expectedPosterHeight: 450 * scale,
+        scaleX: Number.parseFloat(getComputedStyle(frame).getPropertyValue("--eli-hover-scale-x")),
+        scaleY: Number.parseFloat(getComputedStyle(frame).getPropertyValue("--eli-hover-scale-y")),
+        typeScale: Number.parseFloat(getComputedStyle(frame).getPropertyValue("--eli-hover-type-scale")),
       };
     });
-    const hoverPassed =
-      hoverResult.imageVisibility === "hidden" &&
-      hoverResult.imageOpacity === "0" &&
-      hoverResult.labelOpacity === "1" &&
-      Boolean(hoverResult.japaneseTitle) &&
-      Boolean(hoverResult.englishSubtitle) &&
-      hoverResult.signature === "エ" &&
-      Math.abs(hoverResult.canvasWidth - hoverResult.expectedWidth) < 2 &&
-      Math.abs(hoverResult.canvasHeight - hoverResult.expectedHeight) < 2 &&
-      Math.abs(hoverResult.posterWidth - hoverResult.expectedPosterWidth) < 2 &&
-      Math.abs(hoverResult.posterHeight - hoverResult.expectedPosterHeight) < 2 &&
-      hoverResult.centerDeltaX < 2 &&
-      hoverResult.centerDeltaY < 2;
+
+    await hoverPage.locator("#carousel-example-generic .carousel-control.right").click();
+    await hoverPage.waitForFunction(() => {
+      const items = [...document.querySelectorAll("#carousel-example-generic .carousel-inner > .item")];
+      return items.findIndex((item) => item.classList.contains("active")) === 1;
+    }, null, { timeout: 6000 });
+    const carouselAfter = await hoverPage.evaluate(() => {
+      const items = [...document.querySelectorAll("#carousel-example-generic .carousel-inner > .item")];
+      return {
+        activeIndex: items.findIndex((item) => item.classList.contains("active")),
+        renderedCardCount: items.filter((item) => Boolean(item.querySelector(".eli-hover-label"))).length,
+      };
+    });
+    const replacementPassed =
+      carouselBefore.slideCount === 4 &&
+      carouselBefore.activeIndex === 0 &&
+      carouselBefore.imageVisibility === "hidden" &&
+      carouselBefore.imageOpacity === "0" &&
+      carouselBefore.labelVisibility === "visible" &&
+      carouselBefore.labelOpacity === "1" &&
+      Boolean(carouselBefore.japaneseTitle) &&
+      Boolean(carouselBefore.englishSubtitle) &&
+      Math.abs(carouselBefore.canvasWidth - carouselBefore.frameWidth) < 2 &&
+      Math.abs(carouselBefore.canvasHeight - carouselBefore.frameHeight) < 2 &&
+      carouselAfter.activeIndex === 1 &&
+      carouselAfter.renderedCardCount === 4;
     report.interactions.push({
-      name: "portfolio-image-hover-replaces-thumbnail-with-centered-figma-card",
-      passed: hoverPassed,
-      result: hoverResult,
+      name: "responsive-image-replacement-is-always-visible-and-keeps-carousel-navigation",
+      passed: replacementPassed,
+      before: carouselBefore,
+      after: carouselAfter,
     });
     await hoverPage.close();
 

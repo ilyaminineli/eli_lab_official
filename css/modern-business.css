@@ -442,8 +442,10 @@ header.carousel .ntitle {
 }
 
 
-/* Figma-calibrated hover replacement: one 740×490 component fits the
-   original thumbnail box while the source image is completely hidden. */
+/* Always-visible Figma image replacement.
+   Source img nodes remain for intrinsic sizing, alt text, lazy loading and carousel ownership.
+   The composition fills the live box. X/Y geometry adapts independently; type scale follows
+   the limiting axis so Japanese/Latin glyph height remains proportional instead of squashing. */
 .eli-hover-link {
   display: block;
   width: 100%;
@@ -463,67 +465,48 @@ header.carousel .ntitle {
   display: block;
   max-width: 100%;
   height: auto;
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+.carousel-inner > .item > .eli-hover-frame {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .eli-hover-label {
   position: absolute;
   z-index: 3;
   inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
   overflow: hidden;
   box-sizing: border-box;
   background: #fff;
   color: #292929;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition: opacity 160ms ease, visibility 160ms ease;
-}
-
-.eli-hover-frame:hover > img,
-.eli-hover-frame:focus > img,
-.eli-hover-frame:focus-within > img,
-.eli-hover-link:hover .eli-hover-frame > img,
-.eli-hover-link:focus-visible .eli-hover-frame > img,
-.eli-hover-link:focus .eli-hover-frame > img,
-.eli-hover-link:active .eli-hover-frame > img {
-  opacity: 0 !important;
-  visibility: hidden !important;
-}
-
-.eli-hover-frame:hover .eli-hover-label,
-.eli-hover-frame:focus .eli-hover-label,
-.eli-hover-frame:focus-within .eli-hover-label,
-.eli-hover-link:hover .eli-hover-label,
-.eli-hover-link:focus-visible .eli-hover-label,
-.eli-hover-link:focus .eli-hover-label,
-.eli-hover-link:active .eli-hover-label {
   opacity: 1;
   visibility: visible;
+  pointer-events: none;
 }
 
 .eli-hover-label__canvas {
-  position: relative;
-  flex: 0 0 auto;
-  width: 740px;
-  height: 490px;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
   box-sizing: border-box;
   border: 1px solid rgba(0, 0, 0, 0.1);
   border-radius: 2px;
   background: #fff;
-  transform: scale(var(--eli-hover-scale, 1));
-  transform-origin: center center;
 }
 
 .eli-hover-label__frame {
   position: absolute;
-  left: 20px;
-  top: 20px;
-  width: 700px;
-  height: 450px;
+  left: 2.702703%;
+  top: 4.081633%;
+  width: 94.594595%;
+  height: 91.836735%;
   background: #fff;
 }
 
@@ -531,28 +514,28 @@ header.carousel .ntitle {
   position: absolute;
   box-sizing: border-box;
   content: "";
-  left: 24px;
-  top: 24px;
-  width: 652px;
-  height: 402px;
-  border: 2px solid #292929;
+  left: 3.428571%;
+  top: 5.333333%;
+  width: 93.142857%;
+  height: 89.333333%;
+  border: calc(2px * var(--eli-hover-type-scale, 1)) solid #292929;
   background: #fff;
 }
 
 .eli-hover-label__title-group {
   position: absolute;
-  left: 96px;
-  top: 139px;
-  width: 508px;
-  height: 172px;
+  left: 13.714286%;
+  top: 30.888889%;
+  width: 72.571429%;
+  height: 38.222222%;
 }
 
 .eli-hover-label__bilingual-title {
   position: absolute;
   left: 0;
   top: 0;
-  width: 386px;
-  height: 172px;
+  width: 75.984252%;
+  height: 100%;
 }
 
 .eli-hover-label__title-ja,
@@ -569,31 +552,31 @@ header.carousel .ntitle {
 }
 
 .eli-hover-label__title-ja {
-  left: -1.24px;
-  top: 5.85px;
-  width: 372px;
-  height: 103px;
+  left: -0.321244%;
+  top: 3.401163%;
+  width: 96.373057%;
+  height: 59.883721%;
   color: #292929;
   font-family: "Meiryo UI", "MS UI Gothic", "Yu Gothic UI", "Yu Gothic", "Noto Sans JP", sans-serif;
   font-style: normal;
   font-weight: 700;
-  font-size: calc(101px * var(--eli-line-fit, 1));
-  line-height: 103px;
-  letter-spacing: 9.76px;
+  font-size: calc(101px * var(--eli-hover-type-scale, 1));
+  line-height: calc(103px * var(--eli-hover-type-scale, 1));
+  letter-spacing: calc(9.76px * var(--eli-hover-type-scale, 1));
 }
 
 .eli-hover-label__subtitle-en {
-  left: 0.21px;
-  top: 115.07px;
-  width: 372px;
-  height: 64px;
+  left: 0.054404%;
+  top: 66.901163%;
+  width: 96.373057%;
+  height: 37.209302%;
   color: #292929;
   font-family: "MS UI Gothic", "Meiryo UI", "Yu Gothic UI", "Yu Gothic", "Noto Sans JP", sans-serif;
   font-style: normal;
   font-weight: 500;
-  font-size: calc(57.0169px * var(--eli-line-fit, 1));
-  line-height: 64px;
-  letter-spacing: 0.2px;
+  font-size: calc(57.0169px * var(--eli-hover-type-scale, 1));
+  line-height: calc(64px * var(--eli-hover-type-scale, 1));
+  letter-spacing: calc(0.2px * var(--eli-hover-type-scale, 1));
 }
 
 .eli-hover-label__line-text {
@@ -602,26 +585,28 @@ header.carousel .ntitle {
   width: max-content;
   max-width: none;
   white-space: nowrap;
+  transform: scaleX(var(--eli-line-scale-x, 1));
+  transform-origin: center center;
 }
 
 .eli-hover-label__bilingual-title::after {
   position: absolute;
   content: "";
-  left: 4px;
-  top: 112.94px;
-  width: 364.69px;
-  height: 1px;
+  left: 1.036269%;
+  top: 65.662791%;
+  width: 94.479275%;
+  height: max(1px, calc(1px * var(--eli-hover-type-scale, 1)));
   background: #f3f3f3;
 }
 
 .eli-hover-label__stamp {
   position: absolute;
-  left: 426px;
-  top: 26.88px;
-  width: 82px;
-  height: 123px;
+  left: 83.858268%;
+  top: 15.627907%;
+  width: 16.141732%;
+  height: 71.511628%;
   box-sizing: border-box;
-  border: 3px solid #522c2d;
+  border: calc(3px * var(--eli-hover-type-scale, 1)) solid #522c2d;
   background: #fff;
   color: #522c2d;
 }
@@ -642,27 +627,27 @@ header.carousel .ntitle {
 }
 
 .eli-hover-label__signature-エ {
-  left: 9.46px;
-  top: 8.67px;
-  width: 40.21px;
-  height: 41.79px;
-  font-size: 39px;
+  left: 11.536585%;
+  top: 7.048780%;
+  width: 49.036585%;
+  height: 33.975610%;
+  font-size: calc(39px * var(--eli-hover-type-scale, 1));
 }
 
 .eli-hover-label__signature-リ {
-  left: 14.98px;
-  top: 63.08px;
-  width: 29.17px;
-  height: 51.25px;
-  font-size: 34px;
+  left: 18.268293%;
+  top: 51.284553%;
+  width: 35.573171%;
+  height: 41.666667%;
+  font-size: calc(34px * var(--eli-hover-type-scale, 1));
 }
 
 .eli-hover-label__date {
   position: absolute;
-  left: 54.5px;
-  top: 8px;
-  width: 21px;
-  height: 99px;
+  left: 66.463415%;
+  top: 6.504065%;
+  width: 25.609756%;
+  height: 80.487805%;
   color: #522c2d;
   font-family: "Noto Sans JP", "Meiryo UI", "MS UI Gothic", sans-serif;
   font-style: normal;
@@ -674,52 +659,44 @@ header.carousel .ntitle {
   position: absolute;
   left: 0;
   display: block;
-  width: 21px;
+  width: 100%;
   text-align: center;
   white-space: nowrap;
 }
 
 .eli-hover-label__date-era {
-  top: -0.8px;
-  height: 12.3px;
-  font-size: 7.3px;
-  line-height: 9px;
+  top: -0.808081%;
+  height: 12.424242%;
+  font-size: calc(7.3px * var(--eli-hover-type-scale, 1));
+  line-height: calc(9px * var(--eli-hover-type-scale, 1));
 }
 
 .eli-hover-label__date-year,
 .eli-hover-label__date-month,
 .eli-hover-label__date-day {
-  height: 17px;
-  font-size: 12px;
-  line-height: 14px;
+  height: 17.171717%;
+  font-size: calc(12px * var(--eli-hover-type-scale, 1));
+  line-height: calc(14px * var(--eli-hover-type-scale, 1));
 }
 
-.eli-hover-label__date-year { top: 7.05px; }
-.eli-hover-label__date-month { top: 34.69px; }
-.eli-hover-label__date-day { top: 62.25px; }
+.eli-hover-label__date-year { top: 7.121212%; }
+.eli-hover-label__date-month { top: 35.040404%; }
+.eli-hover-label__date-day { top: 62.878788%; }
 
 .eli-hover-label__date-year-unit,
 .eli-hover-label__date-month-unit,
 .eli-hover-label__date-day-unit {
-  height: 19px;
-  font-size: 14px;
-  line-height: 17px;
+  height: 19.191919%;
+  font-size: calc(14px * var(--eli-hover-type-scale, 1));
+  line-height: calc(17px * var(--eli-hover-type-scale, 1));
 }
 
-.eli-hover-label__date-year-unit { top: 20.46px; }
-.eli-hover-label__date-month-unit { top: 47.43px; }
-.eli-hover-label__date-day-unit { top: 74.55px; }
+.eli-hover-label__date-year-unit { top: 20.666667%; }
+.eli-hover-label__date-month-unit { top: 47.909091%; }
+.eli-hover-label__date-day-unit { top: 75.303030%; }
 
 @media (prefers-reduced-motion: reduce) {
-  .eli-hover-label { transition: none; }
-}
-
-@media (hover: none) {
-  .eli-hover-frame:active .eli-hover-label,
-  .eli-hover-frame:focus .eli-hover-label,
-  .eli-hover-frame:focus-within .eli-hover-label,
-  .eli-hover-link:focus-visible .eli-hover-label {
-    opacity: 1;
-    visibility: visible;
+  .eli-hover-label {
+    transition: none;
   }
 }

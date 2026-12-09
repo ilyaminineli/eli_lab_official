@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
+  calculateImageLabelMetrics,
   calculateImageLabelScale,
   formatJapaneseEraDate,
   resolveJapaneseTitle,
@@ -23,33 +24,42 @@ const fakeDocument = {
   createElement(tagName) { return new FakeElement(tagName); },
 };
 
-test("fits the full 740×490 Figma component into each image size", () => {
+test("uses independent X/Y geometry scales and the limiting type scale for all five placeholders", () => {
   const cases = [
-    [600, 300, 0.612],
-    [700, 450, 0.918],
-    [750, 450, 0.918],
-    [750, 500, 1.014],
-    [900, 300, 0.612],
-    [370, 245, 0.5],
+    [600, 300, 0.811, 0.612, 0.612],
+    [700, 450, 0.946, 0.918, 0.918],
+    [750, 450, 1.014, 0.918, 0.918],
+    [750, 500, 1.014, 1.02, 1.014],
+    [900, 300, 1.216, 0.612, 0.612],
   ];
-  for (const [width, height, expected] of cases) {
-    assert.equal(calculateImageLabelScale(width, height), expected);
+  for (const [width, height, scaleX, scaleY, typeScale] of cases) {
+    assert.deepEqual(calculateImageLabelMetrics(width, height), {
+      scaleX, scaleY, typeScale,
+    });
+    assert.equal(calculateImageLabelScale(width, height), typeScale);
   }
-  assert.equal(calculateImageLabelScale(0, 0), 1);
+  assert.deepEqual(calculateImageLabelMetrics(0, 0), {
+    scaleX: 1, scaleY: 1, typeScale: 1,
+  });
 });
 
-test("formats the date in the Japanese imperial calendar and JST", () => {
-  assert.equal(formatJapaneseEraDate(new Date("2026-12-09T03:00:00.000Z")), "令和08年12月09日");
+test("formats the live stamp date in the Japanese imperial calendar and JST", () => {
+  assert.equal(
+    formatJapaneseEraDate(new Date("2026-12-09T03:00:00.000Z")),
+    "令和08年12月09日",
+  );
 });
 
-test("resolves Japanese names from metadata, work IDs and katakana", () => {
+test("resolves title readings from explicit metadata, known names and katakana", () => {
   assert.equal(resolveJapaneseTitle({ id: "3d-essentials", title: "3D Essentials" }), "3D基本");
   assert.equal(resolveJapaneseTitle({ id: "triple-baka", title: "Triple Baka" }), "トリプルバカ");
+  assert.equal(resolveJapaneseTitle({ title: "Triple Baka" }), "トリプルバカ");
+  assert.equal(resolveJapaneseTitle({ title: "Elysium" }), "エリュシオン");
   assert.equal(resolveJapaneseTitle({ id: "eli-audio", title: "eli_lab" }), "エリラボ");
   assert.equal(resolveJapaneseTitle({ titleJa: "半空間アパート", title: "Semi-Spatial Apartment" }), "半空間アパート");
 });
 
-test("builds the Figma title group and segmented date seal", () => {
+test("builds the enlarged Figma title hierarchy and date seal", () => {
   const label = buildImageHoverLabel({
     id: "triple-baka",
     title: "Triple Baka by Ilya Minin (Eli)",
@@ -58,11 +68,15 @@ test("builds the Figma title group and segmented date seal", () => {
     date: new Date("2026-12-09T03:00:00.000Z"),
   }, fakeDocument);
 
+  assert.equal(label.className, "eli-hover-label");
+  assert.equal(label.attributes.role, "img");
+  assert.equal(label.attributes["aria-label"], "トリプルバカ / Triple Baka");
+
   const canvas = label.children[0];
   assert.equal(canvas.className, "eli-hover-label__canvas");
-  const frame = canvas.children[0];
-  assert.equal(frame.className, "eli-hover-label__frame");
-  const titleGroup = frame.children[0];
+  const poster = canvas.children[0];
+  assert.equal(poster.className, "eli-hover-label__frame");
+  const titleGroup = poster.children[0];
   const bilingual = titleGroup.children[0];
   assert.equal(bilingual.children[0].children[0].textContent, "トリプルバカ");
   assert.equal(bilingual.children[1].children[0].textContent, "Triple Baka");
@@ -77,22 +91,19 @@ test("builds the Figma title group and segmented date seal", () => {
   ]);
 });
 
-test("a concise hover subtitle does not replace the full archive title", () => {
-  const label = buildImageHoverLabel({
-    title: "Triple Baka by Ilya Minin (Eli)",
-    hoverTitleEn: "Triple Baka",
-    titleJa: "トリプルバカ",
-  }, fakeDocument);
-  const subtitle = label.children[0].children[0].children[0].children[0].children[1];
-  assert.equal(subtitle.children[0].textContent, "Triple Baka");
-});
-
-test("CSS follows the Figma dimensions, typography and full replacement state", async () => {
+test("CSS makes the replacement visible by default and hides source pixels", async () => {
   const { readFile } = await import("node:fs/promises");
   const css = await readFile(new URL("../css/modern-business.css", import.meta.url), "utf8");
-  assert.match(css, /width:\s*740px;[\s\S]*height:\s*490px;/);
-  assert.match(css, /left:\s*20px;[\s\S]*top:\s*20px;[\s\S]*width:\s*700px;[\s\S]*height:\s*450px;/);
-  assert.match(css, /font-family:\s*"MS UI Gothic"/);
-  assert.match(css, /font-family:\s*"Meiryo UI"/);
-  assert.match(css, /visibility:\s*hidden\s*!important/);
+  assert.match(css, /.eli-hover-labels*{[sS]*?opacity:s*1;[sS]*?visibility:s*visible;/);
+  assert.match(css, /.eli-hover-frames*>s*imgs*{[sS]*?opacity:s*0s*!important;[sS]*?visibility:s*hiddens*!important;/);
+  assert.match(css, /font-size:s*calc(101px * var(--eli-hover-type-scale, 1))/);
+  assert.match(css, /font-size:s*calc(57.0169px * var(--eli-hover-type-scale, 1))/);
+  assert.match(css, /font-family:s*"MS UI Gothic"/);
+  assert.match(css, /font-family:s*"Meiryo UI"/);
+});
+
+test("the enhancer targets every responsive image, including carousel images", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const source = await readFile(new URL("../js/image-hover-labels.js", import.meta.url), "utf8");
+  assert.match(source, /'img.img-responsive'/);
 });

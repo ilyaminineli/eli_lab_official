@@ -83,19 +83,19 @@ Pattern hook: [data-nxt-pattern="exhibition"]
 
 Shared renderers create their DOM from text values; they should not inject untrusted record descriptions through innerHTML. Preserve page-specific layout using the existing Bootstrap columns. Keep legacy entry points callable while their internals move behind portfolio-core.js. The separate js/my-carousel.js helper remains a page-level carousel utility, not a record renderer.
 
-## Figma-calibrated bilingual image hover replacement
+## Always-visible Figma image replacement
 
-The shared hover treatment replaces the thumbnail visually. The original image remains mounted only for its intrinsic dimensions, loading behavior, and alt text; it becomes fully invisible while the replacement is active.
+The generated Figma composition is the rendered replacement for `img.img-responsive` and legacy `.img-hover` images; it is not a hover-only layer. The original image element remains mounted, hidden visually, and retains its source, dimensions, loading behavior, alt text, and carousel slide ownership.
 
-- The outer component follows the supplied Figma frame: **740×490**, with a **700×450** white poster frame inset by 20px.
-- The poster keyline is 652×402 at (24, 24), with a 2px #292929 border.
-- The title group is positioned at (96, 139). It contains one large Japanese title (Meiryo UI) and one English subtitle (MS UI Gothic), centred in their Figma-defined boxes, with the shared 1px rule between them.
-- The date seal is 82×123 at (426, 26.88), with separate エ / リ characters and the vertically segmented Japanese-era date.
-- A single ResizeObserver measures the rendered thumbnail. The complete 740×490 component is uniformly scaled by the smaller of width/740 and height/490, then centred inside the image's exact box.
-- The English hover subtitle can use a record-level `hoverTitleEn` distinct from the full archival page title. Full titles and attributions remain unchanged in the record and page.
-- Japanese names prefer explicit `titleJa`, then known work IDs, native Japanese text, and katakana approximation. eli_lab retains the established エリラボ reading.
-- Use MS UI Gothic for label typography, Meiryo UI for Japanese names and signature, and Noto Sans JP for the segmented date with Meiryo UI fallback.
-- Pointer hover, keyboard focus, touch activation, reduced-motion support, existing links, and image alt text remain supported.
+- The 740×490 Figma component is proportionally mapped over the actual rendered image box. Its inner 700×450 poster, 652×402 keyline, title group and 82×123 seal keep their Figma-relative positions.
+- The measured box generates independent X and Y geometry scales. Typography, line-height, letter spacing, seal borders and date lettering use the smaller axis scale to preserve their vertical proportions.
+- The title uses the larger SVG/Figma proportions: 101px Japanese title and 57.0169px English subtitle at reference scale. Long titles are horizontally fitted inside their boxes, not reduced vertically.
+- The Japanese title uses Meiryo UI, the English label uses MS UI Gothic, and the date uses Noto Sans JP with local fallbacks.
+- The stamp keeps the two signature characters エ / リ from the source SVG and the live Japanese-era date in JST.
+- A record-level `hoverTitleEn` may provide a concise visible title without changing the full archive title or attribution.
+- The system covers all `img.img-responsive` elements, including images inside Bootstrap carousel slides. Source images are hidden, not removed or moved out of their `.item`; Bootstrap controls, slide count, active state and transitions remain intact.
+- `ResizeObserver` recalculates X/Y/type scales when a responsive image changes dimensions. The five calibrated boxes are 600×300, 700×450, 750×450, 750×500 and 900×300.
+- The replacement is always visible. Existing links, alt text, carousel behavior and reduced-motion preferences remain supported.
 
 
 ## Carousel and ntitle contract
