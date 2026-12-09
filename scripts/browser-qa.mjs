@@ -418,7 +418,7 @@ async function main() {
     });
     await history.close();
 
-    // Verify the always-visible image replacement and Bootstrap carousel slide ownership.
+    // Verify unified preview replacement, carousel preservation and standalone-image exclusion.
     const hoverPage = await browser.newPage({
       viewport: { width: 1440, height: 900 },
     });
@@ -439,6 +439,7 @@ async function main() {
       const canvas = label?.querySelector(".eli-hover-label__canvas");
       const frameRect = frame?.getBoundingClientRect();
       const canvasRect = canvas?.getBoundingClientRect();
+      const scale = Number.parseFloat(getComputedStyle(frame).getPropertyValue("--eli-image-scale"));
       return {
         slideCount: items.length,
         activeIndex,
@@ -452,9 +453,13 @@ async function main() {
         frameHeight: frameRect?.height || 0,
         canvasWidth: canvasRect?.width || 0,
         canvasHeight: canvasRect?.height || 0,
-        scaleX: Number.parseFloat(getComputedStyle(frame).getPropertyValue("--eli-hover-scale-x")),
-        scaleY: Number.parseFloat(getComputedStyle(frame).getPropertyValue("--eli-hover-scale-y")),
-        typeScale: Number.parseFloat(getComputedStyle(frame).getPropertyValue("--eli-hover-type-scale")),
+        scale,
+        centerDeltaX: frameRect && canvasRect
+          ? Math.abs((frameRect.left + frameRect.width / 2) - (canvasRect.left + canvasRect.width / 2))
+          : Infinity,
+        centerDeltaY: frameRect && canvasRect
+          ? Math.abs((frameRect.top + frameRect.height / 2) - (canvasRect.top + canvasRect.height / 2))
+          : Infinity,
       };
     });
 
@@ -467,10 +472,10 @@ async function main() {
       const items = [...document.querySelectorAll("#carousel-example-generic .carousel-inner > .item")];
       return {
         activeIndex: items.findIndex((item) => item.classList.contains("active")),
-        renderedCardCount: items.filter((item) => Boolean(item.querySelector(".eli-hover-label"))).length,
+        cardCount: items.filter((item) => Boolean(item.querySelector(".eli-hover-label"))).length,
       };
     });
-    const replacementPassed =
+    const carouselPassed =
       carouselBefore.slideCount === 4 &&
       carouselBefore.activeIndex === 0 &&
       carouselBefore.imageVisibility === "hidden" &&
@@ -479,15 +484,58 @@ async function main() {
       carouselBefore.labelOpacity === "1" &&
       Boolean(carouselBefore.japaneseTitle) &&
       Boolean(carouselBefore.englishSubtitle) &&
-      Math.abs(carouselBefore.canvasWidth - carouselBefore.frameWidth) < 2 &&
-      Math.abs(carouselBefore.canvasHeight - carouselBefore.frameHeight) < 2 &&
+      Math.abs(carouselBefore.canvasWidth - 740 * carouselBefore.scale) < 2 &&
+      Math.abs(carouselBefore.canvasHeight - 490 * carouselBefore.scale) < 2 &&
+      carouselBefore.centerDeltaX < 2 &&
+      carouselBefore.centerDeltaY < 2 &&
       carouselAfter.activeIndex === 1 &&
-      carouselAfter.renderedCardCount === 4;
+      carouselAfter.cardCount === 4;
     report.interactions.push({
-      name: "responsive-image-replacement-is-always-visible-and-keeps-carousel-navigation",
-      passed: replacementPassed,
+      name: "single-scale-preview-replacement-preserves-carousel-navigation",
+      passed: carouselPassed,
       before: carouselBefore,
       after: carouselAfter,
+    });
+
+    await hoverPage.goto(localOrigin + "/html/extra/art_practice/cgi.html", {
+      waitUntil: "domcontentloaded",
+    });
+    await hoverPage.waitForFunction(
+      () => document.querySelectorAll(".img-portfolio .eli-hover-frame .eli-hover-label").length === 2,
+      null,
+      { timeout: 8000 },
+    );
+    const previewCardsPassed = await hoverPage.evaluate(() => {
+      const cards = [...document.querySelectorAll(".img-portfolio")];
+      return cards.length === 2 && cards.every((card) => {
+        const image = card.querySelector(".eli-hover-frame > img");
+        const label = card.querySelector(".eli-hover-label");
+        return image && label &&
+          getComputedStyle(image).visibility === "hidden" &&
+          getComputedStyle(label).visibility === "visible" &&
+          !card.querySelector("h3");
+      });
+    });
+    report.interactions.push({
+      name: "preview-cards-use-image-title-instead-of-duplicate-h3",
+      passed: previewCardsPassed,
+    });
+
+    await hoverPage.goto(localOrigin + "/html/extra/brief_history.html", {
+      waitUntil: "domcontentloaded",
+    });
+    const ordinaryImageUntouched = await hoverPage.evaluate(() => {
+      const image = document.querySelector("main img.img-responsive");
+      return Boolean(
+        image &&
+        !image.closest(".eli-hover-frame") &&
+        getComputedStyle(image).visibility !== "hidden" &&
+        getComputedStyle(image).opacity !== "0",
+      );
+    });
+    report.interactions.push({
+      name: "ordinary-single-responsive-image-is-not-replaced",
+      passed: ordinaryImageUntouched,
     });
     await hoverPage.close();
 

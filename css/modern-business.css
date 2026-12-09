@@ -588,8 +588,6 @@ header.carousel .ntitle {
   width: max-content;
   max-width: none;
   white-space: nowrap;
-  transform: scaleX(var(--eli-line-scale-x, 1));
-  transform-origin: center center;
 }
 
 .eli-hover-label__bilingual-title::after {

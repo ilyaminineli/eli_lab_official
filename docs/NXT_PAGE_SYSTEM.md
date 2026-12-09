@@ -83,19 +83,18 @@ Pattern hook: [data-nxt-pattern="exhibition"]
 
 Shared renderers create their DOM from text values; they should not inject untrusted record descriptions through innerHTML. Preserve page-specific layout using the existing Bootstrap columns. Keep legacy entry points callable while their internals move behind portfolio-core.js. The separate js/my-carousel.js helper remains a page-level carousel utility, not a record renderer.
 
-## Always-visible Figma image replacement
+## Unified-scale preview image replacement
 
-The generated Figma composition is the rendered replacement for `img.img-responsive` and legacy `.img-hover` images; it is not a hover-only layer. The original image element remains mounted, hidden visually, and retains its source, dimensions, loading behavior, alt text, and carousel slide ownership.
+The Figma composition replaces preview imagery only. Ordinary standalone `img-responsive` content images are intentionally not enhanced.
 
-- The 740×490 Figma component is proportionally mapped over the actual rendered image box. Its inner 700×450 poster, 652×402 keyline, title group and 82×123 seal keep their Figma-relative positions.
-- The measured box generates independent X and Y geometry scales. Typography, line-height, letter spacing, seal borders and date lettering use the smaller axis scale to preserve their vertical proportions.
-- The title uses the larger SVG/Figma proportions: 101px Japanese title and 57.0169px English subtitle at reference scale. Long titles are horizontally fitted inside their boxes, not reduced vertically.
-- The Japanese title uses Meiryo UI, the English label uses MS UI Gothic, and the date uses Noto Sans JP with local fallbacks.
-- The stamp keeps the two signature characters エ / リ from the source SVG and the live Japanese-era date in JST.
-- A record-level `hoverTitleEn` may provide a concise visible title without changing the full archive title or attribution.
-- The system covers all `img.img-responsive` elements, including images inside Bootstrap carousel slides. Source images are hidden, not removed or moved out of their `.item`; Bootstrap controls, slide count, active state and transitions remain intact.
-- `ResizeObserver` recalculates X/Y/type scales when a responsive image changes dimensions. The five calibrated boxes are 600×300, 700×450, 750×450, 750×500 and 900×300.
-- The replacement is always visible. Existing links, alt text, carousel behavior and reduced-motion preferences remain supported.
+- Supported preview contexts: `.img-portfolio` project cards, explicitly grouped renderer rows, multi-slide Bootstrap carousels, multi-item `.eli-image-archive` galleries, multi-figure `.photo-collection-grid` galleries, multi-thumbnail rows, and explicit `data-eli-image-replacement` targets.
+- A one-slide carousel, a one-image archive/collection, and ordinary standalone content images remain unchanged. The enhancer does not select every `img-responsive` element.
+- The complete Figma canvas is 740×490. One fixed scale is applied to that canvas as a whole; the inner 700×450 poster, 652×402 keyline, title hierarchy, and 82×123 date seal inherit exactly the same scale.
+- Fixed presets: 600×300 → 0.612244897959; 700×450 → 0.918367346939; 750×450 → 0.918367346939; 750×500 → 1.013513513514; 900×300 → 0.612244897959. Other responsive sizes use one contain-fit fallback against the same 740×490 reference.
+- The badge is not independently resized or reflowed: its 82×123 geometry and dynamic Japanese-era date remain inside the unified canvas transform.
+- Preview cards no longer output a duplicate title `h3`; the bilingual title is part of the generated card. Descriptions, years, alt text, links, and full archive metadata remain.
+- Carousel source images stay inside their original Bootstrap `.item` nodes for loading, intrinsic sizing and slide ownership. The replacement is always visible, and carousel controls and slide count remain intact.
+- Typography remains MS UI Gothic for label text, Meiryo UI for Japanese names/signature, and Noto Sans JP for the date. The canvas, title, keyline, seal and date share one geometric scale; text is not given a second independent scale.
 
 
 ## Carousel and ntitle contract

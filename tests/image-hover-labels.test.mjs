@@ -34,11 +34,11 @@ function fakeImage({ matches = [], closest = {} } = {}) {
 
 test("uses one fixed uniform scale for the five authored mockups", () => {
   assert.deepEqual(IMAGE_LABEL_SCALE_PRESETS, {
-    "600x300": 0.612,
-    "700x450": 0.918,
-    "750x450": 0.918,
-    "750x500": 1.014,
-    "900x300": 0.612,
+    "600x300": 0.6122448979591837,
+    "700x450": 0.9183673469387755,
+    "750x450": 0.9183673469387755,
+    "750x500": 1.0135135135135136,
+    "900x300": 0.6122448979591837,
   });
   for (const [size, scale] of Object.entries(IMAGE_LABEL_SCALE_PRESETS)) {
     const [width, height] = size.split("x").map(Number);
@@ -133,7 +133,8 @@ test("one outer transform scales typography, frame and badge together", async ()
   assert.match(css, /\.eli-hover-label__stamp\s*\{[\s\S]*?width:\s*82px;[\s\S]*?height:\s*123px;/);
   assert.match(css, /font-size:\s*101px;/);
   assert.match(css, /font-size:\s*57\.0169px;/);
-  assert.doesNotMatch(css, /--eli-hover-scale-x|--eli-hover-scale-y|--eli-hover-type-scale/);
+  assert.doesNotMatch(css, /transform:\s*scaleX\(/);
+  assert.doesNotMatch(css, /--eli-hover-scale-x|--eli-hover-scale-y|--eli-hover-type-scale|--eli-line-scale-x/);
   assert.match(css, /\.eli-hover-label\s*\{[\s\S]*?opacity:\s*1;[\s\S]*?visibility:\s*visible;/);
   assert.match(css, /\.eli-hover-frame\s*>\s*img\s*\{[\s\S]*?opacity:\s*0\s*!important;[\s\S]*?visibility:\s*hidden\s*!important;/);
 });

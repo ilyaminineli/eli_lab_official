@@ -156,11 +156,11 @@ const IMAGE_SELECTOR = [
 ].join(', ');
 
 export const IMAGE_LABEL_SCALE_PRESETS = Object.freeze({
-  "600x300": 0.612,
-  "700x450": 0.918,
-  "750x450": 0.918,
-  "750x500": 1.014,
-  "900x300": 0.612,
+  "600x300": 0.6122448979591837,
+  "700x450": 0.9183673469387755,
+  "750x450": 0.9183673469387755,
+  "750x500": 1.0135135135135136,
+  "900x300": 0.6122448979591837,
 });
 
 export function getImageReplacementType(image) {
@@ -559,22 +559,6 @@ function imageLabelData(image) {
   };
 }
 
-function fitLabelLines(label) {
-  if (!label || typeof label.querySelectorAll !== "function") return;
-  label.querySelectorAll("[data-hover-line]").forEach((line) => {
-    line.style.setProperty("--eli-line-scale-x", "1");
-    const content = line.querySelector(".eli-hover-label__line-text");
-    const available = line.clientWidth;
-    const required = content ? content.scrollWidth : line.scrollWidth;
-    if (available > 0 && required > available) {
-      line.style.setProperty(
-        "--eli-line-scale-x",
-        String(Math.max(0.25, Math.min(1, available / required))),
-      );
-    }
-  });
-}
-
 function observeFrame(frame, label, image) {
   const measure = (width, height) => {
     const rect = frame.getBoundingClientRect();
@@ -582,7 +566,6 @@ function observeFrame(frame, label, image) {
     const renderedHeight = Number(height) || rect.height;
     const scale = calculateImageLabelScale(renderedWidth, renderedHeight);
     frame.style.setProperty("--eli-image-scale", String(scale));
-    fitLabelLines(label);
   };
 
   if (typeof globalThis.ResizeObserver === "function") {
