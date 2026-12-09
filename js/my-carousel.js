@@ -46,8 +46,10 @@ function createCarousel(images, containerId, imageAlts = []) {
   controlPrev.setAttribute("data-slide", "prev");
   controlPrev.setAttribute("aria-label", "Previous image");
   controlPrev.setAttribute("aria-controls", carouselId);
-  controlPrev.innerHTML =
-    '<span class="glyphicon glyphicon-chevron-left" aria-hidden="true"></span>';
+  const previousIcon = document.createElement("span");
+  previousIcon.classList.add("glyphicon", "glyphicon-chevron-left");
+  previousIcon.setAttribute("aria-hidden", "true");
+  controlPrev.appendChild(previousIcon);
 
   const controlNext = document.createElement("a");
   controlNext.classList.add("right", "carousel-control");
@@ -55,8 +57,10 @@ function createCarousel(images, containerId, imageAlts = []) {
   controlNext.setAttribute("data-slide", "next");
   controlNext.setAttribute("aria-label", "Next image");
   controlNext.setAttribute("aria-controls", carouselId);
-  controlNext.innerHTML =
-    '<span class="glyphicon glyphicon-chevron-right" aria-hidden="true"></span>';
+  const nextIcon = document.createElement("span");
+  nextIcon.classList.add("glyphicon", "glyphicon-chevron-right");
+  nextIcon.setAttribute("aria-hidden", "true");
+  controlNext.appendChild(nextIcon);
 
   carousel.appendChild(controlPrev);
   carousel.appendChild(controlNext);
