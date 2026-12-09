@@ -466,6 +466,9 @@ header.carousel .ntitle {
 .eli-hover-frame:focus .eli-hover-label,
 .eli-hover-frame:focus-within .eli-hover-label,
 .eli-hover-frame:active .eli-hover-label { opacity: 1; visibility: visible; }
+/* Images inside links inherit focus/active state from the link ancestor. */
+a:focus-visible .eli-hover-label,
+a:active .eli-hover-label { opacity: 1; visibility: visible; }
 .eli-hover-label__content {
   display: flex; flex: 1 1 auto; flex-direction: column; justify-content: center;
   min-width: 0; gap: 0.35em;
