@@ -515,7 +515,7 @@ header.carousel .ntitle {
 .eli-hover-label__title-ja-main,
 .eli-hover-label__title-en-small {
   position: absolute;
-  display: block;
+  display: flex;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: clip;
@@ -523,7 +523,6 @@ header.carousel .ntitle {
   font-style: normal;
   font-weight: 700;
   text-align: center;
-  display: flex;
   align-items: center;
   justify-content: center;
 }

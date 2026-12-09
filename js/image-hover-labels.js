@@ -21,11 +21,11 @@ const JAPANESE_TITLES_BY_ID = Object.freeze({
   'night-mafia': 'ナイト・マフィア',
   'desolation-odyssey': 'デソレーション・オデッセイ',
   elysium: 'エリュシオン',
-  'semi-spatial-apartment': '半空間アパート',
+  'semi-spatial-apartment': 'セミ・スペーシャル・アパートメント',
   '3d-essentials': '3D基本',
-  'painting-archive': '絵画習作',
-  'mixed-technique-archive': '混合技法',
-  'single-photographs': '単写真',
+  'painting-archive': 'ペインティング・スタディーズ',
+  'mixed-technique-archive': 'ミックスト・テクニック',
+  'single-photographs': 'シングル・フォトグラフズ',
   autoportrait: '自画像',
   portraits: '肖像',
   unreal: '非現実',
@@ -44,10 +44,11 @@ const JAPANESE_TITLES_BY_ID = Object.freeze({
 
 const JAPANESE_TITLES_BY_NAME = Object.freeze({
   '3d essentials': '3D基本',
-  'semi-spatial apartment': '半空間アパート',
-  'painting studies': '絵画習作',
-  'mixed technique': '混合技法',
-  'single photographs': '単写真',
+  'eli lab': 'エリラボ',
+  'semi-spatial apartment': 'セミ・スペーシャル・アパートメント',
+  'painting studies': 'ペインティング・スタディーズ',
+  'mixed technique': 'ミックスト・テクニック',
+  'single photographs': 'シングル・フォトグラフズ',
   autoportrait: '自画像',
   portraits: '肖像',
   unreal: '非現実',
@@ -212,6 +213,85 @@ function japaneseFallback(item) {
   return CATEGORY_TITLES_JA[category] || '作品資料';
 }
 
+const KANA_SYLLABLES = Object.freeze({
+  kya: 'キャ', kyi: 'キィ', kyu: 'キュ', kye: 'キェ', kyo: 'キョ',
+  gya: 'ギャ', gyu: 'ギュ', gyo: 'ギョ',
+  sha: 'シャ', shu: 'シュ', sho: 'ショ',
+  ja: 'ジャ', ju: 'ジュ', jo: 'ジョ',
+  cha: 'チャ', chu: 'チュ', cho: 'チョ',
+  nya: 'ニャ', nyu: 'ニュ', nyo: 'ニョ',
+  hya: 'ヒャ', hyu: 'ヒュ', hyo: 'ヒョ',
+  mya: 'ミャ', myu: 'ミュ', myo: 'ミョ',
+  rya: 'リャ', ryu: 'リュ', ryo: 'リョ',
+  fa: 'ファ', fi: 'フィ', fe: 'フェ', fo: 'フォ',
+  va: 'ヴァ', vi: 'ヴィ', vu: 'ヴ', ve: 'ヴェ', vo: 'ヴォ',
+  tsu: 'ツ', shi: 'シ', chi: 'チ', dzu: 'ヅ',
+  ka: 'カ', ki: 'キ', ku: 'ク', ke: 'ケ', ko: 'コ',
+  ga: 'ガ', gi: 'ギ', gu: 'グ', ge: 'ゲ', go: 'ゴ',
+  sa: 'サ', si: 'シ', su: 'ス', se: 'セ', so: 'ソ',
+  za: 'ザ', zi: 'ジ', zu: 'ズ', ze: 'ゼ', zo: 'ゾ',
+  ta: 'タ', ti: 'ティ', tu: 'トゥ', te: 'テ', to: 'ト',
+  da: 'ダ', di: 'ディ', du: 'ドゥ', de: 'デ', do: 'ド',
+  na: 'ナ', ni: 'ニ', nu: 'ヌ', ne: 'ネ', no: 'ノ',
+  ha: 'ハ', hi: 'ヒ', hu: 'フ', he: 'ヘ', ho: 'ホ',
+  ba: 'バ', bi: 'ビ', bu: 'ブ', be: 'ベ', bo: 'ボ',
+  pa: 'パ', pi: 'ピ', pu: 'プ', pe: 'ペ', po: 'ポ',
+  ma: 'マ', mi: 'ミ', mu: 'ム', me: 'メ', mo: 'モ',
+  ya: 'ヤ', yu: 'ユ', yo: 'ヨ',
+  ra: 'ラ', ri: 'リ', ru: 'ル', re: 'レ', ro: 'ロ',
+  wa: 'ワ', wi: 'ウィ', we: 'ウェ', wo: 'ウォ',
+  a: 'ア', i: 'イ', u: 'ウ', e: 'エ', o: 'オ',
+  n: 'ン',
+});
+
+function romanToKatakana(value) {
+  let input = text(value).toLowerCase();
+  input = input
+    .replace(/tion\b/g, 'shon')
+    .replace(/sion\b/g, 'jon')
+    .replace(/tch/g, 'ch')
+    .replace(/ph/g, 'f')
+    .replace(/qu/g, 'ku')
+    .replace(/th/g, 's')
+    .replace(/ck/g, 'k')
+    .replace(/ee/g, 'i')
+    .replace(/oo/g, 'u')
+    .replace(/ou/g, 'au')
+    .replace(/ow\b/g, 'au')
+    .replace(/y\b/g, 'i');
+
+  let result = '';
+  while (input.length) {
+    if (input.length > 1 && input[0] === input[1] && /[bcdfghjklmpqrstvwxyz]/.test(input[0])) {
+      result += 'ッ';
+      input = input.slice(1);
+      continue;
+    }
+    if (input[0] === 'n' && (input.length === 1 || !/[aiueoy]/.test(input[1]))) {
+      result += 'ン';
+      input = input.slice(1);
+      continue;
+    }
+    let matched = '';
+    for (const size of [3, 2, 1]) {
+      const candidate = input.slice(0, size);
+      if (KANA_SYLLABLES[candidate]) {
+        matched = candidate;
+        break;
+      }
+    }
+    if (matched) {
+      result += KANA_SYLLABLES[matched];
+      input = input.slice(matched.length);
+      continue;
+    }
+    const consonant = input[0];
+    result += KANA_SYLLABLES[consonant + 'u'] || 'ウ';
+    input = input.slice(1);
+  }
+  return result;
+}
+
 export function resolveJapaneseTitle(item) {
   const record = item && typeof item === 'object' ? item : {};
   const supplied = firstText(record.titleJa, record.japaneseTitle, record.title_jp);
@@ -240,15 +320,7 @@ export function resolveJapaneseTitle(item) {
     if (KATAKANA_WORDS[key]) return KATAKANA_WORDS[key];
     // Preserve an unlisted proper name as katakana letter names rather than
     // replacing it with an unrelated archive/category label.
-    const letterNames = {
-      a: 'エー', b: 'ビー', c: 'シー', d: 'ディー', e: 'イー',
-      f: 'エフ', g: 'ジー', h: 'エイチ', i: 'アイ', j: 'ジェイ',
-      k: 'ケイ', l: 'エル', m: 'エム', n: 'エヌ', o: 'オー',
-      p: 'ピー', q: 'キュー', r: 'アール', s: 'エス', t: 'ティー',
-      u: 'ユー', v: 'ブイ', w: 'ダブリュー', x: 'エックス',
-      y: 'ワイ', z: 'ゼット',
-    };
-    return [...key].map((letter) => letterNames[letter] || letter).join('');
+    return romanToKatakana(word);
   });
 }
 

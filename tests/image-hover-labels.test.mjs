@@ -99,6 +99,6 @@ test('uses the established エリラボ alias and katakana for unlisted English 
 
   assert.equal(
     resolveJapaneseTitle({ title: 'Unlisted' }),
-    'ユーエヌエルアイエスティーイーディー',
+    'ウンリステド',
   );
 });
