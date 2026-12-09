@@ -58,15 +58,23 @@
     <h2 class="page-header">Earlier interactive projects</h2>
     <div id="portfolioContainer"></div>
     <script type="module">
-      import { createPortfolio } from '../../js/projects_3.js';
-      import { PUBLIC_WORKS } from '../../data/public-works.mjs';
-      document.addEventListener('DOMContentLoaded', () => {
-        const items = PUBLIC_WORKS
-          .filter((work) => work.category === 'interactive' && work.showInDirectory && work.indexable)
-          .map((work) => ({ link: work.route, imgSrc: work.thumbnail, alt: work.alt }));
-        createPortfolio(items, 'portfolioContainer');
-      });
-    </script>
+        import { createPortfolio, selectPublicWorks } from "../../js/projects_3.js";
+        import { PUBLIC_WORKS } from "../../data/public-works.mjs";
+
+        document.addEventListener("DOMContentLoaded", () => {
+          const items = selectPublicWorks(PUBLIC_WORKS, {
+            categories: ["interactive"],
+            directoryOnly: true,
+            indexableOnly: true,
+          });
+
+          createPortfolio(items, "portfolioContainer", "Interactive Projects", {
+            columns: 2,
+            showCaptions: true,
+            emptyMessage: "No public records are available in this category yet.",
+          });
+        });
+      </script>
 
       <footer>
         <div class="row">
