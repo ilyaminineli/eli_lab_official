@@ -10,6 +10,7 @@ class FakeElement {
     this.children = [];
     this.className = "";
     this.textContent = "";
+    this.dataset = {};
   }
 
   appendChild(child) {
@@ -91,6 +92,8 @@ test("project grid renders safe record text and preserves Bootstrap columns", as
     assert.equal(card.children[0].children[0].alt, "A documented example");
     assert.equal(card.children[0].children[0].loading, "lazy");
     assert.equal(card.children[0].children[0].decoding, "async");
+    assert.equal(card.children[0].children[0].dataset.eliImageReplacement, "true");
+    assert.equal(card.children[0].children[0].dataset.eliPreviewSize, "750x500");
 
     const caption = card.children[1];
     assert.equal(
@@ -150,6 +153,8 @@ test("legacy four-column and text adapters delegate to the shared grid renderer"
       "col-md-3 col-sm-6 img-portfolio",
     );
     assert.equal(fourColumnGrid.children[0].children[0].tagName, "IMG");
+    assert.equal(fourColumnGrid.children[0].children[0].dataset.eliImageReplacement, "true");
+    assert.equal(fourColumnGrid.children[0].children[0].dataset.eliPreviewSize, "750x500");
 
     const textTarget = createTarget("text-list");
     assert.equal(

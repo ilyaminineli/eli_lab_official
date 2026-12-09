@@ -445,16 +445,29 @@ header.carousel .ntitle {
    canvas uses one responsive scale; both title languages share one fit factor. */
 .eli-hover-link {
   display: block;
-  width: 100%;
+  flex: 0 0 100%;
+  align-self: stretch;
+  width: 100% !important;
+  min-width: 0;
   max-width: 100%;
   vertical-align: top;
+}
+
+.portfolio-grid > .img-portfolio {
+  align-items: stretch;
+}
+
+.portfolio-grid > .img-portfolio > .eli-hover-link {
+  flex: 0 0 100%;
+  width: 100% !important;
 }
 
 .eli-hover-frame {
   position: relative;
   display: block;
-  width: min(var(--eli-preview-width, 750px), 100%);
-  max-width: 100%;
+  width: 100%;
+  max-width: var(--eli-preview-width, 750px);
+  box-sizing: border-box;
   aspect-ratio: var(--eli-preview-aspect, 750 / 500);
   margin-left: auto;
   margin-right: auto;

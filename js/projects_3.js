@@ -25,6 +25,11 @@ function renderWorkCard(work, options = {}) {
   const image = createPortfolioImageLink(item, {
     imageClass: "img-responsive img-portfolio-image img-hover",
   });
+  const previewImage = image?.tagName === "IMG" ? image : image?.children?.[0];
+  if (previewImage?.dataset) {
+    previewImage.dataset.eliImageReplacement = "true";
+    previewImage.dataset.eliPreviewSize = "750x500";
+  }
   if (image) column.appendChild(image);
 
   if (

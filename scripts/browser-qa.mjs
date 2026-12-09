@@ -575,6 +575,68 @@ async function main() {
       after: carouselAfter,
     });
 
+    await hoverPage.goto(localOrigin + "/html/projects/artwork.html", {
+      waitUntil: "domcontentloaded",
+    });
+    await hoverPage.waitForFunction(
+      () => {
+        const cards = [...document.querySelectorAll(".portfolio-grid > .img-portfolio")];
+        return cards.length >= 9 &&
+          cards.every((card) => Boolean(card.querySelector(".eli-hover-frame .eli-hover-label")));
+      },
+      null,
+      { timeout: 12000 },
+    );
+    const artworkGrid = await hoverPage.evaluate(() => {
+      const cards = [...document.querySelectorAll(".portfolio-grid > .img-portfolio")];
+      const metrics = cards.map((card) => {
+        const anchor = card.querySelector(":scope > .eli-hover-link");
+        const frame = card.querySelector(".eli-hover-frame");
+        if (!anchor || !frame) {
+          return { hasAnchor: Boolean(anchor), hasFrame: Boolean(frame), width: 0 };
+        }
+        const cardStyle = getComputedStyle(card);
+        const expectedWidth = card.clientWidth -
+          parseFloat(cardStyle.paddingLeft || "0") -
+          parseFloat(cardStyle.paddingRight || "0");
+        const rect = frame.getBoundingClientRect();
+        return {
+          hasAnchor: true,
+          hasFrame: true,
+          cardWidth: expectedWidth,
+          anchorWidth: anchor.getBoundingClientRect().width,
+          width: rect.width,
+          height: rect.height,
+          ratio: rect.width / rect.height,
+          preset: frame.dataset.eliPreviewSize,
+          explicitReplacement: frame.querySelector("img")?.dataset.eliImageReplacement,
+          hasLabel: Boolean(frame.querySelector(".eli-hover-label")),
+        };
+      });
+      const widths = metrics.map((metric) => metric.width);
+      const maxWidth = Math.max(...widths);
+      const minWidth = Math.min(...widths);
+      return {
+        count: cards.length,
+        metrics,
+        widthSpread: maxWidth - minWidth,
+        allFillColumns: metrics.every((metric) =>
+          metric.hasAnchor &&
+          metric.hasFrame &&
+          metric.hasLabel &&
+          metric.explicitReplacement === "true" &&
+          metric.preset === "750x500" &&
+          metric.width >= metric.cardWidth * 0.96 &&
+          Math.abs(metric.ratio - 1.5) < 0.01
+        ),
+      };
+    });
+    report.interactions.push({
+      name: "artwork-cards-all-use-full-width-750x500-preview-slots",
+      passed: artworkGrid.count >= 9 && artworkGrid.allFillColumns && artworkGrid.widthSpread < 2,
+      metrics: artworkGrid,
+    });
+
     await hoverPage.goto(localOrigin + "/html/projects/all.html", {
       waitUntil: "domcontentloaded",
     });

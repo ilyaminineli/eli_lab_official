@@ -281,8 +281,10 @@ test("one outer transform scales typography, frame and badge together", async ()
   );
   assert.match(
     css,
-    /\.eli-hover-link\s*\{[\s\S]*?display:\s*block;[\s\S]*?width:\s*100%;/,
+    /\.eli-hover-link\s*\{[\s\S]*?display:\s*block;[\s\S]*?width:\s*100%\s*!important;[\s\S]*?flex:\s*0 0 100%;/,
   );
+  assert.match(css, /\.portfolio-grid\s*>\s*\.img-portfolio\s*>\s*\.eli-hover-link/);
+  assert.match(css, /\.eli-hover-frame\s*\{[\s\S]*?width:\s*100%;[\s\S]*?max-width:\s*var\(--eli-preview-width, 750px\);/);
   assert.match(
     css,
     /\.eli-hover-label__title-ja\s*\{[\s\S]*?width:\s*max-content;[\s\S]*?overflow:\s*visible;/,
@@ -304,6 +306,6 @@ test("the enhancer does not globally target ordinary img-responsive elements", a
     "utf8",
   );
   assert.doesNotMatch(source, /'img\.img-responsive'/);
-  assert.match(source, /'\.img-portfolio img'/);
+  assert.match(source, /"\.img-portfolio img"/);
   assert.match(source, /'\.carousel-inner > \.item > img'/);
 });
