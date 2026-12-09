@@ -190,6 +190,8 @@ export const PUBLIC_WORKS = [
   published({
     id: "triple-baka",
     title: "Triple Baka by Ilya Minin (Eli)",
+    hoverTitleEn: "Triple Baka",
+    titleJa: "トリプルバカ",
     route: "/html/projects/animation/triple_baka_by_ilya_minin_(eli).html",
     category: "animation",
     thumbnail: "/images/Animation/triple_baka_screens (1).jpg",
@@ -420,6 +422,8 @@ export const PUBLIC_WORKS = [
   published({
     id: "3d-essentials",
     title: "3D Essentials (2020–2021)",
+    hoverTitleEn: "3D Essentials",
+    titleJa: "3D基本",
     route: "/html/extra/art_practice/cgi/essentials.html",
     category: "cgi",
     thumbnail:

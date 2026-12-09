@@ -27,6 +27,7 @@ export function normalizePortfolioItem(work = {}, options = {}) {
     id: firstText(item.id, item.workId),
     category: firstText(item.category, item.categoryKey),
     titleJa: firstText(item.titleJa, item.japaneseTitle, item.title_jp),
+    hoverTitleEn: firstText(item.hoverTitleEn, item.displayTitleEn),
     title: firstText(item.title, item.name, item.alt, options.fallbackTitle, "Untitled work"),
     // An absent route stays absent. Renderers must not create dead href="#"
     // anchors for incomplete or intentionally unlinked archive records.
@@ -51,6 +52,7 @@ export function createPortfolioImage(item, options = {}) {
     if (item.id) image.dataset.hoverId = item.id;
     if (item.category) image.dataset.hoverCategoryKey = item.category;
     if (item.titleJa) image.dataset.hoverTitleJa = item.titleJa;
+    if (item.hoverTitleEn) image.dataset.hoverTitleEn = item.hoverTitleEn;
     if (item.title) image.dataset.hoverTitle = item.title;
   }
   return image;

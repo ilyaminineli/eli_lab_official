@@ -178,17 +178,10 @@ function containsJapanese(value) {
 export function calculateImageLabelScale(width, height) {
   const renderedWidth = Number(width);
   const renderedHeight = Number(height);
-  if (
-    !Number.isFinite(renderedWidth) ||
-    !Number.isFinite(renderedHeight) ||
-    renderedWidth <= 0 ||
-    renderedHeight <= 0
-  ) return 1;
-
-  const widthScale = renderedWidth / 700;
-  const heightScale = renderedHeight / 450;
-  const scale = Math.min(widthScale, heightScale);
-  return Number(Math.min(2.5, Math.max(0.2, scale)).toFixed(3));
+  if (!Number.isFinite(renderedWidth) || !Number.isFinite(renderedHeight) ||
+      renderedWidth <= 0 || renderedHeight <= 0) return 1;
+  const scale = Math.min(renderedWidth / 740, renderedHeight / 490);
+  return Number(Math.min(2.5, Math.max(0.15, scale)).toFixed(3));
 }
 
 export function formatJapaneseEraDate(date) {
@@ -346,52 +339,105 @@ function dateInTokyo(date) {
   return values.year + '-' + values.month + '-' + values.day;
 }
 
-export function buildImageHoverLabel(item, doc) {
-  const record = item && typeof item === 'object' ? item : {};
-  const documentRef = doc || globalThis.document;
-  if (!documentRef || typeof documentRef.createElement !== 'function') return null;
+function makeTitleLine(doc, className, value, language) {
+  const line = doc.createElement("span");
+  line.className = className;
+  line.setAttribute("lang", language);
+  line.setAttribute("data-hover-line", "true");
+  const textNode = doc.createElement("span");
+  textNode.className = "eli-hover-label__line-text";
+  textNode.textContent = text(value);
+  line.appendChild(textNode);
+  return line;
+}
 
-  const titleEn = firstText(record.title, record.name, record.alt, 'Artwork');
+function makeDatePart(doc, className, value) {
+  const part = doc.createElement("span");
+  part.className = className;
+  part.textContent = text(value);
+  part.setAttribute("lang", "ja");
+  return part;
+}
+
+function getJapaneseEraDateParts(date) {
+  const parts = new Intl.DateTimeFormat("ja-JP-u-ca-japanese", {
+    era: "long", year: "2-digit", month: "2-digit", day: "2-digit",
+    timeZone: "Asia/Tokyo",
+  }).formatToParts(date);
+  const values = Object.fromEntries(parts.map((part) => [part.type, part.value]));
+  return {
+    era: values.era || "令和",
+    year: values.year || "",
+    month: values.month || "",
+    day: values.day || "",
+  };
+}
+
+export function buildImageHoverLabel(item, doc) {
+  const record = item && typeof item === "object" ? item : {};
+  const documentRef = doc || globalThis.document;
+  if (!documentRef || typeof documentRef.createElement !== "function") return null;
+
+  const titleEn = firstText(record.hoverTitleEn, record.displayTitleEn,
+    record.title, record.name, record.alt, "Artwork");
   const titleJa = resolveJapaneseTitle(Object.assign({}, record, { title: titleEn }));
   const date = record.date instanceof Date && Number.isFinite(record.date.getTime())
     ? record.date
     : new Date();
+  const dateParts = getJapaneseEraDateParts(date);
 
-  const label = documentRef.createElement('span');
-  label.className = 'eli-hover-label';
-  label.setAttribute('aria-hidden', 'true');
+  const label = documentRef.createElement("span");
+  label.className = "eli-hover-label";
+  label.setAttribute("aria-hidden", "true");
 
-  // The whole canvas is scaled and centered as one PSD composition.
-  const canvas = documentRef.createElement('span');
-  canvas.className = 'eli-hover-label__canvas';
+  const canvas = documentRef.createElement("span");
+  canvas.className = "eli-hover-label__canvas";
 
-  canvas.appendChild(makeTextNode(
-    documentRef, 'span', 'eli-hover-label__title-ja-small', titleJa, 'ja',
+  const posterFrame = documentRef.createElement("span");
+  posterFrame.className = "eli-hover-label__frame";
+
+  const titleGroup = documentRef.createElement("span");
+  titleGroup.className = "eli-hover-label__title-group";
+
+  const bilingualTitle = documentRef.createElement("span");
+  bilingualTitle.className = "eli-hover-label__bilingual-title";
+  bilingualTitle.appendChild(makeTitleLine(
+    documentRef, "eli-hover-label__title-ja", titleJa, "ja",
   ));
-  canvas.appendChild(makeTextNode(
-    documentRef, 'span', 'eli-hover-label__title-en-main', titleEn, 'en',
-  ));
-  canvas.appendChild(makeTextNode(
-    documentRef, 'span', 'eli-hover-label__title-ja-main', titleJa, 'ja',
-  ));
-  canvas.appendChild(makeTextNode(
-    documentRef, 'span', 'eli-hover-label__title-en-small', titleEn, 'en',
+  bilingualTitle.appendChild(makeTitleLine(
+    documentRef, "eli-hover-label__subtitle-en", titleEn, "en",
   ));
 
-  const stamp = documentRef.createElement('span');
-  stamp.className = 'eli-hover-label__stamp';
+  const stamp = documentRef.createElement("span");
+  stamp.className = "eli-hover-label__stamp";
   stamp.appendChild(makeTextNode(
-    documentRef, 'span', 'eli-hover-label__signature', 'エリラボ', 'ja',
+    documentRef, "span", "eli-hover-label__signature-エ", "エ", "ja",
   ));
-  const dateNode = makeTextNode(
-    documentRef, 'time', 'eli-hover-label__date', formatJapaneseEraDate(date), 'ja',
-  );
-  dateNode.setAttribute('datetime', dateInTokyo(date));
+  stamp.appendChild(makeTextNode(
+    documentRef, "span", "eli-hover-label__signature-リ", "リ", "ja",
+  ));
+
+  const dateNode = documentRef.createElement("time");
+  dateNode.className = "eli-hover-label__date";
+  dateNode.setAttribute("lang", "ja");
+  dateNode.setAttribute("datetime", dateInTokyo(date));
+  dateNode.setAttribute("aria-label",
+    dateParts.era + dateParts.year + "年" +
+    dateParts.month + "月" + dateParts.day + "日");
+  dateNode.appendChild(makeDatePart(documentRef, "eli-hover-label__date-era", dateParts.era));
+  dateNode.appendChild(makeDatePart(documentRef, "eli-hover-label__date-year", dateParts.year));
+  dateNode.appendChild(makeDatePart(documentRef, "eli-hover-label__date-year-unit", "年"));
+  dateNode.appendChild(makeDatePart(documentRef, "eli-hover-label__date-month", dateParts.month));
+  dateNode.appendChild(makeDatePart(documentRef, "eli-hover-label__date-month-unit", "月"));
+  dateNode.appendChild(makeDatePart(documentRef, "eli-hover-label__date-day", dateParts.day));
+  dateNode.appendChild(makeDatePart(documentRef, "eli-hover-label__date-day-unit", "日"));
   stamp.appendChild(dateNode);
 
-  canvas.appendChild(stamp);
+  titleGroup.appendChild(bilingualTitle);
+  titleGroup.appendChild(stamp);
+  posterFrame.appendChild(titleGroup);
+  canvas.appendChild(posterFrame);
   label.appendChild(canvas);
-
   return label;
 }
 
@@ -405,57 +451,48 @@ function readText(root, selectors) {
 }
 
 function imageLabelData(image) {
-  const main = image.closest('main');
-  const pageHeading = readText(main, [
-    '.archive-page-heading h1',
-    'h1.page-header',
-    'h1',
-  ]);
-  const card = image.closest('.img-portfolio');
-  const archiveItem = image.closest('.eli-image-archive-item');
-  const figure = image.closest('figure');
+  const main = image.closest("main");
+  const pageHeading = readText(main, [".archive-page-heading h1", "h1.page-header", "h1"]);
+  const card = image.closest(".img-portfolio");
+  const archiveItem = image.closest(".eli-image-archive-item");
+  const figure = image.closest("figure");
 
-  let titleEn = firstText(image.dataset && image.dataset.hoverTitle);
-  if (!titleEn && card) {
-    titleEn = readText(card, ['.project-caption h3', 'h3', 'h2']);
-  }
+  let titleEn = firstText(
+    image.dataset && image.dataset.hoverTitleEn,
+    image.dataset && image.dataset.hoverTitle,
+  );
+  if (!titleEn && card) titleEn = readText(card, [".project-caption h3", "h3", "h2"]);
   if (!titleEn && archiveItem) {
-    titleEn = firstText(pageHeading, readText(archiveItem, ['h3', 'h2', 'figcaption']));
+    titleEn = firstText(pageHeading, readText(archiveItem, ["h3", "h2", "figcaption"]));
   }
-  if (!titleEn && figure) {
-    titleEn = readText(figure, ['figcaption', 'h3', 'h2']);
-  }
+  if (!titleEn && figure) titleEn = readText(figure, ["figcaption", "h3", "h2"]);
   if (!titleEn) {
     titleEn = firstText(
-      image.getAttribute && image.getAttribute('data-title'),
-      image.title,
-      image.alt,
-      pageHeading,
-      'Artwork',
+      image.getAttribute && image.getAttribute("data-title"),
+      image.title, image.alt, pageHeading, "Artwork",
     );
   }
 
   return {
     id: firstText(image.dataset && image.dataset.hoverId),
     category: firstText(image.dataset && image.dataset.hoverCategoryKey),
-    title: titleEn,
+    title: firstText(image.dataset && image.dataset.hoverTitle, titleEn),
+    hoverTitleEn: titleEn,
     titleJa: firstText(image.dataset && image.dataset.hoverTitleJa),
     date: new Date(),
   };
 }
 
 function fitLabelLines(label) {
-  if (!label || typeof label.querySelectorAll !== 'function') return;
-  const lines = label.querySelectorAll('[data-hover-line]');
-  lines.forEach((line) => {
-    line.style.setProperty('--eli-line-fit', '1');
+  if (!label || typeof label.querySelectorAll !== "function") return;
+  label.querySelectorAll("[data-hover-line]").forEach((line) => {
+    line.style.setProperty("--eli-line-fit", "1");
+    const content = line.querySelector(".eli-hover-label__line-text");
     const available = line.clientWidth;
-    const required = line.scrollWidth;
+    const required = content ? content.scrollWidth : line.scrollWidth;
     if (available > 0 && required > available) {
-      line.style.setProperty(
-        '--eli-line-fit',
-        String(Math.max(0.5, available / required)),
-      );
+      line.style.setProperty("--eli-line-fit",
+        String(Math.max(0.25, Math.min(1, available / required))));
     }
   });
 }

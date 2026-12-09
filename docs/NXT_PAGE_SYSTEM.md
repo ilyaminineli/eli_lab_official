@@ -83,20 +83,19 @@ Pattern hook: [data-nxt-pattern="exhibition"]
 
 Shared renderers create their DOM from text values; they should not inject untrusted record descriptions through innerHTML. Preserve page-specific layout using the existing Bootstrap columns. Keep legacy entry points callable while their internals move behind portfolio-core.js. The separate js/my-carousel.js helper remains a page-level carousel utility, not a record renderer.
 
-## PSD-calibrated bilingual image hover replacement
+## Figma-calibrated bilingual image hover replacement
 
-The shared hover component replaces the thumbnail visually while active; it is not a semi-transparent caption overlay.
+The shared hover treatment replaces the thumbnail visually. The original image remains mounted only for its intrinsic dimensions, loading behavior, and alt text; it becomes fully invisible while the replacement is active.
 
-- `js/image-hover-labels.js` enhances existing `.img-hover` images and NXT image/archive figures, initialized from the shared `js/nav-menu.js` entry point.
-- The source image remains in the DOM for its native dimensions, loading behavior and alt text, but becomes fully transparent while the replacement card is active.
-- The replacement reproduces the 700×450 PSD composition as one centered canvas: white surface, inset black frame, small Japanese title, large English title, large Japanese title, small English title, and a right-hand vertical stamp. The canvas coordinates, line boxes, type sizes, border and stamp all scale uniformly from the rendered image dimensions. The same record title is repeated in the four typography positions; category text does not replace the work title.
-- All four title strings are data-driven from the image's record/page context. Explicit `titleJa` / `data-hover-title-ja` values take precedence, then known Japanese title mappings, native Japanese titles and Japanese category fallbacks.
-- The base typography and positions use the supplied PSD measurements. A `ResizeObserver` scales them uniformly from the rendered image box using the 700×450 reference, with width and height constraints so short/wide placeholders do not clip.
-- The five calibration canvases are 600×300, 700×450, 750×450, 750×500 and 900×300. The 700×450 canvas is the 1× reference.
-- The vertical stamp includes the エリ signature and a live Japanese-era date in `Asia/Tokyo` (JST). This date is a label-generation timestamp, not the artwork's creation date.
-- Preserve Bootstrap image geometry, existing image links and alt text, and support pointer hover, keyboard focus, touch activation and reduced-motion preferences.
-- Use MS UI Gothic for the four label text positions and Meiryo UI for Japanese title names and Japanese stamp lettering. English names without a curated Japanese title use katakana approximation rather than being replaced by a generic category. Keep system fonts local (do not redistribute Windows font files); use Yu Gothic UI / Yu Gothic / Noto Sans JP fallbacks on other platforms. Center each title line horizontally and vertically inside its PSD-defined text box.
-- The stamp signature uses the established エリラボ alias.
+- The outer component follows the supplied Figma frame: **740×490**, with a **700×450** white poster frame inset by 20px.
+- The poster keyline is 652×402 at (24, 24), with a 2px #292929 border.
+- The title group is positioned at (96, 139). It contains one large Japanese title (Meiryo UI) and one English subtitle (MS UI Gothic), centred in their Figma-defined boxes, with the shared 1px rule between them.
+- The date seal is 82×123 at (426, 26.88), with separate エ / リ characters and the vertically segmented Japanese-era date.
+- A single ResizeObserver measures the rendered thumbnail. The complete 740×490 component is uniformly scaled by the smaller of width/740 and height/490, then centred inside the image's exact box.
+- The English hover subtitle can use a record-level `hoverTitleEn` distinct from the full archival page title. Full titles and attributions remain unchanged in the record and page.
+- Japanese names prefer explicit `titleJa`, then known work IDs, native Japanese text, and katakana approximation. eli_lab retains the established エリラボ reading.
+- Use MS UI Gothic for label typography, Meiryo UI for Japanese names and signature, and Noto Sans JP for the segmented date with Meiryo UI fallback.
+- Pointer hover, keyboard focus, touch activation, reduced-motion support, existing links, and image alt text remain supported.
 
 
 ## Carousel and ntitle contract

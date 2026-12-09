@@ -442,9 +442,8 @@ header.carousel .ntitle {
 }
 
 
-/* PSD-calibrated image hover replacement.
-   Coordinates below are the source 700×450 measurements. The complete
-   canvas scales uniformly and remains centered inside the rendered image. */
+/* Figma-calibrated hover replacement: one 740×490 component fits the
+   original thumbnail box while the source image is completely hidden. */
 .eli-hover-link {
   display: block;
   width: 100%;
@@ -476,11 +475,11 @@ header.carousel .ntitle {
   overflow: hidden;
   box-sizing: border-box;
   background: #fff;
-  color: #000;
+  color: #292929;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 180ms ease, visibility 180ms ease;
+  transition: opacity 160ms ease, visibility 160ms ease;
 }
 
 .eli-hover-frame:hover > img,
@@ -491,6 +490,7 @@ header.carousel .ntitle {
 .eli-hover-link:focus .eli-hover-frame > img,
 .eli-hover-link:active .eli-hover-frame > img {
   opacity: 0 !important;
+  visibility: hidden !important;
 }
 
 .eli-hover-frame:hover .eli-hover-label,
@@ -505,151 +505,213 @@ header.carousel .ntitle {
 }
 
 .eli-hover-label__canvas {
+  position: relative;
+  flex: 0 0 auto;
+  width: 740px;
+  height: 490px;
+  overflow: hidden;
+  box-sizing: border-box;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 2px;
+  background: #fff;
+  transform: scale(var(--eli-hover-scale, 1));
+  transform-origin: center center;
+}
+
+.eli-hover-label__frame {
   position: absolute;
-  left: 50%;
-  top: 50%;
-  width: calc(700px * var(--eli-hover-scale, 1));
-  height: calc(450px * var(--eli-hover-scale, 1));
-  transform: translate(-50%, -50%);
+  left: 20px;
+  top: 20px;
+  width: 700px;
+  height: 450px;
   background: #fff;
 }
 
-.eli-hover-label__canvas::before {
+.eli-hover-label__frame::before {
   position: absolute;
-  z-index: 0;
   box-sizing: border-box;
   content: "";
-  left: calc(26.39px * var(--eli-hover-scale, 1));
-  top: calc(16.96px * var(--eli-hover-scale, 1));
-  width: calc(647.23px * var(--eli-hover-scale, 1));
-  height: calc(416.08px * var(--eli-hover-scale, 1));
-  border: calc(5px * var(--eli-hover-scale, 1)) solid #000306;
+  left: 24px;
+  top: 24px;
+  width: 652px;
+  height: 402px;
+  border: 2px solid #292929;
+  background: #fff;
 }
 
-.eli-hover-label__title-ja-small,
-.eli-hover-label__title-en-main,
-.eli-hover-label__title-ja-main,
-.eli-hover-label__title-en-small {
+.eli-hover-label__title-group {
   position: absolute;
-  z-index: 1;
+  left: 96px;
+  top: 139px;
+  width: 508px;
+  height: 172px;
+}
+
+.eli-hover-label__bilingual-title {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 386px;
+  height: 172px;
+}
+
+.eli-hover-label__title-ja,
+.eli-hover-label__subtitle-en {
+  position: absolute;
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
   box-sizing: border-box;
+  overflow: hidden;
   text-align: center;
   white-space: nowrap;
   text-overflow: clip;
-  font-family: "MS UI Gothic", "Meiryo UI", "Yu Gothic UI", "Yu Gothic", "Noto Sans JP", sans-serif;
+}
+
+.eli-hover-label__title-ja {
+  left: -1.24px;
+  top: 5.85px;
+  width: 372px;
+  height: 103px;
+  color: #292929;
+  font-family: "Meiryo UI", "MS UI Gothic", "Yu Gothic UI", "Yu Gothic", "Noto Sans JP", sans-serif;
   font-style: normal;
   font-weight: 700;
+  font-size: calc(101px * var(--eli-line-fit, 1));
+  line-height: 103px;
+  letter-spacing: 9.76px;
 }
 
-.eli-hover-label__title-ja-small,
-.eli-hover-label__title-ja-main {
-  font-family: "Meiryo UI", "MS UI Gothic", "Yu Gothic UI", "Yu Gothic", "Noto Sans JP", sans-serif;
+.eli-hover-label__subtitle-en {
+  left: 0.21px;
+  top: 115.07px;
+  width: 372px;
+  height: 64px;
+  color: #292929;
+  font-family: "MS UI Gothic", "Meiryo UI", "Yu Gothic UI", "Yu Gothic", "Noto Sans JP", sans-serif;
+  font-style: normal;
+  font-weight: 500;
+  font-size: calc(57.0169px * var(--eli-line-fit, 1));
+  line-height: 64px;
+  letter-spacing: 0.2px;
 }
 
-.eli-hover-label__title-ja-small {
-  left: calc(151.17px * var(--eli-hover-scale, 1));
-  top: calc(91.32px * var(--eli-hover-scale, 1));
-  width: calc(198px * var(--eli-hover-scale, 1));
-  height: calc(57px * var(--eli-hover-scale, 1));
-  color: #ccc;
-  font-size: calc(53.9px * var(--eli-hover-scale, 1) * var(--eli-line-fit, 1));
-  line-height: calc(57px * var(--eli-hover-scale, 1));
-  letter-spacing: calc(4.85px * var(--eli-hover-scale, 1));
+.eli-hover-label__line-text {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: max-content;
+  max-width: none;
+  white-space: nowrap;
 }
 
-.eli-hover-label__title-en-main {
-  left: calc(52.04px * var(--eli-hover-scale, 1));
-  top: calc(150.5px * var(--eli-hover-scale, 1));
-  width: calc(397px * var(--eli-hover-scale, 1));
-  height: calc(65px * var(--eli-hover-scale, 1));
-  color: #000;
-  font-size: calc(60.4px * var(--eli-hover-scale, 1) * var(--eli-line-fit, 1));
-  line-height: calc(65px * var(--eli-hover-scale, 1));
-  letter-spacing: calc(-0.42px * var(--eli-hover-scale, 1));
-}
-
-.eli-hover-label__title-ja-main {
-  left: calc(53.32px * var(--eli-hover-scale, 1));
-  top: calc(214.45px * var(--eli-hover-scale, 1));
-  width: calc(391px * var(--eli-hover-scale, 1));
-  height: calc(113px * var(--eli-hover-scale, 1));
-  color: #522c2d;
-  font-size: calc(106.8px * var(--eli-hover-scale, 1) * var(--eli-line-fit, 1));
-  line-height: calc(113px * var(--eli-hover-scale, 1));
-  letter-spacing: calc(9.76px * var(--eli-hover-scale, 1));
-}
-
-.eli-hover-label__title-en-small {
-  left: calc(151.83px * var(--eli-hover-scale, 1));
-  top: calc(329.19px * var(--eli-hover-scale, 1));
-  width: calc(198px * var(--eli-hover-scale, 1));
-  height: calc(33px * var(--eli-hover-scale, 1));
-  color: #808180;
-  font-size: calc(30.1px * var(--eli-hover-scale, 1) * var(--eli-line-fit, 1));
-  line-height: calc(32px * var(--eli-hover-scale, 1));
-  letter-spacing: calc(-0.22px * var(--eli-hover-scale, 1));
+.eli-hover-label__bilingual-title::after {
+  position: absolute;
+  content: "";
+  left: 4px;
+  top: 112.94px;
+  width: 364.69px;
+  height: 1px;
+  background: #f3f3f3;
 }
 
 .eli-hover-label__stamp {
   position: absolute;
-  z-index: 2;
-  left: calc(555px * var(--eli-hover-scale, 1));
-  top: calc(141px * var(--eli-hover-scale, 1));
-  width: calc(104px * var(--eli-hover-scale, 1));
-  height: calc(156px * var(--eli-hover-scale, 1));
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
+  left: 426px;
+  top: 26.88px;
+  width: 82px;
+  height: 123px;
   box-sizing: border-box;
-  overflow: hidden;
-  padding: calc(3px * var(--eli-hover-scale, 1));
-  border: calc(3px * var(--eli-hover-scale, 1)) solid #762d2d;
+  border: 3px solid #522c2d;
   background: #fff;
-  color: #762d2d;
+  color: #522c2d;
 }
 
-.eli-hover-label__signature {
-  display: block;
-  flex: 0 0 61%;
-  width: 61%;
-  height: 100%;
-  overflow: hidden;
-  text-align: center;
-  writing-mode: vertical-rl;
-  text-orientation: mixed;
+.eli-hover-label__signature-エ,
+.eli-hover-label__signature-リ {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  color: #522c2d;
   font-family: "Meiryo UI", "MS UI Gothic", "Yu Gothic UI", "Yu Gothic", "Noto Sans JP", sans-serif;
-  font-size: calc(32px * var(--eli-hover-scale, 1));
+  font-style: normal;
   font-weight: 500;
-  line-height: 0.98;
-  white-space: nowrap;
+  line-height: 1;
+  text-align: center;
+}
+
+.eli-hover-label__signature-エ {
+  left: 9.46px;
+  top: 8.67px;
+  width: 40.21px;
+  height: 41.79px;
+  font-size: 39px;
+}
+
+.eli-hover-label__signature-リ {
+  left: 14.98px;
+  top: 63.08px;
+  width: 29.17px;
+  height: 51.25px;
+  font-size: 34px;
 }
 
 .eli-hover-label__date {
+  position: absolute;
+  left: 54.5px;
+  top: 8px;
+  width: 21px;
+  height: 99px;
+  color: #522c2d;
+  font-family: "Noto Sans JP", "Meiryo UI", "MS UI Gothic", sans-serif;
+  font-style: normal;
+  font-weight: 700;
+  text-align: center;
+}
+
+.eli-hover-label__date > span {
+  position: absolute;
+  left: 0;
   display: block;
-  flex: 0 0 31%;
-  width: 31%;
-  height: 100%;
-  overflow: hidden;
-  writing-mode: vertical-rl;
-  text-orientation: mixed;
-  font-family: "Meiryo UI", "MS UI Gothic", "Yu Gothic UI", "Yu Gothic", "Noto Sans JP", sans-serif;
-  font-size: calc(8px * var(--eli-hover-scale, 1));
-  font-weight: 500;
-  line-height: 1.12;
-  letter-spacing: 0;
+  width: 21px;
+  text-align: center;
   white-space: nowrap;
 }
 
+.eli-hover-label__date-era {
+  top: -0.8px;
+  height: 12.3px;
+  font-size: 7.3px;
+  line-height: 9px;
+}
+
+.eli-hover-label__date-year,
+.eli-hover-label__date-month,
+.eli-hover-label__date-day {
+  height: 17px;
+  font-size: 12px;
+  line-height: 14px;
+}
+
+.eli-hover-label__date-year { top: 7.05px; }
+.eli-hover-label__date-month { top: 34.69px; }
+.eli-hover-label__date-day { top: 62.25px; }
+
+.eli-hover-label__date-year-unit,
+.eli-hover-label__date-month-unit,
+.eli-hover-label__date-day-unit {
+  height: 19px;
+  font-size: 14px;
+  line-height: 17px;
+}
+
+.eli-hover-label__date-year-unit { top: 20.46px; }
+.eli-hover-label__date-month-unit { top: 47.43px; }
+.eli-hover-label__date-day-unit { top: 74.55px; }
+
 @media (prefers-reduced-motion: reduce) {
-  .eli-hover-frame > img,
-  .eli-hover-label {
-    transition: none;
-  }
+  .eli-hover-label { transition: none; }
 }
 
 @media (hover: none) {
