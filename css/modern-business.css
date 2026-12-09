@@ -437,6 +437,6 @@ header.carousel .ntitle {
 
 
 /* Preserve the caption hierarchy while meeting normal-text contrast. */
-.thumbnail .caption h3 small {
+.thumbnail h3 small {
   color: #595959;
 }
