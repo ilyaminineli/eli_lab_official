@@ -64,6 +64,18 @@ test("published indexable records have a thumbnail and public route", () => {
   }
 });
 
+
+test("primary directory cards use route-owned thumbnails and descriptions", () => {
+  const cards = PUBLIC_DIRECTORY_ROUTES.filter((page) => page.directoryGroup === "portfolio");
+  assert.equal(cards.length, 8);
+  for (const page of cards) {
+    assert.ok(page.route.startsWith("/"), page.title + " route must be root-relative");
+    assert.ok(page.thumbnail?.startsWith("/"), page.title + " thumbnail must be root-relative");
+    assert.ok(page.alt?.trim(), page.title + " needs meaningful image alt text");
+    assert.ok(page.description?.trim(), page.title + " needs a short description");
+  }
+});
+
 test("manifest rejects non-HTTPS site origins", () => {
   assert.throws(() => validateManifest({ origin: "http://localhost:3000" }), /HTTPS origin/);
 });
