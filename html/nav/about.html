@@ -18,7 +18,7 @@
     />
     <style>
       .about-copy p {
-        text-align: justify;
+        text-align: left;
         line-height: 1.6;
       }
       .archive-note {
@@ -76,12 +76,12 @@
       role="navigation"
       id="main-nav"
     ></nav>
-    <main class="container" style="margin-top: 20px">
+    <main class="container eli-page eli-page-about" id="main-content" style="margin-top: 20px">
       <div class="row">
         <div class="col-lg-12"><h1 class="page-header">About</h1></div>
       </div>
-      <section class="row about-copy">
-        <div class="col-md-7">
+      <section class="row about-copy" aria-label="Artist profile">
+        <div class="col-md-7 about-copy-text">
           <h2>Ilya Minin (Eli)</h2>
           <p>
             Ilya Minin (Eli) is a digital and multimedia artist working with CGI
@@ -104,7 +104,7 @@
             treated as a separate current artist identity.
           </p>
         </div>
-        <div class="col-md-5">
+        <div class="col-md-5 about-copy-image">
           <img
             src="../../images/profile.png"
             alt="Portrait of Ilya Minin (Eli)"
@@ -123,7 +123,7 @@
           </p>
         </div>
       </section>
-      <div id="aboutProjects" class="portfolio-section"></div>
+      <div id="aboutProjects" class="portfolio-section" aria-label="Selected works"></div>
       <script type="module">
         import { createPortfolio } from "../../js/projects_3.js";
         document.addEventListener("DOMContentLoaded", () => {
@@ -164,9 +164,9 @@
           );
         });
       </script>
-      <section class="row" style="margin-top: 30px">
+      <section class="row archive-links" style="margin-top: 30px" aria-labelledby="archive-links-heading">
         <div class="col-lg-12">
-          <h2 class="page-header">Explore the Archive</h2>
+          <h2 class="page-header" id="archive-links-heading">Explore the Archive</h2>
         </div>
         <div class="col-md-3">
           <h3><a href="../projects/all.html">Projects</a></h3>
