@@ -9,7 +9,7 @@ const documentPath = path.join(root, "docs", "BIOGRAPHY_SOURCE_RECONCILIATION.md
 test("biography reconciliation keeps every cited tracked page and archive source resolvable", async () => {
   const source = await readFile(documentPath, "utf8");
   const references = [
-    ...source.matchAll(/`((?:html\\/|docs\\/)[^`]+|ARCHIVE_INVENTORY\\.md)`/g),
+    ...source.matchAll(/`((?:html\/|docs\/)[^`]+|ARCHIVE_INVENTORY\.md)`/g),
   ].map((match) => match[1]);
   const uniqueReferences = [...new Set(references)];
 
