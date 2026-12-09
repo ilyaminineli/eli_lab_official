@@ -32,6 +32,7 @@ Use docs/page-shell-exceptions.json for narrowly scoped exceptions to this contr
 
 - npm run build: generate and validate sitemap plus public route/source metadata.
 - npm test: run the Node regression suite, including NXT and whole-page shell checks.
-- npm run audit:site: supplementary whole-site source audit for active pages, references, metadata and breadcrumb routes.
+- npm run inventory:routes: read-only inventory of all active routes, historical pages, NXT templates and local HTML/CSS/JavaScript dependencies. CI stores the JSON report as an artifact; review its unmanifested routes and unresolved references before enabling strict mode.
+- npm run audit:site: supplementary metadata, duplicate-ID, local-reference and breadcrumb audit for active HTML pages. Historical pages and template files are classified separately.
 - npm run qa:browser: run desktop/mobile browser and accessibility checks.
 - Passing local source checks does not establish production deployment, physical-device behavior or full screen-reader conformance.

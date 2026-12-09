@@ -1,6 +1,6 @@
 # eli_lab_official — architecture and content-system milestones
 
-Working branch: dev. This roadmap extends the systems already present on that branch. It supplements ARCHIVE_INVENTORY.md, docs/NXT_PAGE_SYSTEM.md and docs/SEO_PHASE2_IMPLEMENTATION.md; it does not replace them or authorize a framework migration.
+Working branch: dev. This roadmap extends the systems already present on that branch. It supplements ARCHIVE_INVENTORY.md, docs/NXT_PAGE_SYSTEM.md, docs/SEO_PHASE2_IMPLEMENTATION.md, docs/ARTISTIC_CONTENT_INVENTORY.md and docs/BIOGRAPHY_SOURCE_RECONCILIATION.md; it does not replace them or authorize a framework migration.
 
 ## Non-negotiable constraints
 
@@ -23,6 +23,7 @@ Working branch: dev. This roadmap extends the systems already present on that br
 - Legacy adapters: projects_3.js, projects_4.js, projects_text.js, animaContent.js, artPracticeGallery.js, collaborators and event renderers.
 - scripts/generate-sitemap.mjs — manifest validation and sitemap generation.
 - scripts/validate-site.mjs — canonical, metadata, public-route, local-reference, sitemap and robots validation.
+- scripts/route-dependency-inventory.mjs — read-only whole-site route/dependency inventory for active, historical and template HTML plus CSS/JS references.
 - scripts/browser-qa.mjs — desktop/mobile browser and accessibility checks.
 - Regression tests for the NXT template, page shells, event records, portfolio core, sitemap and validator.
 - .github/workflows/phase2-validation.yml — Node 22 validation, tests and Playwright/axe browser QA on dev pushes and pull requests.
@@ -31,20 +32,20 @@ The supplementary scripts/site-audit.mjs and tests/site-contract.test.mjs transf
 
 ## M01 — Page-shell and dependency normalization
 
-Status: substantially implemented; full legacy inventory and exception review remain.
+Status: route/dependency inventory tooling and initial shell fixes are in place; route-by-route exception review remains open.
 
 Existing coverage:
 - NXT v1 defines one nav#main-nav, one main#main-content.container[data-nxt-shell="v1"], one H1, shared footer and ordered shared dependencies.
 - tests/page-shells.test.mjs checks active HTML page shells, script order, local script/module references and div balance.
 - scripts/validate-site.mjs validates public-route metadata and local references.
-- scripts/site-audit.mjs adds whole-site active-page checks for duplicate IDs, title/description/canonical duplication, local references and breadcrumb destinations.
+- scripts/site-audit.mjs adds active-page checks for duplicate IDs, title/description/canonical duplication, local references and breadcrumb destinations.
+- scripts/route-dependency-inventory.mjs inventories active routes, separates old_pages and templates, compares routes with the manifest, and resolves HTML, CSS, JavaScript and manifest media-path references. CI uploads its JSON report.
 
 Remaining:
-- Generate a route/dependency inventory for every active and historical HTML page.
-- Review shell exceptions rather than silently weakening global rules.
-- Classify any non-standard active page with a specific reason, owner and review date.
-- Ensure root-relative, nested-page and URL-encoded paths are checked.
-- Distinguish dynamic/externally hosted references from broken local paths.
+- Review the generated route/dependency artifact and classify active routes absent from the public manifest.
+- Review non-NXT pages and add only narrowly scoped exceptions with reason, owner and review date.
+- Verify unresolved local references before deciding whether they are broken, generated, dynamic or intentionally external.
+- Normalize only confirmed shell/dependency inconsistencies; retain valid legacy entry points and page-specific layout.
 
 Acceptance:
 - Every active route passes NXT shell requirements or has a narrow documented exception.
@@ -54,12 +55,12 @@ Acceptance:
 
 ## M02 — Shared content model and renderer consolidation
 
-Status: in progress; core primitives and adapters already exist.
+Status: shared image/text/link primitives have been extended; adapter migration is in progress.
 
 Current foundation:
 - data/public-works.mjs contains structured directory and work records, publication state, indexability, thumbnails and editorial descriptions.
-- js/portfolio-core.js normalizes legacy record field names and provides shared safe DOM helpers.
-- Existing renderer modules are preserved as compatibility adapters.
+- js/portfolio-core.js normalizes manifest fields and historical aliases, creates safe DOM nodes, and leaves missing routes absent instead of creating href="#".
+- projects_3.js, artPracticeGallery.js, event-records.js and collaborators.js now use the shared core. Compatibility adapters remain.
 
 Target record contract, extending the existing manifest incrementally:
 - id: stable record key.
@@ -105,7 +106,7 @@ The NXT system defines project detail, photo series, collaboration, performance 
 
 Remaining:
 - Keep docs/NXT_PAGE_SYSTEM.md, docs/PAGE_SHELL_CONTRACT.md and template tests synchronized.
-- Add tests for placeholder replacement, path-depth correctness and metadata uniqueness.
+- Template tests cover optional-pattern comment boundaries, placeholder replacement, metadata uniqueness and root/category/nested-detail path depth.
 - Keep the template copy checklist short and usable.
 - Ensure future pages are copied from NXT rather than arbitrary legacy pages.
 
@@ -116,20 +117,19 @@ Acceptance:
 
 ## M04 — Route, asset and metadata integrity
 
-Status: substantially implemented for the public manifest; broader legacy coverage remains.
+Status: manifest validation remains authoritative for publication; whole-site route/dependency coverage has been added.
 
 Existing coverage:
 - data/public-works.mjs is the source of public directory and work routes.
 - scripts/generate-sitemap.mjs validates the manifest and generates XML.
 - scripts/validate-site.mjs checks canonical URLs, metadata, indexability, robots, sitemap coverage and referenced local assets.
-- scripts/site-audit.mjs adds a broader active-HTML pass.
+- scripts/site-audit.mjs adds a broader active-HTML pass; scripts/route-dependency-inventory.mjs also scans non-manifest active routes and CSS/JS dependencies.
 
 Remaining:
-- Reconcile every active HTML route against the public manifest and breadcrumb map.
-- Validate media references in inline data records and CSS where applicable.
+- Review active routes outside the manifest and decide whether each is public, noindex archive, redirected or intentionally unpublished.
+- Resolve missing local dependencies and document generated/dynamic references instead of excluding whole directories.
 - Audit case-sensitive paths and filenames containing spaces/non-ASCII characters.
 - Keep noindex archival records discoverable internally but out of sitemap output.
-- Maintain redirects for intentionally retired routes.
 
 Acceptance:
 - Sitemap routes exactly match intended published/indexable records.
@@ -139,7 +139,7 @@ Acceptance:
 
 ## M05 — Verified artistic content inventory
 
-Status: in progress; manifest and archive inventory provide the current baseline.
+Status: cluster inventory consolidated; source-to-work and attribution verification continues. See docs/ARTISTIC_CONTENT_INVENTORY.md.
 
 Priority clusters:
 - Animation: EWP, Daly Syndrome, Get Hit Below, Bogorodskoe, The Last Day of Kasane Teto, Triple Baka, 山は覚えている and the Tetopocalypsis image cluster.
@@ -165,7 +165,7 @@ Acceptance:
 
 ## M06 — Biography, practice and documentation architecture
 
-Status: partially implemented; source reconciliation and taxonomy remain.
+Status: first source-reconciliation register created; factual confirmation and taxonomy remain. See docs/BIOGRAPHY_SOURCE_RECONCILIATION.md.
 
 Target structure:
 - About/current practice;
@@ -187,17 +187,18 @@ Acceptance:
 
 ## M07 — Regression, CI and release readiness
 
-Status: CI/browser-QA pipeline exists; it must remain green and expand with the migrations.
+Status: build and regression checks passed on the prior revision; browser blockers have been fixed in source and require fresh CI confirmation.
 
 Existing coverage:
 - Node 22 workflow on dev pushes and PRs.
 - Sitemap generation and source validation.
 - Node regression suite across the existing test files.
 - Playwright desktop/mobile browser checks with axe-core.
-- Browser evidence uploaded as a workflow artifact.
+- Browser screenshots and the whole-site route/dependency inventory are uploaded as workflow artifacts.
 
 Remaining:
-- Include the supplementary site audit in CI after its initial findings are triaged.
+- Confirm the current CI run passes the expanded tests and browser QA.
+- Review the route inventory artifact and triage remaining legacy debt.
 - Expand tests around manifest-to-page consistency, route aliases, media references and NXT copying.
 - Distinguish source-level checks, local browser fixtures and production deployment verification.
 - Keep physical-device and assistive-technology checks as explicit manual release gates.
@@ -210,10 +211,10 @@ Acceptance:
 
 ## Execution order
 
-1. Close M01 route/dependency inventory and review legacy exceptions.
+1. Review M01 route/dependency inventory and finish the legacy exception register.
 2. Continue M02 by consolidating remaining renderer adapters around portfolio-core.js.
 3. Keep M03 NXT template/tests as the only source for new page shells.
-4. Complete M04 across the active route and media surface, not only manifest routes.
+4. Use M04's whole-site inventory to resolve legacy route and asset gaps.
 5. Continue M05 by verifying archive records cluster by cluster.
 6. Complete M06 after historical content proof.
 7. Keep M07 CI and browser QA green throughout all migrations.

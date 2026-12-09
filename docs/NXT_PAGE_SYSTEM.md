@@ -69,18 +69,19 @@ Pattern hook: [data-nxt-pattern="exhibition"]
 
 ## Shared renderers and adapters
 
-- js/portfolio-core.js normalises legacy/current portfolio record fields and shared image/text DOM primitives.
+- js/portfolio-core.js normalises current manifest fields and historical aliases, and centralises safe text, image and optional-link creation.
+- A record without a verified route renders as plain text or an unlinked image. Renderers must not manufacture href="#" placeholders.
 - js/projects_3.js is the shared Bootstrap project/directory grid renderer.
 - js/projects_4.js is a backwards-compatible four-column adapter.
 - js/projects_text.js is a backwards-compatible text-caption adapter.
-- js/artPracticeGallery.js provides the existing art rows and photo-collection renderer.
+- js/artPracticeGallery.js provides the existing art rows and photo-collection renderer; both use portfolio-core.js for record normalization and DOM creation.
 - js/animaContent.js provides the established animation/video-art rows.
-- js/collaborators.js renders collaborator and role lists.
+- js/collaborators.js renders collaborator and role lists using safe text nodes and the shared container/text helpers.
 - js/event-records.js is the shared event-record DOM renderer. js/exhibitions.js and js/liveEvents.js remain backwards-compatible adapters for the archive-card and live-event-list layouts.
 - js/my-carousel.js is only for pages that genuinely need an image carousel. It must not be loaded twice or included by pages that do not call createCarousel().
 - js/videoGallery.js is for embedded video groups, not artwork-image collections.
 
-Shared renderers create their DOM from text values; they should not inject untrusted record descriptions through innerHTML. Preserve page-specific layout using the existing Bootstrap columns.
+Shared renderers create their DOM from text values; they should not inject untrusted record descriptions through innerHTML. Preserve page-specific layout using the existing Bootstrap columns. Keep legacy entry points callable while their internals move behind portfolio-core.js.
 
 ## Carousel and ntitle contract
 
