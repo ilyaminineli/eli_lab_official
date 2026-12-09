@@ -23,11 +23,16 @@
 <div id="art-content-container"></div>
 <script type="module">
 import { createArtContent } from '../../js/animaContent.js';
+import { selectPublicWorks } from '../../js/projects_3.js';
 import { PUBLIC_WORKS } from '../../data/public-works.mjs';
+
 document.addEventListener('DOMContentLoaded', () => {
-  const artworks = PUBLIC_WORKS.filter((work) => work.category === 'animation' && work.showInDirectory).map((work) => ({
-    title: work.title, url: work.route, imgSrc: work.thumbnail, imgAlt: work.alt, description: work.description,
-  }));
+  const artworks = selectPublicWorks(PUBLIC_WORKS, {
+    category: "animation",
+    directoryOnly: true,
+    indexableOnly: true,
+  });
+
   createArtContent(artworks, 'art-content-container');
 });
 </script>
