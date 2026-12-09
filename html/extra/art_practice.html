@@ -94,80 +94,23 @@
       <div id="art-practice-root"></div>
       <script type="module">
         import { renderArtPracticeSection } from "../../js/artPracticeGallery.js";
-        const artPracticeItems = [
-          {
-            link: "art_practice/photoseries/patsansky_ballet.html",
-            imgSrc: "../../images/Photoseries/Pacanbalet/pacanbalet_preview.png",
-            imgAlt: "Пацанский балет photographic series preview",
-            title: "Пацанский балет",
-          },
-          {
-            link: "art_practice/serial_experiments_lens.html",
-            imgSrc: "../../images/Serial Experiments Lens/sel preview 2.png",
-            imgAlt: "Serial Experiments Lens photographic archive preview",
-            title: "Serial Experiments Lens",
-          },
-          {
-            link: "art_practice/graphics.html",
-            imgSrc: "../../images/Artwork/Graphics/Jewish gift/jewgift_preview.png",
-            imgAlt: "Graphic series preview",
-            title: "Graphics & drawing",
-          },
-          {
-            link: "art_practice/painting.html",
-            imgSrc: "../../images/Artwork/Painting/painting_preview.png",
-            imgAlt: "Oil painting series preview",
-            title: "Painting",
-          },
-          {
-            link: "art_practice/installations/noskin.html",
-            imgSrc: "../../images/Artwork/Installations/No Skin/full.png",
-            imgAlt: "No Skin installation and object, 2022",
-            title: "No Skin — Installation",
-          },
-          {
-            link: "art_practice/mixed_tech.html",
-            imgSrc: "../../images/Artwork/Mixed Technique/mixed_technique_preview.png",
-            imgAlt: "Mixed technique and photographic collage archive preview",
-            title: "Mixed technique",
-          },
-          {
-            link: "art_practice/cgi/semi_spatial_apartment.html",
-            imgSrc: "../../images/CG/semi-spatial_apartment/semi-spatial_apartment_1.png",
-            imgAlt: "Semi-Spatial Apartment CGI study",
-            title: "Semi-Spatial Apartment",
-          },
-          {
-            link: "art_practice/cgi/essentials.html",
-            imgSrc: "../../images/CG/3D ESSENTIALS (2020-2021)/3D ESSENTIALS (2020-2021) – 1.png",
-            imgAlt: "3D Essentials CGI study series, 2020–2021",
-            title: "3D Essentials / 2020–2021",
-          },
-          {
-            link: "art_practice/photoseries/orthofuture.html",
-            imgSrc: "../../images/Photoseries/Orthofuture/orthofuture_preview.png",
-            imgAlt: "Orthofuture photographic series preview",
-            title: "Orthofuture",
-          },
-          {
-            link: "art_practice/photoseries/londonhello.html",
-            imgSrc: "../../images/Photoseries/London Hello/london_preview.png",
-            imgAlt: "London Hello photographic series preview",
-            title: "London Hello",
-          },
-          {
-            link: "art_practice/photoseries.html",
-            imgSrc: "../../images/Photoseries/photoseries_preview.png",
-            imgAlt: "Additional photographic series",
-            title: "Other photographic series",
-          },
-          {
-            link: "art_practice/single_photos.html",
-            imgSrc: "../../images/Artwork/Single Photos/single_photos_preview.png",
-            imgAlt: "Single photographic works preview",
-            title: "Single photographs",
-          },
-        ];
+        import { PUBLIC_WORKS } from "../../data/public-works.mjs";
+
+        const artPracticeItems = PUBLIC_WORKS
+          .filter((work) =>
+            work.public === true &&
+            work.publicationStatus === "published" &&
+            work.indexable === true &&
+            ["cgi", "drawing", "painting", "mixed-media", "installation", "photography"].includes(work.category)
+          )
+          .map((work) => ({
+            route: work.route,
+            thumbnail: work.thumbnail,
+            alt: work.alt,
+            title: work.title,
+            description: work.description,
+          }));
+
         renderArtPracticeSection("art-practice-root", artPracticeItems);
       </script>
 
