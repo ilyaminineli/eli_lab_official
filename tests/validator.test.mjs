@@ -25,6 +25,11 @@ function page(route, indexable) {
 test("validator accepts a complete fixture and rejects missing page metadata", async () => {
   const fixture = await mkdtemp(join(tmpdir(), "elilab-phase2-"));
   try {
+    // The generated fixture pages link to the shared stylesheet. Supply that
+    // local dependency so reference validation tests page links, not fixture
+    // omissions.
+    await mkdir(join(fixture, "css"), { recursive: true });
+    await writeFile(join(fixture, "css/modern-business.css"), "/* fixture stylesheet */");
     const nonindexable = PUBLIC_WORKS.filter((work) => work.public && work.publicationStatus === "published" && !work.indexable);
     for (const route of [...getSitemapRoutes(), ...nonindexable.map((work) => work.route)]) {
       const record = nonindexable.find((work) => work.route === route);
