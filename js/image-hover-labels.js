@@ -392,6 +392,7 @@ export function buildImageHoverLabel(item, doc) {
   canvas.appendChild(stamp);
   label.appendChild(canvas);
 
+  return label;
 }
 
 function readText(root, selectors) {
