@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   IMAGE_LABEL_SCALE_PRESETS,
+  IMAGE_LABEL_SIZE_PRESETS,
+  resolveImageLabelSizePreset,
   calculateImageLabelScale,
   calculateBilingualTitleFitScale,
   getImageReplacementType,
@@ -47,6 +49,19 @@ test("uses one fixed uniform scale for the five authored mockups", () => {
   }
   assert.equal(calculateImageLabelScale(370, 245), 0.5);
   assert.equal(calculateImageLabelScale(0, 0), 1);
+});
+
+test("resolves every preview to one of the five fixed artboard dimensions", () => {
+  assert.deepEqual(Object.keys(IMAGE_LABEL_SIZE_PRESETS), [
+    "600x300", "700x450", "750x450", "750x500", "900x300",
+  ]);
+  assert.equal(resolveImageLabelSizePreset(1500, 1000), "750x500");
+  assert.equal(resolveImageLabelSizePreset(900, 300), "900x300");
+  assert.equal(resolveImageLabelSizePreset(600, 300), "600x300");
+  assert.equal(resolveImageLabelSizePreset(750, 450), "750x450");
+  assert.equal(resolveImageLabelSizePreset(700, 450), "700x450");
+  assert.equal(resolveImageLabelSizePreset(0, 0), "750x500");
+  assert.equal(resolveImageLabelSizePreset(900, 300, "700x450"), "700x450");
 });
 
 test("enhances preview groups but leaves ordinary single images untouched", () => {
@@ -158,7 +173,11 @@ test("one outer transform scales typography, frame and badge together", async ()
   assert.doesNotMatch(css, /transform:\s*scaleX\(/);
   assert.doesNotMatch(css, /--eli-hover-scale-x|--eli-hover-scale-y|--eli-hover-type-scale|--eli-line-scale-x/);
   assert.match(css, /\.eli-hover-label\s*\{[\s\S]*?opacity:\s*1;[\s\S]*?visibility:\s*visible;/);
-  assert.match(css, /\.eli-hover-frame\s*>\s*img\s*\{[\s\S]*?opacity:\s*0\s*!important;[\s\S]*?visibility:\s*hidden\s*!important;/);
+  assert.match(css, /\.eli-hover-frame\s*\{[\s\S]*?width:\s*min\(var\(--eli-preview-width, 750px\), 100%\);[\s\S]*?aspect-ratio:\s*var\(--eli-preview-aspect, 750 \/ 500\);/);
+  assert.match(css, /\.eli-hover-link\s*\{[\s\S]*?display:\s*block;[\s\S]*?width:\s*100%;/);
+  assert.match(css, /\.eli-hover-label__title-ja\s*\{[\s\S]*?width:\s*max-content;[\s\S]*?overflow:\s*visible;/);
+  assert.match(css, /\.eli-hover-label__subtitle-en\s*\{[\s\S]*?width:\s*max-content;[\s\S]*?overflow:\s*visible;/);
+  assert.match(css, /\.eli-hover-frame\s*>\s*img\s*\{[\s\S]*?position:\s*absolute;[\s\S]*?object-fit:\s*contain;[\s\S]*?opacity:\s*0\s*!important;[\s\S]*?visibility:\s*hidden\s*!important;/);
 });
 
 test("the enhancer does not globally target ordinary img-responsive elements", async () => {

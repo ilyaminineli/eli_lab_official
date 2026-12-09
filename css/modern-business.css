@@ -446,32 +446,40 @@ header.carousel .ntitle {
    The poster and site surface share the same paper tone. The entire Figma
    canvas uses one responsive scale; both title languages share one fit factor. */
 .eli-hover-link {
-  display: inline-block;
+  display: block;
+  width: 100%;
   max-width: 100%;
   vertical-align: top;
 }
 
 .eli-hover-frame {
   position: relative;
-  display: inline-block;
+  display: block;
+  width: min(var(--eli-preview-width, 750px), 100%);
   max-width: 100%;
+  aspect-ratio: var(--eli-preview-aspect, 750 / 500);
+  margin-left: auto;
+  margin-right: auto;
   vertical-align: top;
   line-height: 0;
   isolation: isolate;
 }
 
 .eli-hover-frame > img {
+  position: absolute;
+  inset: 0;
   display: block;
+  width: 100% !important;
+  height: 100% !important;
   max-width: 100%;
-  height: auto;
+  object-fit: contain;
   opacity: 0 !important;
   visibility: hidden !important;
 }
 
 .carousel-inner > .item > .eli-hover-frame,
 .carousel-inner > .item > a > .eli-hover-frame {
-  display: table;
-  max-width: 100%;
+  display: block;
   margin-left: auto;
   margin-right: auto;
 }
@@ -547,21 +555,22 @@ header.carousel .ntitle {
 .eli-hover-label__title-ja,
 .eli-hover-label__subtitle-en {
   position: absolute;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
   box-sizing: border-box;
-  overflow: hidden;
+  overflow: visible;
   text-align: center;
   white-space: nowrap;
   text-overflow: clip;
 }
 
 .eli-hover-label__title-ja {
-  left: -1.24px;
+  left: 50%;
   top: 0;
-  width: 372px;
+  width: max-content;
+  max-width: none;
   height: 136px;
+  overflow: visible;
+  transform: translateX(-50%);
   color: #252525;
   font-family: "Meiryo UI", "Yu Gothic UI", "Yu Gothic", "Noto Sans JP", sans-serif;
   font-style: normal;
@@ -572,10 +581,13 @@ header.carousel .ntitle {
 }
 
 .eli-hover-label__subtitle-en {
-  left: 0.21px;
+  left: 50%;
   top: 154px;
-  width: 372px;
+  width: max-content;
+  max-width: none;
   height: 82px;
+  overflow: visible;
+  transform: translateX(-50%);
   color: #252525;
   font-family: "MS UI Gothic", "Meiryo UI", "Yu Gothic UI", "Yu Gothic", sans-serif;
   font-style: normal;
@@ -587,7 +599,6 @@ header.carousel .ntitle {
 
 .eli-hover-label__line-text {
   display: inline-block;
-  flex: 0 0 auto;
   width: max-content;
   max-width: none;
   white-space: nowrap;

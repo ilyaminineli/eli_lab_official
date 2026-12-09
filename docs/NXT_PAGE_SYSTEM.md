@@ -88,15 +88,15 @@ Shared renderers create their DOM from text values; they should not inject untru
 The Figma composition replaces preview imagery only. Ordinary standalone `img-responsive` content images are intentionally not enhanced.
 
 - Supported preview contexts: `.img-portfolio` project cards, explicitly grouped renderer rows, multi-slide Bootstrap carousels, multi-item `.eli-image-archive` galleries, multi-figure `.photo-collection-grid` galleries, multi-thumbnail rows, and explicit `data-eli-image-replacement` targets.
-- A one-slide carousel, a one-image archive/collection, and ordinary standalone content images remain unchanged. The enhancer does not select every `img-responsive` element.
-- The complete Figma canvas is 740×490. One responsive scale is applied to the full canvas, so the poster, keyline, title group, signature seal and date share one geometric scale.
-- The Japanese and English title lines use one shared content-fit factor, calculated from the wider line. This preserves their relative typography and keeps both centered; neither language receives an independent fit scale.
-- The title uses larger 132px Japanese and 78px English reference sizes. The poster keyline is 3px and the date seal border is 4px.
-- The poster paper is `#fbfffe`, sampled from the site's page background; the surrounding frame, stamp and interior use the same tone rather than a separate white rectangle.
-- Semantic field translations are curated: Animation / Video Art → 映像・アニメーション; Artwork / Physical Practice → アートワーク・身体表現; Sound / Music → 音声・音楽; CGI / 3D → CGI・3D; Collaborations → 共同制作; Games → ゲーム; Interactive Projects → 対話型企画; Performance → 性能.
-- The badge remains 82×123 in design coordinates and inherits the same canvas scale. Its Japanese-era date is still generated at runtime.
-- Preview cards no longer output a duplicate title `h3`; the bilingual title is part of the generated card. Descriptions, years, alt text, links, and full archive metadata remain.
-- Carousel source images stay inside their original Bootstrap `.item` nodes for loading, intrinsic sizing and slide ownership. The replacement is always visible, and carousel controls and slide count remain intact.
+- A one-slide carousel, a one-image archive/collection, and ordinary standalone content images remain unchanged.
+- Preview wrappers resolve to one of five authored dimensions only: 600×300, 700×450, 750×450, 750×500, or 900×300. The chosen preset defines the wrapper aspect ratio and maximum design width; the wrapper then fills its available card column and scales responsively.
+- Manifest-driven `.img-portfolio` directory cards use the shared 750×500 (3:2) preview slot, so cards with small or narrow source assets still occupy the same image area.
+- Other grouped images select the nearest of the five aspect presets from their intrinsic dimensions; an explicit `data-eli-preview-size` overrides that choice.
+- One responsive canvas scale applies to the complete 740×490 Figma composition, including the keyline, title, seal and date. The five size presets constrain layout/aspect; they do not create separate type or badge scales.
+- Japanese and English title lines use one shared content-fit factor calculated from the wider line. Their text boxes are max-content and overflow visibly until the shared fit is applied; they cannot clip individual characters at their fixed line boxes.
+- The 132px Japanese title and 78px English subtitle, 3px keyline, 4px seal border and `#fbfffe` paper remain.
+- Preview cards do not output duplicate title `h3` elements. Descriptions, years, alt text, links, and full archive metadata remain.
+- Carousel source images stay mounted inside their original Bootstrap `.item` nodes for loading, alt text and slide ownership. Previous/next controls and slide count remain intact.
 - Typography remains MS UI Gothic for English label text, Meiryo UI for Japanese title/signature, and Noto Sans JP for the date.
 
 

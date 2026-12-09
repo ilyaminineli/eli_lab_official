@@ -455,6 +455,7 @@ async function main() {
       return {
         slideCount: items.length,
         activeIndex,
+        previewSize: frame?.dataset.eliPreviewSize || "",
         imageVisibility: image ? getComputedStyle(image).visibility : "",
         imageOpacity: image ? getComputedStyle(image).opacity : "",
         labelVisibility: label ? getComputedStyle(label).visibility : "",
@@ -495,6 +496,7 @@ async function main() {
     });
     const carouselPassed =
       carouselBefore.slideCount === 4 &&
+      ["600x300", "700x450", "750x450", "750x500", "900x300"].includes(carouselBefore.previewSize) &&
       carouselBefore.activeIndex === 0 &&
       carouselBefore.imageVisibility === "hidden" &&
       carouselBefore.imageOpacity === "0" &&
@@ -520,6 +522,55 @@ async function main() {
       passed: carouselPassed,
       before: carouselBefore,
       after: carouselAfter,
+    });
+
+    await hoverPage.goto(localOrigin + "/html/projects/all.html", {
+      waitUntil: "domcontentloaded",
+    });
+    await hoverPage.waitForFunction(
+      () => document.querySelectorAll(".portfolio-grid .img-portfolio .eli-hover-label").length === 8,
+      null,
+      { timeout: 10000 },
+    );
+    const fieldCards = await hoverPage.evaluate(() => {
+      const cards = [...document.querySelectorAll(".portfolio-grid .img-portfolio")];
+      const frames = cards.map((card) => card.querySelector(".eli-hover-frame"));
+      const widths = frames.map((frame) => frame.getBoundingClientRect().width);
+      const aspectRatios = frames.map((frame) => {
+        const rect = frame.getBoundingClientRect();
+        return rect.width / rect.height;
+      });
+      const presetKeys = frames.map((frame) => frame.dataset.eliPreviewSize);
+      const noTextClipping = frames.every((frame) => {
+        const bilingual = frame.querySelector(".eli-hover-label__bilingual-title");
+        if (!bilingual) return false;
+        const parent = bilingual.getBoundingClientRect();
+        return [...bilingual.querySelectorAll(".eli-hover-label__line-text")].every((line) => {
+          const rect = line.getBoundingClientRect();
+          return rect.left >= parent.left - 1 && rect.right <= parent.right + 1;
+        });
+      });
+      return {
+        count: cards.length,
+        widths,
+        aspectRatios,
+        presetKeys,
+        noTextClipping,
+        frameHeights: frames.map((frame) => frame.getBoundingClientRect().height),
+      };
+    });
+    const minWidth = Math.min(...fieldCards.widths);
+    const maxWidth = Math.max(...fieldCards.widths);
+    const fieldCardsPassed =
+      fieldCards.count === 8 &&
+      maxWidth - minWidth < 2 &&
+      fieldCards.presetKeys.every((key) => key === "750x500") &&
+      fieldCards.aspectRatios.every((ratio) => Math.abs(ratio - 1.5) < 0.01) &&
+      fieldCards.noTextClipping;
+    report.interactions.push({
+      name: "browse-by-field-uses-one-fixed-preview-size-and-no-title-clipping",
+      passed: fieldCardsPassed,
+      metrics: fieldCards,
     });
 
     await hoverPage.goto(localOrigin + "/html/extra/art_practice/cgi.html", {

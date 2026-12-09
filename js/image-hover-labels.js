@@ -76,8 +76,8 @@ const JAPANESE_TITLES_BY_NAME = Object.freeze({
   "interactive systems": "対話型企画",
   performance: "性能",
   performances: "性能",
+  games: "ゲーム",
 });
-
 const KATAKANA_WORDS = Object.freeze({
   animation: 'アニメーション',
   artwork: 'アートワーク',
@@ -173,6 +173,32 @@ export const IMAGE_LABEL_SCALE_PRESETS = Object.freeze({
   "750x500": 1.0135135135135136,
   "900x300": 0.6122448979591837,
 });
+
+export const IMAGE_LABEL_SIZE_PRESETS = Object.freeze({
+  "600x300": Object.freeze({ width: 600, height: 300, aspectRatio: 2 }),
+  "700x450": Object.freeze({ width: 700, height: 450, aspectRatio: 700 / 450 }),
+  "750x450": Object.freeze({ width: 750, height: 450, aspectRatio: 750 / 450 }),
+  "750x500": Object.freeze({ width: 750, height: 500, aspectRatio: 1.5 }),
+  "900x300": Object.freeze({ width: 900, height: 300, aspectRatio: 3 }),
+});
+
+export function resolveImageLabelSizePreset(width, height, preferredSize = "") {
+  const preferred = String(preferredSize || "");
+  if (Object.prototype.hasOwnProperty.call(IMAGE_LABEL_SIZE_PRESETS, preferred)) {
+    return preferred;
+  }
+
+  const renderedWidth = Number(width);
+  const renderedHeight = Number(height);
+  if (!Number.isFinite(renderedWidth) || !Number.isFinite(renderedHeight) ||
+      renderedWidth <= 0 || renderedHeight <= 0) return "750x500";
+
+  const ratio = renderedWidth / renderedHeight;
+  return Object.entries(IMAGE_LABEL_SIZE_PRESETS).reduce((closest, [key, preset]) => {
+    const distance = Math.abs(Math.log(ratio / preset.aspectRatio));
+    return distance < closest.distance ? { key, distance } : closest;
+  }, { key: "750x500", distance: Infinity }).key;
+}
 
 export function getImageReplacementType(image) {
   if (!image || typeof image.closest !== "function") return "";
@@ -602,7 +628,7 @@ function fitBilingualTitle(label) {
   bilingualTitle.style.setProperty("--eli-title-fit-scale", String(fitScale));
 }
 
-function observeFrame(frame, label, image) {
+function observeFrame(frame, label, image, updatePreset) {
   const measure = (width, height) => {
     const rect = frame.getBoundingClientRect();
     const renderedWidth = Number(width) || rect.width;
@@ -629,7 +655,12 @@ function observeFrame(frame, label, image) {
   }
 
   image.addEventListener && image.addEventListener(
-    "load", () => measure(0, 0), { once: true },
+    "load",
+    () => {
+      if (typeof updatePreset === "function") updatePreset();
+      measure(0, 0);
+    },
+    { once: true },
   );
   if (globalThis.document && globalThis.document.fonts && globalThis.document.fonts.ready) {
     globalThis.document.fonts.ready.then(() => measure(0, 0));
@@ -637,9 +668,10 @@ function observeFrame(frame, label, image) {
 }
 
 function enhanceImage(image) {
+  const replacementType = getImageReplacementType(image);
   if (
     !image ||
-    !getImageReplacementType(image) ||
+    !replacementType ||
     image.closest(".eli-hover-frame") ||
     !image.parentNode
   ) return false;
@@ -654,9 +686,27 @@ function enhanceImage(image) {
   parent.insertBefore(frame, image);
   frame.appendChild(image);
 
+  const explicitSize = image.dataset && image.dataset.eliPreviewSize;
+  const updatePreset = () => {
+    const defaultSize = replacementType === "portfolio-preview" ? "750x500" : "";
+    const sizeKey = resolveImageLabelSizePreset(
+      image.naturalWidth || image.width,
+      image.naturalHeight || image.height,
+      explicitSize || defaultSize,
+    );
+    const preset = IMAGE_LABEL_SIZE_PRESETS[sizeKey];
+    frame.dataset.eliPreviewSize = sizeKey;
+    frame.style.setProperty("--eli-preview-width", preset.width + "px");
+    frame.style.setProperty(
+      "--eli-preview-aspect",
+      preset.width + " / " + preset.height,
+    );
+  };
+  updatePreset();
+
   const label = buildImageHoverLabel(imageLabelData(image), document);
   if (label) frame.appendChild(label);
-  observeFrame(frame, label, image);
+  observeFrame(frame, label, image, updatePreset);
   return true;
 }
 
