@@ -34,13 +34,11 @@ export const PUBLIC_DIRECTORY_ROUTES = [
   ["/html/extra/art_practice/mixed_tech.html", "Mixed Technique"],
   ["/html/extra/art_practice/painting.html", "Painting"],
   ["/html/extra/art_practice/photoseries.html", "Photoseries"],
-  ["/html/extra/art_practice/serial_experiments_lens.html", "Serial Experiments Lens"],
   ["/html/extra/art_practice/single_photos.html", "Single Photos"],
   ["/html/extra/art_practice/photoseries/autoportrait.html", "Autoportrait"],
-  ["/html/extra/art_practice/photoseries/portraits.html", "Portraits"],
-  ["/html/extra/art_practice/photoseries/unreal.html", "Unreal"],
   ["/html/extra/art_practice/cgi/essentials.html", "3D Essentials"],
   ["/html/extra/art_practice/cgi/semi_spatial_apartment.html", "Semi-Spatial Apartment"],
+
 
 ].map(([route, title]) => ({ route, title, language: "en" }));
 
