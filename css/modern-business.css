@@ -391,3 +391,29 @@ header.carousel .ntitle {
     bottom: 10%;
   }
 }
+
+
+/* Shared grid contract for manifest-driven portfolio cards. */
+.portfolio-grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.portfolio-grid > [class*="col-"] {
+  display: flex;
+  flex-direction: column;
+  float: none;
+  min-width: 0;
+}
+
+.portfolio-grid .project-caption {
+  margin-top: 10px;
+}
+
+.portfolio-grid .project-caption h3 {
+  margin-top: 0;
+}
+
+.portfolio-grid .project-description {
+  margin-bottom: 0.65em;
+}
