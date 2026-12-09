@@ -26,14 +26,29 @@ function decodePath(value) {
   catch { return value; }
 }
 
-function localFile(value, baseDirectory, root) {
+function localFile(value, root, sourceFile = null, siteOrigin = SITE_ORIGIN) {
   if (!value || /^(?:[a-z][a-z\d+.-]*:|\/\/|data:|blob:|#)/i.test(value)) {
     return { local: false, exists: true, file: null, kind: "external-or-empty" };
   }
-  const pathname = decodePath(String(value).split(/[?#]/, 1)[0]);
-  const candidate = pathname.startsWith("/")
-    ? path.resolve(root, "." + pathname)
-    : path.resolve(baseDirectory, pathname);
+
+  // Resolve like a browser URL. Excess ".." path segments clamp at the origin
+  // root; resolving them with path.resolve() against the local directory would
+  // incorrectly report valid root-relative site assets as outside the repo.
+  const sourcePath = sourceFile
+    ? "/" + path.relative(root, sourceFile).split(path.sep).join("/")
+    : "/";
+  let targetUrl;
+  try {
+    targetUrl = new URL(value, new URL(sourcePath, siteOrigin + "/"));
+  } catch {
+    return { local: true, exists: false, file: null, kind: "invalid-url" };
+  }
+  if (targetUrl.origin !== new URL(siteOrigin).origin) {
+    return { local: false, exists: true, file: null, kind: "external" };
+  }
+
+  const pathname = decodePath(targetUrl.pathname);
+  const candidate = path.resolve(root, "." + pathname);
   if (candidate !== root && !candidate.startsWith(root + path.sep)) {
     return { local: true, exists: false, file: null, kind: "outside-root" };
   }
@@ -41,7 +56,7 @@ function localFile(value, baseDirectory, root) {
     local: true,
     exists: fs.existsSync(candidate) && fs.statSync(candidate).isFile(),
     file: candidate,
-    kind: pathname.startsWith("/") ? "root-relative" : "page-relative",
+    kind: String(value).startsWith("/") ? "root-relative" : "page-relative",
   };
 }
 
@@ -66,12 +81,12 @@ function routeFile(route, root) {
   return candidate;
 }
 
-function thumbnailReport(work, root) {
+function thumbnailReport(work, root, siteOrigin) {
   const fields = ["thumbnail", "featuredThumbnail"];
   return fields.flatMap((field) => {
     const value = work[field];
     if (!value) return [];
-    const resolved = localFile(value, root, root);
+    const resolved = localFile(value, root, null, siteOrigin);
     const isGeneric = /(?:^|\/)workinprogress(?:[ ._-]|$)/i.test(String(value));
     return [{
       field,
@@ -102,7 +117,7 @@ export function buildArtisticContentAudit(options = {}) {
       const title = active.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1] || "";
       const imageElements = [...active.matchAll(/<img\b[^>]*>/gi)].map((match) => {
         const attrs = attributes(match[0]);
-        const resolved = localFile(attrs.src, path.dirname(file), root);
+        const resolved = localFile(attrs.src, root, file, origin);
         return {
           src: attrs.src || "",
           alt: attrs.alt || "",
@@ -122,7 +137,7 @@ export function buildArtisticContentAudit(options = {}) {
       };
     }
 
-    const thumbnails = thumbnailReport(work, root);
+    const thumbnails = thumbnailReport(work, root, origin);
     for (const thumbnail of thumbnails) {
       if (!thumbnail.local || !thumbnail.file) continue;
       if (!thumbnailOwners.has(thumbnail.file)) thumbnailOwners.set(thumbnail.file, new Set());

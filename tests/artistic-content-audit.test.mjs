@@ -61,3 +61,32 @@ test("artistic audit reports absent pages, thumbnails and local page images", as
     await rm(root, { recursive: true, force: true });
   }
 });
+
+
+test("artistic audit resolves browser-style root-clamped paths from deeply nested pages", async () => {
+  const root = await mkdtemp(path.join(os.tmpdir(), "eli-art-audit-nested-"));
+  const put = async (name, content = "") => {
+    const file = path.join(root, name);
+    await mkdir(path.dirname(file), { recursive: true });
+    await writeFile(file, content, "utf8");
+  };
+  try {
+    await put("images/root-preview.png", "preview");
+    await put("html/extra/art_practice/nested/painting.html", '<html><body><img src="../../../../images/root-preview.png" alt="Root asset"></body></html>');
+    const report = buildArtisticContentAudit({
+      root,
+      works: [{
+        id: "nested-work",
+        title: "Nested work",
+        route: "/html/extra/art_practice/nested/painting.html",
+        thumbnail: "/images/root-preview.png",
+      }],
+    });
+    assert.equal(report.summary.pagesPresent, 1);
+    assert.equal(report.summary.missingThumbnails, 0);
+    assert.equal(report.summary.brokenPageImages, 0);
+    assert.equal(report.records[0].page.images[0].file, "images/root-preview.png");
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
