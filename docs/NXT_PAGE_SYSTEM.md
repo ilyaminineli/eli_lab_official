@@ -95,6 +95,8 @@ The shared hover component replaces the thumbnail visually while active; it is n
 - The five calibration canvases are 600×300, 700×450, 750×450, 750×500 and 900×300. The 700×450 canvas is the 1× reference.
 - The vertical stamp includes the エリ signature and a live Japanese-era date in `Asia/Tokyo` (JST). This date is a label-generation timestamp, not the artwork's creation date.
 - Preserve Bootstrap image geometry, existing image links and alt text, and support pointer hover, keyboard focus, touch activation and reduced-motion preferences.
+- Use MS UI Gothic for the four label text positions and Meiryo UI for Japanese title names and Japanese stamp lettering. Keep system fonts local (do not redistribute Windows font files); use Yu Gothic UI / Yu Gothic / Noto Sans JP fallbacks on other platforms. Center each title line horizontally and vertically inside its PSD-defined text box.
+- The stamp signature uses the established エリラボ alias.
 
 
 ## Carousel and ntitle contract

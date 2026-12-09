@@ -6,7 +6,7 @@ const JAPANESE_TITLES_BY_ID = Object.freeze({
   'last-day-kasane-teto': '重音テトの最後の日',
   'triple-baka': 'トリプルバカ',
   'yama-ha-oboeteiru': '山は覚えている',
-  'eli-audio': 'eli_lab',
+  'eli-audio': 'エリラボ',
   geztalt: 'ゲツタルト',
   'shiawase-ga-kowai': 'しあわせがこわい',
   'someones-voice': 'だれかの声',
@@ -63,6 +63,64 @@ const JAPANESE_TITLES_BY_NAME = Object.freeze({
   'meatpacking biennale': 'ミートパッキング・ビエンナーレ',
 });
 
+const KATAKANA_WORDS = Object.freeze({
+  animation: 'アニメーション',
+  artwork: 'アートワーク',
+  archive: 'アーカイブ',
+  apartment: 'アパートメント',
+  below: 'ビロウ',
+  bar: 'バー',
+  biennale: 'ビエンナーレ',
+  collaboration: 'コラボレーション',
+  concert: 'コンサート',
+  day: 'デイ',
+  design: 'デザイン',
+  desolation: 'デソレーション',
+  drawing: 'ドローイング',
+  essentials: 'エッセンシャルズ',
+  experimental: 'エクスペリメンタル',
+  experiments: 'エクスペリメンツ',
+  future: 'フューチャー',
+  game: 'ゲーム',
+  games: 'ゲーム',
+  geztalt: 'ゲツタルト',
+  hello: 'ハロー',
+  hit: 'ヒット',
+  interactive: 'インタラクティブ',
+  installation: 'インスタレーション',
+  installations: 'インスタレーション',
+  lens: 'レンズ',
+  london: 'ロンドン',
+  mafia: 'マフィア',
+  meatpacking: 'ミートパッキング',
+  metaliminal: 'メタリミナル',
+  mixed: 'ミックスド',
+  music: 'ミュージック',
+  night: 'ナイト',
+  no: 'ノー',
+  orthofuture: 'オルソフューチャー',
+  outsider: 'アウトサイダー',
+  painting: 'ペインティング',
+  part: 'パート',
+  performance: 'パフォーマンス',
+  photo: 'フォト',
+  photographs: 'フォトグラフズ',
+  project: 'プロジェクト',
+  portraits: 'ポートレート',
+  recycling: 'リサイクリング',
+  semi: 'セミ',
+  syndrome: 'シンドローム',
+  serial: 'シリアル',
+  single: 'シングル',
+  skin: 'スキン',
+  sleepdom: 'スリープダム',
+  spatial: 'スペーシャル',
+  studies: 'スタディーズ',
+  study: 'スタディ',
+  technique: 'テクニック',
+  unreal: 'アンリアル',
+  video: 'ビデオ',
+});
 const CATEGORY_TITLES_JA = Object.freeze({
   animation: 'アニメーション作品',
   audio: '音楽作品',
@@ -177,7 +235,21 @@ export function resolveJapaneseTitle(item) {
   if (study) return '習作 ' + study[1].padStart(2, '0');
   if (/work\s+in\s+progress/i.test(title)) return '制作中';
 
-  return japaneseFallback(record);
+  return title.replace(/[A-Za-z]+/g, (word) => {
+    const key = word.toLowerCase();
+    if (KATAKANA_WORDS[key]) return KATAKANA_WORDS[key];
+    // Preserve an unlisted proper name as katakana letter names rather than
+    // replacing it with an unrelated archive/category label.
+    const letterNames = {
+      a: 'エー', b: 'ビー', c: 'シー', d: 'ディー', e: 'イー',
+      f: 'エフ', g: 'ジー', h: 'エイチ', i: 'アイ', j: 'ジェイ',
+      k: 'ケイ', l: 'エル', m: 'エム', n: 'エヌ', o: 'オー',
+      p: 'ピー', q: 'キュー', r: 'アール', s: 'エス', t: 'ティー',
+      u: 'ユー', v: 'ブイ', w: 'ダブリュー', x: 'エックス',
+      y: 'ワイ', z: 'ゼット',
+    };
+    return [...key].map((letter) => letterNames[letter] || letter).join('');
+  });
 }
 
 function makeTextNode(doc, tagName, className, value, language) {
@@ -234,7 +306,7 @@ export function buildImageHoverLabel(item, doc) {
   stamp.className = 'eli-hover-label__stamp';
 
   const signature = makeTextNode(
-    documentRef, 'span', 'eli-hover-label__signature', 'エリ', 'ja',
+    documentRef, 'span', 'eli-hover-label__signature', 'エリラボ', 'ja',
   );
   stamp.appendChild(signature);
 

@@ -72,7 +72,7 @@ test('repeats one bilingual work title in the four PSD-defined positions', () =>
   assert.equal(label.children.length, 5);
   const stamp = label.children[4];
   assert.equal(stamp.className, 'eli-hover-label__stamp');
-  assert.equal(stamp.children[0].textContent, 'エリ');
+  assert.equal(stamp.children[0].textContent, 'エリラボ');
   assert.equal(stamp.children[1].textContent, '令和08年12月09日');
   assert.equal(stamp.children[1].attributes.datetime, '2026-12-09');
 });
@@ -87,4 +87,18 @@ test('uses each image record wording instead of the example title', () => {
   assert.equal(label.children[1].textContent, 'Semi-Spatial Apartment');
   assert.equal(label.children[2].textContent, '半空間アパート');
   assert.equal(label.children[3].textContent, 'Semi-Spatial Apartment');
+});
+
+test('uses the established エリラボ alias and katakana for unlisted English names', () => {
+  const aliasLabel = buildImageHoverLabel({
+    id: 'eli-audio',
+    title: 'eli_lab (Ilya Minin)',
+    date: new Date('2026-12-09T03:00:00.000Z'),
+  }, fakeDocument);
+  assert.equal(aliasLabel.children[4].children[0].textContent, 'エリラボ');
+
+  assert.equal(
+    resolveJapaneseTitle({ title: 'Unlisted' }),
+    'ユーエヌエルアイエスティーイーディー',
+  );
 });

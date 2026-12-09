@@ -519,9 +519,20 @@ header.carousel .ntitle {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: clip;
-  font-family: "Inter", "Bahnshift", sans-serif;
+  font-family: "MS UI Gothic", "Meiryo UI", "Yu Gothic UI", "Yu Gothic", "Noto Sans JP", sans-serif;
   font-style: normal;
   font-weight: 700;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.eli-hover-label__title-ja-small,
+.eli-hover-label__title-ja-main,
+.eli-hover-label__signature,
+.eli-hover-label__date {
+  font-family: "Meiryo UI", "MS UI Gothic", "Yu Gothic UI", "Yu Gothic", "Noto Sans JP", sans-serif;
 }
 
 .eli-hover-label__title-ja-small {
@@ -596,7 +607,7 @@ header.carousel .ntitle {
   writing-mode: vertical-rl;
   text-orientation: mixed;
   font-family: "Bahnshift", serif;
-  font-size: calc(47px * var(--eli-hover-scale, 1));
+  font-size: calc(32px * var(--eli-hover-scale, 1));
   font-weight: 500;
   line-height: 0.98;
   white-space: nowrap;
