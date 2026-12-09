@@ -59,3 +59,17 @@ test("the NXT canonical template is tracked and remains the source of page shell
   assert.match(template, /id="main-content"/);
   assert.match(docs, /templates\/NXT_PAGE_TEMPLATE\.html is the canonical source/);
 });
+
+
+test("Geztålt event records sit outside the hero grid and use valid event routes", () => {
+  const html = read("html/projects/audio/geztalt.html").replace(/<!--[\\s\\S]*?-->/g, "");
+  const main = html.match(/<main\\b[^>]*>([\\s\\S]*?)<\\/main>/i)?.[1] || "";
+  assert.ok(main, "Geztålt page should retain its main content landmark");
+  const containerElements = [...main.matchAll(/<([a-z][\\w:-]*)\\b[^>]*class=["'][^"']*\\bcontainer\\b[^"']*["'][^>]*>/gi)];
+  assert.equal(containerElements.length, 0, "do not add a second fixed-width Bootstrap container inside the main container");
+  assert.match(main, /<div class="row">[\\s\\S]*?<\\/div>\\s*<hr\\s*\\/>\\s*<section class="eli-related-events">/);
+  assert.equal([...main.matchAll(/<section class="eli-related-events">/g)].length, 1);
+  assert.doesNotMatch(main, /\\.\\.\\/\\.\\.\\/extra\\/live_events\\/\\.\\.\\/\\.\\.\\/extra/);
+  assert.match(main, /href="geztalt\\/gez_interview\\.html">Say 中刄长下/);
+  assert.ok((main.match(/href="\\.\\.\\/\\.\\.\\/extra\\/live_events\\/la1\\.html"/g) || []).length >= 4);
+});
