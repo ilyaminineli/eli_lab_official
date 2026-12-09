@@ -103,10 +103,12 @@ export function selectPublicWorks(manifest, options = {}) {
   const works = Array.isArray(manifest) ? manifest : [];
   return works.filter((work) => {
     if (options.category && work.category !== options.category) return false;
+    if (options.categories && !options.categories.includes(work.category)) return false;
     if (options.indexableOnly && work.indexable !== true) return false;
     if (options.directoryOnly && work.showInDirectory !== true) return false;
     if (options.featuredOnly && work.featured !== true) return false;
     if (work.public === false || work.publicationStatus !== "published") return false;
-    return Boolean(work.route && (work.thumbnail || work.featuredThumbnail));
+    if (work.route && !work.thumbnail && !work.featuredThumbnail) return false;
+    return Boolean(work.route);
   });
 }
