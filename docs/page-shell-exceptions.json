@@ -1,4 +1,12 @@
 {
-  "description": "Explicit legacy page-shell exceptions. Add only narrowly scoped, reviewed entries.",
-  "exceptions": []
+  "description": "Explicit, reviewed page-shell exceptions. Keep each exception narrow and periodically review it.",
+  "exceptions": [
+    {
+      "path": "index.html",
+      "rule": "main#main-content.container[data-nxt-shell=\"v1\"]",
+      "reason": "The homepage retains its distinct hero-carousel composition and is not an NXT content-detail page. It remains covered by shared navigation, landmark, route, dependency and browser QA checks.",
+      "owner": "site maintainer",
+      "reviewAfter": "2027-06-09"
+    }
+  ]
 }

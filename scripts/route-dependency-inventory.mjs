@@ -1,15 +1,16 @@
 #!/usr/bin/env node
 /**
  * Whole-site route/dependency inventory.
- * Read-only report across active, historical and template HTML, plus CSS/JS.
- * Use --strict only after the initial legacy baseline has been reviewed.
+ * Scans active HTML routes, classifies historical pages and NXT templates,
+ * and follows only CSS/JavaScript dependencies reachable from active pages.
+ * This is read-only and never rewrites project files.
  */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const DEFAULT_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const DEFAULT_ORIGIN = "https://elilab.vercel.app";
+const DEFAULT_ORIGIN = process.env.SITE_ORIGIN || "https://elilab.vercel.app";
 const IGNORE = new Set([".git", "node_modules", ".vercel", "artifacts", "dist"]);
 const rel = (file, root = DEFAULT_ROOT) => path.relative(root, file).split(path.sep).join("/");
 
@@ -36,18 +37,32 @@ function routeForFile(file, root) {
   return relative === "index.html" ? "/" : "/" + relative;
 }
 
-function findExistingPath(candidate) {
+function findExistingPath(candidate, kind) {
   const candidates = [candidate];
   if (!path.extname(candidate)) {
-    candidates.push(candidate + ".html");
-    candidates.push(path.join(candidate, "index.html"));
+    if (kind === "module-import") {
+      candidates.push(candidate + ".js", candidate + ".mjs", candidate + ".css", candidate + ".json");
+      candidates.push(path.join(candidate, "index.js"), path.join(candidate, "index.mjs"));
+    } else if (kind === "css-import" || kind === "css-url") {
+      candidates.push(candidate + ".css");
+    } else {
+      candidates.push(candidate + ".html", path.join(candidate, "index.html"));
+    }
   }
   for (const item of candidates) {
     try {
       const info = fs.statSync(item);
       if (info.isFile()) return item;
-      if (info.isDirectory() && fs.statSync(path.join(item, "index.html")).isFile()) {
-        return path.join(item, "index.html");
+      if (info.isDirectory()) {
+        const indexFiles = kind === "module-import"
+          ? ["index.js", "index.mjs"]
+          : kind.startsWith("css-")
+            ? ["index.css"]
+            : ["index.html"];
+        for (const indexFile of indexFiles) {
+          const indexPath = path.join(item, indexFile);
+          if (fs.statSync(indexPath).isFile()) return indexPath;
+        }
       }
     } catch {}
   }
@@ -61,14 +76,13 @@ function resolveReference(raw, sourceFile, kind, scope, root, siteOrigin) {
   if (value.startsWith("#")) return { ...base, local: false, exists: true, classification: "fragment" };
   if (value.startsWith("//")) return { ...base, local: false, exists: true, classification: "external" };
 
-  const origin = new URL(siteOrigin).origin;
   let targetUrl;
   try {
     targetUrl = new URL(value, new URL(routeForFile(sourceFile, root), siteOrigin + "/"));
   } catch {
     return { ...base, local: true, exists: false, classification: "invalid-url", resolved: null };
   }
-  if (targetUrl.origin !== origin) {
+  if (targetUrl.origin !== new URL(siteOrigin).origin) {
     return { ...base, local: false, exists: true, classification: "external" };
   }
 
@@ -79,7 +93,7 @@ function resolveReference(raw, sourceFile, kind, scope, root, siteOrigin) {
   if (candidate !== root && !candidate.startsWith(root + path.sep)) {
     return { ...base, local: true, exists: false, classification: "outside-root", resolved: null };
   }
-  const actual = findExistingPath(candidate);
+  const actual = findExistingPath(candidate, kind);
   return {
     ...base,
     local: true,
@@ -87,6 +101,36 @@ function resolveReference(raw, sourceFile, kind, scope, root, siteOrigin) {
     classification: value.startsWith("/") ? "root-relative" : "page-relative",
     resolved: actual ? rel(actual, root) : rel(candidate, root),
   };
+}
+
+function javascriptReferences(source) {
+  const refs = [];
+  const patterns = [
+    /\bfrom\s*["']([^"']+)["']/g,
+    /\bimport\s*(?:\(\s*)?["']([^"']+)["']/g,
+    /\brequire\(\s*["']([^"']+)["']\s*\)/g,
+  ];
+  for (const pattern of patterns) {
+    for (const match of source.matchAll(pattern)) {
+      const value = match[1];
+      if (value.startsWith(".") || value.startsWith("/")) refs.push(["module-import", value]);
+    }
+  }
+  // Static media strings are checked only in modules reachable from live pages.
+  for (const match of source.matchAll(/["']([^"']+\.(?:png|jpe?g|webp|gif|svg|mp4|webm|mp3|wav|ogg|pdf))["']/gi)) {
+    const value = match[1];
+    if (value.startsWith("/") || value.startsWith("./") || value.startsWith("../") || /(?:^|\/)images?\//i.test(value)) {
+      refs.push(["media-path-string", value]);
+    }
+  }
+  return refs;
+}
+
+function cssReferences(source) {
+  const refs = [];
+  for (const match of source.matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)/gi)) refs.push(["css-url", match[1].trim()]);
+  for (const match of source.matchAll(/@import\s+(?!url\()\s*["']([^"']+)["']/gi)) refs.push(["css-import", match[1].trim()]);
+  return refs;
 }
 
 function htmlReferences(source) {
@@ -109,59 +153,46 @@ function htmlReferences(source) {
   }
   for (const match of html.matchAll(/<meta\b[^>]*>/gi)) {
     const attr = attributes(match[0]);
-    if (attr.property === "og:image" && attr.content) refs.push(["og:image", attr.content]);
+    if (attr.property?.toLowerCase() === "og:image" && attr.content) refs.push(["og:image", attr.content]);
   }
-  return refs;
-}
-
-function cssReferences(source) {
-  const refs = [];
-  for (const match of source.matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)/gi)) refs.push(["css-url", match[1].trim()]);
-  for (const match of source.matchAll(/@import\s+(?!url\()\s*["']([^"']+)["']/gi)) refs.push(["css-import", match[1].trim()]);
-  return refs;
-}
-
-function javascriptReferences(source) {
-  const refs = [];
-  const patterns = [
-    /\bfrom\s*["']([^"']+)["']/g,
-    /\bimport\s*(?:\(\s*)?["']([^"']+)["']/g,
-    /\brequire\(\s*["']([^"']+)["']\s*\)/g,
-  ];
-  for (const pattern of patterns) {
-    for (const match of source.matchAll(pattern)) {
-      const value = match[1];
-      if (value.startsWith(".") || value.startsWith("/")) refs.push(["module-import", value]);
-    }
-  }
-  for (const match of source.matchAll(/["']([^"']+\.(?:png|jpe?g|webp|gif|svg|mp4|webm|mp3|wav|ogg|pdf))["']/gi)) {
-    const value = match[1];
-    if (value.startsWith("/") || value.startsWith("./") || value.startsWith("../") || /(?:^|\/)images?\//i.test(value)) {
-      refs.push(["media-path-string", value]);
-    }
+  // Inline scripts resolve against the containing HTML route.
+  for (const match of html.matchAll(/<script\b(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)) {
+    for (const [kind, value] of javascriptReferences(match[1])) refs.push(["inline-" + kind, value]);
   }
   return refs;
 }
 
 function pageSummary(file, source, root) {
-  const tags = [...source.matchAll(/<(?:meta|link)\b[^>]*>/gi)].map((match) => attributes(match[0]));
-  const canonical = tags.find((item) => (item.rel || "").toLowerCase().split(/\s+/).includes("canonical"))?.href || "";
-  const main = source.match(/<main\b[^>]*>/i)?.[0] || "";
-  const title = source.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1]?.replace(/<[^>]+>/g, "").trim() || "";
-  const description = tags.find((item) => item.name?.toLowerCase() === "description")?.content || "";
+  const html = source.replace(/<!--[\s\S]*?-->/g, "");
+  const metadata = [...html.matchAll(/<(?:meta|link)\b[^>]*>/gi)].map((match) => attributes(match[0]));
+  const titles = [...html.matchAll(/<title\b[^>]*>([\s\S]*?)<\/title>/gi)];
+  const descriptions = metadata.filter((item) => item.name?.toLowerCase() === "description");
+  const canonicals = metadata.filter((item) => (item.rel || "").toLowerCase().split(/\s+/).includes("canonical"));
+  const robots = metadata.filter((item) => item.name?.toLowerCase() === "robots");
+  const main = html.match(/<main\b[^>]*>/i)?.[0] || "";
   return {
     file: rel(file, root),
     route: routeForFile(file, root),
-    title,
-    description,
-    canonical,
+    title: titles[0]?.[1]?.replace(/<[^>]+>/g, "").trim() || "",
+    titleCount: titles.length,
+    description: descriptions[0]?.content || "",
+    descriptionCount: descriptions.length,
+    canonical: canonicals[0]?.href || "",
+    canonicalCount: canonicals.length,
+    robots: robots[0]?.content || "",
+    robotsCount: robots.length,
     hasMain: Boolean(main),
     hasNxtV1: /\bdata-nxt-shell=["']v1["']/i.test(main),
-    navCount: [...source.matchAll(/<nav\b[^>]*\bid=["']main-nav["']/gi)].length,
-    mainCount: [...source.matchAll(/<main\b/gi)].length,
-    h1Count: [...source.matchAll(/<h1\b/gi)].length,
-    footerCount: [...source.matchAll(/<footer\b/gi)].length,
+    navCount: [...html.matchAll(/<nav\b[^>]*\bid=["']main-nav["']/gi)].length,
+    mainCount: [...html.matchAll(/<main\b/gi)].length,
+    h1Count: [...html.matchAll(/<h1\b/gi)].length,
+    footerCount: [...html.matchAll(/<footer\b/gi)].length,
   };
+}
+
+function readJson(file, fallback) {
+  if (!fs.existsSync(file)) return fallback;
+  return JSON.parse(fs.readFileSync(file, "utf8"));
 }
 
 export function buildRouteDependencyInventory(root = DEFAULT_ROOT, siteOrigin = DEFAULT_ORIGIN) {
@@ -180,6 +211,14 @@ export function buildRouteDependencyInventory(root = DEFAULT_ROOT, siteOrigin = 
   try { manifestSource = fs.readFileSync(manifestFile, "utf8"); } catch {}
   const manifestRoutes = [...new Set([...manifestSource.matchAll(/\broute\s*:\s*["']([^"']+)["']/g)].map((match) => match[1]))].sort();
   const manifestRouteSet = new Set(manifestRoutes);
+
+  const routePolicy = readJson(path.join(resolvedRoot, "data", "route-classifications.json"), { routes: [] });
+  const routeClassifications = Array.isArray(routePolicy.routes) ? routePolicy.routes : [];
+  const classificationMap = new Map(routeClassifications.map((item) => [item.route, item]));
+  const shellPolicy = readJson(path.join(resolvedRoot, "docs", "page-shell-exceptions.json"), { exceptions: [] });
+  const shellExceptions = Array.isArray(shellPolicy.exceptions) ? shellPolicy.exceptions : [];
+  const shellExceptionPaths = new Set(shellExceptions.map((item) => item.path));
+
   const dependencies = [];
   const pages = active.map((file) => {
     const source = fs.readFileSync(file, "utf8");
@@ -191,13 +230,33 @@ export function buildRouteDependencyInventory(root = DEFAULT_ROOT, siteOrigin = 
     return { ...summary, dependencies: refs };
   });
 
-  const assetSources = files.filter((file) => /\.(?:css|m?js)$/i.test(file));
-  for (const file of assetSources) {
+  // Follow only CSS/JS files referenced by active HTML, then their local imports.
+  // Unused backup stylesheets and test fixtures are not part of the live graph.
+  const pendingAssets = [];
+  const queuedAssets = new Set();
+  function enqueueAsset(reference) {
+    if (!reference.local || !reference.exists || !reference.resolved) return;
+    if (!/\.(?:css|m?js)$/i.test(reference.resolved)) return;
+    if (queuedAssets.has(reference.resolved)) return;
+    queuedAssets.add(reference.resolved);
+    pendingAssets.push(reference.resolved);
+  }
+  for (const dependency of dependencies) enqueueAsset(dependency);
+
+  const scannedAssets = new Set();
+  while (pendingAssets.length) {
+    const relativeFile = pendingAssets.shift();
+    if (scannedAssets.has(relativeFile)) continue;
+    scannedAssets.add(relativeFile);
+    const file = path.join(resolvedRoot, relativeFile);
+    if (!fs.existsSync(file)) continue;
     const source = fs.readFileSync(file, "utf8");
     const extension = path.extname(file).toLowerCase();
     const refs = extension === ".css" ? cssReferences(source) : javascriptReferences(source);
     for (const [kind, raw] of refs) {
-      dependencies.push(resolveReference(raw, file, kind, extension === ".css" ? "css" : "javascript", resolvedRoot, siteOrigin));
+      const resolved = resolveReference(raw, file, kind, extension === ".css" ? "css" : "javascript", resolvedRoot, siteOrigin);
+      dependencies.push(resolved);
+      enqueueAsset(resolved);
     }
   }
 
@@ -208,6 +267,36 @@ export function buildRouteDependencyInventory(root = DEFAULT_ROOT, siteOrigin = 
     return !fs.existsSync(path.join(resolvedRoot, decoded.replace(/^\/+/, "")));
   });
   const activeRoutesNotInManifest = activeRoutes.filter((route) => !manifestRouteSet.has(route));
+  const unclassifiedActiveRoutes = activeRoutesNotInManifest.filter((route) => !classificationMap.has(route));
+  const staleRouteClassifications = routeClassifications.filter((item) =>
+    !activeRoutes.includes(item.route) || manifestRouteSet.has(item.route),
+  );
+  const pageByRoute = new Map(pages.map((page) => [page.route, page]));
+  const routeClassificationDrift = routeClassifications.flatMap((policy) => {
+    const page = pageByRoute.get(policy.route);
+    if (!page) return [];
+    const issues = [];
+    if (policy.indexable !== false || policy.sitemap !== false) {
+      issues.push({ route: policy.route, issue: "archive-route-must-remain-noindex-and-out-of-sitemap" });
+    }
+    if (!page.robots.toLowerCase().split(/[,\s]+/).includes("noindex")) {
+      issues.push({ route: policy.route, issue: "page-robots-must-include-noindex", actual: page.robots });
+    }
+    if (policy.canonicalRequired !== false) {
+      const expected = new URL(policy.route, siteOrigin + "/").href;
+      if (page.canonicalCount !== 1 || page.canonical !== expected) {
+        issues.push({ route: policy.route, issue: "canonical-mismatch", actual: page.canonical, expected });
+      }
+    }
+    return issues;
+  });
+
+  const pagesWithoutNxtV1 = pages.filter((page) => !page.hasNxtV1);
+  const unexceptedPagesWithoutNxtV1 = pagesWithoutNxtV1.filter((page) => !shellExceptionPaths.has(page.file));
+  const staleShellExceptions = shellExceptions.filter((exception) => {
+    const page = pages.find((item) => item.file === exception.path);
+    return !page || page.hasNxtV1;
+  });
   const unresolvedLocalDependencies = dependencies.filter((item) => item.local && !item.exists);
   const canonicalOwners = new Map();
   const duplicateCanonicalUrls = [];
@@ -218,6 +307,13 @@ export function buildRouteDependencyInventory(root = DEFAULT_ROOT, siteOrigin = 
     if (canonicalOwners.has(key)) duplicateCanonicalUrls.push({ canonical: key, files: [canonicalOwners.get(key), page.file] });
     else canonicalOwners.set(key, page.file);
   }
+  const metadataGaps = pages.flatMap((page) => {
+    const gaps = [];
+    if (page.titleCount !== 1 || !page.title) gaps.push({ file: page.file, issue: "title-count-or-empty", count: page.titleCount });
+    if (page.descriptionCount !== 1 || !page.description.trim()) gaps.push({ file: page.file, issue: "description-count-or-empty", count: page.descriptionCount });
+    if (page.canonicalCount !== 1 || !page.canonical) gaps.push({ file: page.file, issue: "canonical-count-or-empty", count: page.canonicalCount });
+    return gaps;
+  });
 
   return {
     generatedAt: new Date().toISOString(),
@@ -227,24 +323,35 @@ export function buildRouteDependencyInventory(root = DEFAULT_ROOT, siteOrigin = 
       activePages: active.length,
       historicalPages: historical.length,
       templates: templates.length,
-      cssFiles: files.filter((file) => /\.css$/i.test(file)).length,
-      javascriptFiles: files.filter((file) => /\.m?js$/i.test(file)).length,
+      cssFiles: [...scannedAssets].filter((file) => /\.css$/i.test(file)).length,
+      javascriptFiles: [...scannedAssets].filter((file) => /\.m?js$/i.test(file)).length,
       activeRoutesInManifest: activeRoutes.filter((route) => manifestRouteSet.has(route)).length,
       activeRoutesNotInManifest: activeRoutesNotInManifest.length,
+      classifiedNonManifestRoutes: activeRoutesNotInManifest.length - unclassifiedActiveRoutes.length,
+      unclassifiedActiveRoutes: unclassifiedActiveRoutes.length,
+      staleRouteClassifications: staleRouteClassifications.length,
+      routeClassificationDrift: routeClassificationDrift.length,
       manifestRoutesWithoutPage: manifestRoutesWithoutPage.length,
       localDependencies: dependencies.filter((item) => item.local).length,
       externalDependencies: dependencies.filter((item) => !item.local && item.classification === "external").length,
       unresolvedLocalDependencies: unresolvedLocalDependencies.length,
-      activePagesWithoutNxtV1: pages.filter((page) => !page.hasNxtV1).length,
-      pagesWithMissingTitle: pages.filter((page) => !page.title).length,
-      pagesWithMissingDescription: pages.filter((page) => !page.description).length,
-      pagesWithMissingCanonical: pages.filter((page) => !page.canonical).length,
+      activePagesWithoutNxtV1: pagesWithoutNxtV1.length,
+      unexceptedPagesWithoutNxtV1: unexceptedPagesWithoutNxtV1.length,
+      staleShellExceptions: staleShellExceptions.length,
+      metadataGaps: metadataGaps.length,
       duplicateCanonicalUrls: duplicateCanonicalUrls.length,
     },
     activeRoutes,
     activeRoutesNotInManifest,
+    unclassifiedActiveRoutes,
+    staleRouteClassifications,
+    routeClassificationDrift,
     manifestRoutesWithoutPage,
     pages,
+    pagesWithoutNxtV1,
+    unexceptedPagesWithoutNxtV1,
+    staleShellExceptions,
+    metadataGaps,
     historicalPages: historical.map((file) => rel(file, resolvedRoot)).sort(),
     templates: templates.map((file) => rel(file, resolvedRoot)).sort(),
     unresolvedLocalDependencies,
@@ -264,16 +371,33 @@ async function main() {
   console.log(JSON.stringify({
     summary: report.summary,
     activeRoutesNotInManifest: report.activeRoutesNotInManifest,
+    unclassifiedActiveRoutes: report.unclassifiedActiveRoutes,
+    staleRouteClassifications: report.staleRouteClassifications,
+    routeClassificationDrift: report.routeClassificationDrift,
+    unexceptedPagesWithoutNxtV1: report.unexceptedPagesWithoutNxtV1,
+    staleShellExceptions: report.staleShellExceptions,
     manifestRoutesWithoutPage: report.manifestRoutesWithoutPage,
     unresolvedLocalDependencies: report.unresolvedLocalDependencies,
+    metadataGaps: report.metadataGaps,
     duplicateCanonicalUrls: report.duplicateCanonicalUrls,
   }, null, 2));
-  if (process.argv.includes("--strict") && (
-    report.summary.unresolvedLocalDependencies ||
-    report.summary.manifestRoutesWithoutPage ||
-    report.summary.duplicateCanonicalUrls
-  )) process.exitCode = 1;
+
+  const hardGates = [
+    report.summary.unclassifiedActiveRoutes,
+    report.summary.staleRouteClassifications,
+    report.summary.routeClassificationDrift,
+    report.summary.manifestRoutesWithoutPage,
+    report.summary.unexceptedPagesWithoutNxtV1,
+    report.summary.staleShellExceptions,
+    report.summary.metadataGaps,
+    report.summary.duplicateCanonicalUrls,
+  ];
+  const strictGates = [report.summary.unresolvedLocalDependencies];
+  if (hardGates.some(Boolean) || (process.argv.includes("--strict") && strictGates.some(Boolean))) {
+    process.exitCode = 1;
+  }
 }
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   main().catch((error) => {
     console.error("Route/dependency inventory failed: " + (error.stack || error.message));
