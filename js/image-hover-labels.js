@@ -612,6 +612,9 @@ function observeFrame(frame, label, image) {
     fitBilingualTitle(label);
   };
 
+  // Paint the fitted composition immediately, then keep both shared scales current.
+  measure(0, 0);
+
   if (typeof globalThis.ResizeObserver === "function") {
     const observer = new globalThis.ResizeObserver((entries) => {
       const rect = entries[0] && entries[0].contentRect;
@@ -620,7 +623,6 @@ function observeFrame(frame, label, image) {
     });
     observer.observe(frame);
   } else {
-    measure(0, 0);
     globalThis.addEventListener && globalThis.addEventListener(
       "resize", () => measure(0, 0), { passive: true },
     );
