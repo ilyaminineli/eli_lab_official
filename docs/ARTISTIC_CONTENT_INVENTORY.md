@@ -109,7 +109,7 @@ These counts are path-based. They are not counts of artworks, unique photographs
 
 ## Automated manifest audit — verified structural findings
 
-Latest audited `PUBLIC_WORKS` report: `artifacts/artistic-content-audit.json` from the next full CI run on the current `dev` head. This pass remapped three page-backed previews: Autoportrait to its own digital portrait image, Tanerlach to its historical page-level preview, and Lab Announcement 3 to the cover explicitly linked beside its title in the audio archive. The structural audit still needs to confirm the resulting file references and report the remaining shared groups. This is a structural report, not an artist-approved catalogue.
+Latest audited `PUBLIC_WORKS` report: the source-backed media reassignment is committed on `dev`; the final structural report and browser evidence will be recorded from the CI run for this revision. The source-backed manifest changes are covered by `tests/representative-media.test.mjs`. This is a structural report, not an artist-approved catalogue.
 
 | Check | Result |
 |---|---:|
