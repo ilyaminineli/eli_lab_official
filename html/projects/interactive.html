@@ -36,17 +36,41 @@
       </div>
     </div>
 
+    <section class="eli-directory-intro" aria-label="Interactive practice introduction">
+      <p>Interactive work spans software instruments, procedural systems and game-like environments. Some projects are designed as tools for making; others use interaction itself as a material for exploring time, memory, perception and space.</p>
+      <div class="eli-system-grid">
+        <a class="eli-system-card eli-system-reawarp" href="https://github.com/ilyaminineli/eli_lab-reawarp/tree/strategy/intelligent-creative-lab" target="_blank" rel="noopener">
+          <span class="eli-card-index">Musical research / Generative composition</span>
+          <h2>REAWARP</h2>
+          <p>A generative music environment exploring break genealogy, rhythmic rupture, fragment reassembly and algorithmic composition.</p>
+          <span class="eli-card-link">Repository / strategy branch ↗</span>
+        </a>
+        <a class="eli-system-card eli-system-jihanki" href="https://github.com/ilyaminineli/jihanki-site/tree/game-design" target="_blank" rel="noopener">
+          <span class="eli-card-index">Archive / Game / Interactive world</span>
+          <h2>JIHANKI</h2>
+          <p>A vending-machine-based memory archive developing into an immersive liminal world built from places, rooms, objects and machine states.</p>
+          <span class="eli-card-link">Repository / game-design branch ↗</span>
+        </a>
+        <a class="eli-system-card eli-system-avt" href="https://github.com/ilyaminineli/eli_lab-av-translator" target="_blank" rel="noopener">
+          <span class="eli-card-index">Audiovisual performance / Software</span>
+          <h2>AVTranslator</h2>
+          <p>A hybrid audiovisual environment for generative graphics, real-time performance and Sonic Pi integration.</p>
+          <span class="eli-card-link">Repository ↗</span>
+        </a>
+      </div>
+    </section>
+    <h2 class="page-header">Earlier interactive projects</h2>
     <div id="portfolioContainer"></div>
-      <script type="module">
-import { createPortfolioText } from '../../js/projects_text.js';
-import { PUBLIC_WORKS } from '../../data/public-works.mjs';
-document.addEventListener('DOMContentLoaded', () => {
-  const items = PUBLIC_WORKS.filter((work) => work.category === 'interactive' && work.showInDirectory).map((work) => ({
-    link: work.route, imgSrc: work.thumbnail, alt: work.alt, title: work.title, description: work.description,
-  }));
-  createPortfolioText(items, 'portfolioContainer');
-});
-</script>
+    <script type="module">
+      import { createPortfolioText } from '../../js/projects_text.js';
+      import { PUBLIC_WORKS } from '../../data/public-works.mjs';
+      document.addEventListener('DOMContentLoaded', () => {
+        const items = PUBLIC_WORKS.filter((work) => work.category === 'interactive' && work.showInDirectory).map((work) => ({
+          link: work.route, imgSrc: work.thumbnail, alt: work.alt, title: work.title, description: work.description,
+        }));
+        createPortfolioText(items, 'portfolioContainer');
+      });
+    </script>
 
       <footer>
         <div class="row">
