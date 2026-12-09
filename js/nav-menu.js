@@ -185,5 +185,8 @@
     addSkipNavigation();
     renderNavigation();
     updateFallbackMetadata();
+    import("./image-hover-labels.js")
+      .then(({ enhanceImageHoverLabels }) => enhanceImageHoverLabels(document))
+      .catch((error) => console.error("Image hover labels could not initialize:", error));
   });
 })();

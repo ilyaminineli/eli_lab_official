@@ -24,6 +24,9 @@ function firstText(...values) {
 export function normalizePortfolioItem(work = {}, options = {}) {
   const item = work && typeof work === "object" ? work : {};
   return {
+    id: firstText(item.id, item.workId),
+    category: firstText(item.category, item.categoryKey),
+    titleJa: firstText(item.titleJa, item.japaneseTitle, item.title_jp),
     title: firstText(item.title, item.name, item.alt, options.fallbackTitle, "Untitled work"),
     // An absent route stays absent. Renderers must not create dead href="#"
     // anchors for incomplete or intentionally unlinked archive records.
@@ -44,6 +47,12 @@ export function createPortfolioImage(item, options = {}) {
   image.alt = item.alt || item.title || "";
   image.loading = options.loading || "lazy";
   image.decoding = "async";
+  if (image.dataset) {
+    if (item.id) image.dataset.hoverId = item.id;
+    if (item.category) image.dataset.hoverCategoryKey = item.category;
+    if (item.titleJa) image.dataset.hoverTitleJa = item.titleJa;
+    if (item.title) image.dataset.hoverTitle = item.title;
+  }
   return image;
 }
 

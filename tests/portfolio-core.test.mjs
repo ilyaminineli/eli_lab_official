@@ -4,6 +4,9 @@ import { normalizePortfolioItem } from "../js/portfolio-core.js";
 
 test("normalizes current manifest fields without losing legacy aliases", () => {
   const result = normalizePortfolioItem({
+    id: "no-skin",
+    category: "installation",
+    titleJa: "ノー・スキン",
     title: "No Skin",
     route: "/works/no-skin.html",
     thumbnail: "/images/no-skin.png",
@@ -13,6 +16,9 @@ test("normalizes current manifest fields without losing legacy aliases", () => {
     medium: "installation",
   });
   assert.deepEqual(result, {
+    id: "no-skin",
+    category: "installation",
+    titleJa: "ノー・スキン",
     title: "No Skin",
     link: "/works/no-skin.html",
     image: "/images/no-skin.png",

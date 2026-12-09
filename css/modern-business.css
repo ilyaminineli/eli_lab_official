@@ -440,3 +440,78 @@ header.carousel .ntitle {
 .thumbnail h3 small {
   color: #595959;
 }
+
+
+/* Shared bilingual archive hover label. The image itself remains unchanged;
+   the label scales from the rendered media box through --eli-hover-scale. */
+.eli-hover-frame {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: top;
+  line-height: 0;
+  isolation: isolate;
+}
+.eli-hover-frame > img { display: block; max-width: 100%; height: auto; }
+.eli-hover-label {
+  position: absolute; z-index: 3; inset: 3.4%; box-sizing: border-box;
+  display: flex; align-items: center; gap: 3%; overflow: hidden;
+  padding: 3.2% 2.8% 3.2% 4%;
+  border: clamp(1px, 0.45vw, 4px) solid #000;
+  background: rgba(255,255,255,0.965); color: #252525; line-height: 1.05;
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity 180ms ease, visibility 180ms ease;
+}
+.eli-hover-frame:hover .eli-hover-label,
+.eli-hover-frame:focus .eli-hover-label,
+.eli-hover-frame:focus-within .eli-hover-label,
+.eli-hover-frame:active .eli-hover-label { opacity: 1; visibility: visible; }
+.eli-hover-label__content {
+  display: flex; flex: 1 1 auto; flex-direction: column; justify-content: center;
+  min-width: 0; gap: 0.35em;
+}
+.eli-hover-label__category,
+.eli-hover-label__title {
+  display: flex; flex-direction: column; min-width: 0;
+  overflow-wrap: anywhere; text-wrap: balance;
+}
+.eli-hover-label__category-ja,
+.eli-hover-label__category-en {
+  display: block; font-size: calc(2.15rem * var(--eli-hover-scale, 1));
+  font-weight: 600; line-height: 1;
+}
+.eli-hover-label__category-ja { color: #bdbdbd; }
+.eli-hover-label__category-en { color: #111; }
+.eli-hover-label__title-ja,
+.eli-hover-label__title-en {
+  display: block;
+  font-size: clamp(1.1rem, calc(5.7rem * var(--eli-hover-scale, 1)), 7.2rem);
+  font-weight: 700; line-height: 0.98; overflow-wrap: anywhere;
+}
+.eli-hover-label__title-ja { color: #672d2e; }
+.eli-hover-label__title-en { color: #777; }
+.eli-hover-label__stamp {
+  box-sizing: border-box; display: flex; flex: 0 0 14%; align-items: center;
+  justify-content: space-around; width: 14%; max-width: 112px; min-width: 34px;
+  height: 60%; padding: 0.28em 0.2em;
+  border: clamp(1px, 0.35vw, 3px) solid #873638; color: #873638;
+  writing-mode: vertical-rl; text-orientation: mixed;
+}
+.eli-hover-label__signature {
+  display: block; font-size: calc(3rem * var(--eli-hover-scale, 1));
+  font-weight: 700; line-height: 0.95; white-space: nowrap;
+}
+.eli-hover-label__date {
+  display: block; font-size: calc(0.82rem * var(--eli-hover-scale, 1));
+  font-weight: 500; line-height: 1.15; letter-spacing: 0.02em; white-space: nowrap;
+}
+@media (max-width: 767px) {
+  .eli-hover-label { gap: 2%; padding: 2.6% 2.2% 2.6% 3%; }
+  .eli-hover-label__stamp { flex-basis: 13%; width: 13%; min-width: 28px; }
+}
+@media (prefers-reduced-motion: reduce) { .eli-hover-label { transition: none; } }
+@media (hover: none) {
+  .eli-hover-frame:active .eli-hover-label,
+  .eli-hover-frame:focus .eli-hover-label,
+  .eli-hover-frame:focus-within .eli-hover-label { opacity: 1; visibility: visible; }
+}
