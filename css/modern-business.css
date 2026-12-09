@@ -297,3 +297,88 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* Small structural refinements for the existing portfolio system.
+   Keep these overrides separate from Bootstrap and preserve the original grid. */
+.eli-page {
+  --eli-ink: #252525;
+  --eli-paper: #fff;
+  --eli-accent: #9f3435;
+  color: var(--eli-ink);
+}
+
+.eli-page :is(h1, h2, h3, h4) {
+  font-family: "Bahnshift", sans-serif;
+}
+
+.eli-page .page-header {
+  margin-top: 20px;
+}
+
+.eli-page .about-copy {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  row-gap: 18px;
+}
+
+.eli-page .about-copy-text {
+  padding-right: 28px;
+}
+
+.eli-page .about-copy-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.eli-page .archive-links > [class*="col-"] {
+  min-height: 1px;
+  margin-bottom: 12px;
+}
+
+.eli-page .archive-links h3 {
+  margin-top: 8px;
+}
+
+.eli-page .archive-links a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+/* Keep the existing word-by-word title treatment, but use one reliable
+   caption positioning context for every carousel slide. */
+header.carousel .carousel-caption {
+  left: 10%;
+  right: 10%;
+  bottom: 12%;
+  z-index: 2;
+}
+
+header.carousel .ncontainer {
+  width: min(100%, 1050px);
+  margin: 0 auto;
+}
+
+header.carousel .ntitle {
+  max-width: 100%;
+  margin: 0 auto;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 767px) {
+  .eli-page .about-copy-text {
+    padding-right: 15px;
+  }
+
+  .eli-page .about-copy-image {
+    margin-top: 6px;
+  }
+
+  header.carousel .carousel-caption {
+    left: 12%;
+    right: 12%;
+    bottom: 10%;
+  }
+}
