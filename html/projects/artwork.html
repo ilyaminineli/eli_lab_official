@@ -64,19 +64,25 @@
       </section>
       <div id="portfolioContainer"></div>
       <script type="module">
-        import { createPortfolio } from "../../js/projects_3.js";
+        import { createPortfolio, selectPublicWorks } from "../../js/projects_3.js";
+        import { PUBLIC_WORKS } from "../../data/public-works.mjs";
+
         document.addEventListener("DOMContentLoaded", () => {
-          createPortfolio(
-            [
-              { link: "../extra/art_practice/installations/noskin.html", imgSrc: "../../images/Artwork/Installations/No Skin/full.png", alt: "No Skin object work, 2022" },
-              { link: "../extra/art_practice/painting.html", imgSrc: "../../images/Artwork/Painting/painting_1.png", alt: "Head oil painting, 2022" },
-              { link: "../extra/art_practice/graphics.html", imgSrc: "../../images/Artwork/Graphics/Jewish gift/jewgift_preview.png", alt: "A gift to a Jewish fund drawing series" },
-              { link: "../extra/art_practice/mixed_tech.html", imgSrc: "../../images/Artwork/Mixed Technique/mixed_technique_preview.png", alt: "Mixed technique artwork" },
-              { link: "../extra/art_practice/photoseries/patsansky_ballet.html", imgSrc: "../../images/Photoseries/Pacanbalet/pacanbalet_preview.png", alt: "Пацанский балет photographic work, 2026" },
-              { link: "../extra/art_practice/photoseries/orthofuture.html", imgSrc: "../../images/Photoseries/Orthofuture/orthofuture_preview.png", alt: "Photographic series archive" },
-            ],
-            "portfolioContainer",
-          );
+          const items = selectPublicWorks(PUBLIC_WORKS, {
+            categories: ["drawing", "painting", "mixed-media", "installation", "photography"],
+            indexableOnly: true,
+          }).map((work) => ({
+            link: work.route,
+            imgSrc: work.thumbnail,
+            alt: work.alt,
+            title: work.title,
+            description: work.description,
+          }));
+
+          createPortfolio(items, "portfolioContainer", "Selected Physical Works", {
+            showCaptions: true,
+            emptyMessage: "No public physical works are available yet.",
+          });
         });
       </script>
       <footer>
