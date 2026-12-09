@@ -126,7 +126,16 @@ async function main() {
   }
 
   const images = new Set(PUBLIC_WORKS.filter((work) => work.public && work.thumbnail).map((work) => work.thumbnail));
-  for (const image of images) if (!(await exists(join(root, image.replace(/^\/+/, ""))))) failures.push({ type: "missing-manifest-thumbnail", image });
+  for (const image of images) {
+    if (!(await exists(join(root, image.replace(/^\/+/, ""))))) {
+      failures.push({ type: "missing-manifest-thumbnail", image });
+    }
+  }
+  const canonicalWorkRoutes = new Set(PUBLIC_WORKS.map((work) => work.route));
+  const missingCanonicalRoutes = [...canonicalWorkRoutes].filter((route) => !getSitemapRoutes().includes(route));
+  for (const route of missingCanonicalRoutes) {
+    failures.push({ type: "published-work-route-not-indexed", route });
+  }
 
   const linkRoutes = new Set([
     ...PUBLIC_DIRECTORY_ROUTES.map((item) => item.route),
