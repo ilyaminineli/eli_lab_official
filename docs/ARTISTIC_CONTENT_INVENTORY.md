@@ -109,7 +109,7 @@ These counts are path-based. They are not counts of artworks, unique photographs
 
 ## Automated manifest audit — verified structural findings
 
-Latest audited `PUBLIC_WORKS` report: `artifacts/artistic-content-audit.json` from CI commit `501a72352acbec78a046f9d292cd2e3489af94b6` (run [48300655186](https://github.com/ilyaminineli/eli_lab_official/actions/runs/48300655186)). The report found all 41 manifest pages and all 38 declared thumbnail files present, zero broken static page-image references and zero empty alt attributes across the audited work pages. It still identifies five generic-placeholder assignments and three shared-preview groups for editorial proof. This is a structural report, not an artist-approved catalogue.
+Latest audited `PUBLIC_WORKS` report: `artifacts/artistic-content-audit.json` from CI commit `d47b6b6024dd54c4400c01ee47b796ed1437793e` (run [48301523539](https://github.com/ilyaminineli/eli_lab_official/actions/runs/48301523539)). It found all 41 manifest pages and all 38 declared thumbnail files present, zero broken static page-image references and zero empty alt attributes across the audited work pages. Five generic-placeholder assignments and three shared-preview groups remain for editorial/image proof. This is a structural report, not an artist-approved catalogue.
 
 | Check | Result |
 |---|---:|
