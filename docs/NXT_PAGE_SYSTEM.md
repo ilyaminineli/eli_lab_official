@@ -1,123 +1,116 @@
 # NXT page system
 
-The website is a static, hand-maintained portfolio. NXT is its copy-and-adapt page convention. This document records the shared structure so new project pages, archive sections and photo collections remain compatible with the existing site.
+NXT is the copy-and-adapt HTML convention for this static portfolio. **templates/NXT_PAGE_TEMPLATE.html is the canonical source.** New pages should be copied from that file rather than assembled from an older page. This is a structural system, not a visual redesign.
 
-## Non-negotiable visual rules
+## Visual constraints
 
-- Preserve the existing minimalist visual language.
-- Use the local Bahnshift typeface from the existing font-face rule in css/modern-business.css.
-- Keep the established monochrome / restrained palette. Do not introduce new decorative palettes, card treatments, gradients, display fonts or ornamental effects.
-- Keep Bootstrap's existing container, row and column geometry unless a documented responsive or accessibility defect requires a correction.
-- Prefer existing site classes and modern-business.css. If a page-specific rule is genuinely necessary, scope it under the page root class (for example .eli-page-about) and explain why it cannot be shared.
-- Content structure can vary; the visual system and page shell should not.
+- Preserve the existing minimal visual language and local Bahnshift typeface inherited from css/modern-business.css.
+- Keep the established monochrome / restrained palette. Do not introduce new colours, decorative card systems, gradients, display fonts or ornamental effects.
+- Preserve Bootstrap's existing container, row and column geometry.
+- Prefer shared classes and modern-business.css. Page-specific CSS must be scoped under its page root and justified by a real need.
+- Do not add a second frontend framework or duplicate site navigation.
 
-## Shared page shell
+## Canonical shell — version 1
 
-Every active content page should follow the same structure:
+The source of truth is templates/NXT_PAGE_TEMPLATE.html. Every new active content page must have exactly:
 
-1. One doctype and one html root with language.
-2. One head with charset, viewport, unique title, description and the existing three stylesheet references: Bootstrap, modern-business.css, Font Awesome.
-3. One shared navigation mount: nav#main-nav.
-4. One semantic main landmark with a shared .container and a page-specific root class.
-5. One visible, non-empty h1.page-header.
-6. Breadcrumbs where the page is nested in the archive.
-7. Page content using the established Bootstrap rows and columns.
-8. One shared footer.
-9. Scripts loaded once, in dependency order: jQuery, Bootstrap, then shared navigation / breadcrumb helpers, then optional page-specific scripts.
+1. One doctype, html, head and body.
+2. One title, description and canonical URL, all replaced with page-specific values.
+3. The three existing stylesheets: css/bootstrap.min.css, css/modern-business.css and font-awesome/css/font-awesome.min.css.
+4. One nav#main-nav mount.
+5. One main#main-content with class .container and data-nxt-shell="v1".
+6. One non-empty h1.page-header. Secondary headings begin at h2.
+7. One shared footer.
+8. Shared scripts loaded once in this order: jQuery, Bootstrap, nav-menu.js, breadcrumb.js, breadcrumb-map.js. Page modules follow these shared dependencies.
+9. Relative asset paths calculated from the destination HTML file's actual directory depth. Replace RELATIVE_ROOT; never leave it in a published page.
 
-The current navigation implementation mounts the menu into #main-nav; do not copy a second navigation menu into page content.
+The NXT template intentionally uses placeholders. Replace or remove each one; do not publish instructions, example descriptions or generic filler as artistic content. The page shell is shared, while the pattern section is chosen according to the actual record type.
 
-## Page types
+## Page patterns
 
-These are content patterns inside the same page shell, not separate visual systems.
+These are compositional patterns within the same shell, not separate visual systems. The canonical template contains copyable optional snippets marked with NXT PATTERN comments.
 
-### Work / project page
+### Project detail
 
-Use for one identifiable artwork, film, sound work, interactive work or collaboration. Typical order:
+Use one page for an identifiable work. Keep work title, format/type, year/status, media and explanatory text separate. Do not infer dates, medium, status or credits. Preserve original embedded media and links where valid.
 
-- title and year / status line
-- short work-specific text
-- primary image, video or audio item
-- additional documentation and credits
-- exhibition / screening / collaboration context when relevant
+Root class: .eli-page-work
+Pattern hook: [data-nxt-pattern="project-detail"]
 
-### Photo collection / series page
+### Photo series
 
-Use the same shell and Bootstrap layout. Each image is one repeated item with:
+Treat a series as one parent record with repeated image figures. Keep each image's source path and meaningful alt text; add captions only where the source archive names them. Use the existing Bootstrap thumbnail/figure arrangement.
 
-- source image path
-- meaningful alt
-- title or caption if the original archive names it
-- year / medium only when recorded by the source
+Root class: .eli-page-photo-series
+Pattern hook: [data-nxt-pattern="photo-series"]
+Existing renderer: js/artPracticeGallery.js — renderPhotoCollection(target, photos, options).
 
-Do not make every image a separate project page unless it is independently identified as a work. A series may be a parent record with child images or titled studies.
+### Collaboration profile
 
-### Performance / exhibition page
+Use a work/project structure for the collaboration itself, then add a separate credits column or section. A name is not a role: do not infer authorship, contribution or relationship from a filename or a directory listing.
 
-Keep the event record distinct from constituent artworks and documentation. Record date, venue, collaborators, artist role and linked works only where supported by a source.
+Root class: .eli-page-collaboration
+Pattern hook: [data-nxt-pattern="collaboration"]
+Existing list helper: js/collaborators.js — createCollaboratorsList(records, target).
 
-### Directory page
+### Performance record
 
-Use the shared renderer for records and series cards. Do not hand-build a new card language for each section.
+Keep the event record distinct from works presented during it. Record date, venue, participants and roles only when documented. Use time[datetime] for a machine-readable date when the date is known.
 
-## Shared renderer contract
+Root class: .eli-page-performance
+Pattern hook: [data-nxt-pattern="performance"]
 
-js/portfolio-core.js standardises the data and image primitives:
+### Exhibition record
 
-- resolvePortfolioContainer(target) accepts an element ID or DOM element.
-- normalizePortfolioItem(record) resolves legacy/current fields into title, link, image, alt, description, year and medium.
-- createPortfolioImageLink(item) creates the standard lazy-loaded image link.
-- createPortfolioText(tag, text, className) creates text safely through textContent.
+Keep the exhibition record distinct from its constituent works and media. Link a separate work record only when its identity is known; avoid treating every exhibited image as an independent artwork.
 
-The renderer modules retain their page-specific composition:
+Root class: .eli-page-exhibition
+Pattern hook: [data-nxt-pattern="exhibition"]
 
-- projects_3.js — shared Bootstrap card/grid renderer (2, 3 or 4 columns).
-- projects_4.js — backwards-compatible four-column adapter.
-- projects_text.js — backwards-compatible two-column captioned adapter.
-- artPracticeGallery.js — existing horizontal artwork rows.
-- animaContent.js — existing wide animation/video-art rows.
-- my-carousel.js — image carousel for pages that genuinely need a carousel.
-- videoGallery.js — embedded video groups; not an artwork-image renderer.
+## Shared renderers and adapters
 
-These modules may differ in composition, but should not reimplement record-field normalisation, image attributes or link creation.
+- js/portfolio-core.js normalises legacy/current portfolio record fields and shared image/text DOM primitives.
+- js/projects_3.js is the shared Bootstrap project/directory grid renderer.
+- js/projects_4.js is a backwards-compatible four-column adapter.
+- js/projects_text.js is a backwards-compatible text-caption adapter.
+- js/artPracticeGallery.js provides the existing art rows and photo-collection renderer.
+- js/animaContent.js provides the established animation/video-art rows.
+- js/collaborators.js renders collaborator and role lists.
+- js/event-records.js is the shared event-record DOM renderer. js/exhibitions.js and js/liveEvents.js remain backwards-compatible adapters for the archive-card and live-event-list layouts.
+- js/my-carousel.js is only for pages that genuinely need an image carousel. It must not be loaded twice or included by pages that do not call createCarousel().
+- js/videoGallery.js is for embedded video groups, not artwork-image collections.
 
-## Carousel and ntitle rules
+Shared renderers create their DOM from text values; they should not inject untrusted record descriptions through innerHTML. Preserve page-specific layout using the existing Bootstrap columns.
 
-The homepage and text-effects header use a specific title-over-background composition:
+## Carousel and ntitle contract
+
+The homepage and text-effects header use:
 
 header.carousel > .carousel-inner > .item > .fill + .carousel-caption > .ncontainer > .ntitle
 
-- .fill is the background layer.
-- .carousel-caption is a sibling of .fill, not nested inside it.
-- .ntitle belongs inside .carousel-caption and .ncontainer.
-- Do not reuse .carousel-caption for ordinary photo captions.
-- Keep carousel initialisation separate from image-carousel generation; do not load the same carousel initializer twice.
+.fill is the background layer. .carousel-caption is a sibling of .fill; .ntitle belongs inside .carousel-caption and .ncontainer. Do not reuse .carousel-caption for ordinary photo captions. Keep the header carousel and image carousel separate.
 
-js/textEffectsHeader.js now emits the same hierarchy for each slide.
+## Asset rules
 
-## Asset and URL rules
+- Use forward slashes in all HTML, CSS, JavaScript and manifest paths.
+- URL-encode spaces and non-ASCII filenames where required by URL attributes.
+- Check all local references from the actual page path.
+- Every meaningful image needs descriptive alt text. Use empty alt only for genuinely decorative images.
+- Keep source filenames and archive originals unchanged; choose display assets at the page/manifest layer.
 
-- Use forward slashes in every HTML, CSS, JavaScript and manifest path.
-- URL-encode spaces and non-ASCII filename characters where required by URL attributes.
-- Resolve relative paths from the actual HTML file depth. Do not copy a sibling page's relative path without checking the depth.
-- Every meaningful image needs descriptive alt text. Empty alt is appropriate only for a genuinely decorative image.
-- Keep source filenames and archive originals unchanged; use the page/manifest layer to select display assets.
+## Before publishing
 
-## Copy-and-paste checklist
-
-Before publishing a new page:
-
-- [ ] Replace every title, description, canonical URL, H1 and breadcrumb placeholder.
-- [ ] Keep one html, one head, one body, one main, one H1 and one footer.
-- [ ] Confirm the three shared stylesheet paths resolve.
-- [ ] Confirm Bahnshift is inherited from the shared stylesheet.
-- [ ] Use the current Bootstrap row/column patterns.
-- [ ] Use forward-slash, valid image paths and meaningful alt text.
-- [ ] Load jQuery and Bootstrap once; load only the page scripts actually needed.
-- [ ] Do not nest a second body inside the page.
-- [ ] Do not leave an empty H1, duplicate footer, empty caption shell or placeholder work text.
+- [ ] Copy templates/NXT_PAGE_TEMPLATE.html.
+- [ ] Replace title, description, canonical URL, H1, breadcrumb and RELATIVE_ROOT.
+- [ ] Keep one html/head/body/nav/main/H1/footer.
+- [ ] Choose one matching NXT pattern and remove unused pattern snippets.
+- [ ] Confirm stylesheet and script paths resolve.
+- [ ] Preserve Bahnshift and current Bootstrap grid geometry.
+- [ ] Use valid image paths and meaningful alt text.
+- [ ] Load each dependency once and in order.
+- [ ] Remove all placeholder text and empty structural shells.
 - [ ] Run npm run build, npm test and npm run qa:browser.
 
-## Scope boundary
+## Content-proof boundary
 
-This is a structural contract. It does not verify the artistic meaning, title, date, attribution, medium or publication status of a work. Those remain subject to the separate artistic-content verification process with the artist.
+The NXT system does not validate artistic meaning or verify a work's title, date, attribution, medium, collaborators or publication status. Those remain subject to source review and confirmation with the artist. Structural normalization must not silently rewrite that content.
