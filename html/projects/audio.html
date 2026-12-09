@@ -57,15 +57,23 @@
       <section class="eli-directory-intro"><p>Sound is both a medium and a compositional method in this practice: experimental music, electroacoustic work, vocal synthesis, sound art and collaborative projects. The archive includes releases as well as projects developed through software and performance.</p></section>
       <div id="portfolioContainer"></div>
       <script type="module">
-import { createPortfolioText } from '../../js/projects_text.js';
-import { PUBLIC_WORKS } from '../../data/public-works.mjs';
-document.addEventListener('DOMContentLoaded', () => {
-  const items = PUBLIC_WORKS.filter((work) => work.category === 'audio' && work.showInDirectory).map((work) => ({
-    link: work.route, imgSrc: work.thumbnail, alt: work.alt, title: work.title, description: work.description,
-  }));
-  createPortfolioText(items, 'portfolioContainer');
-});
-</script>
+        import { createPortfolio, selectPublicWorks } from "../../js/projects_3.js";
+        import { PUBLIC_WORKS } from "../../data/public-works.mjs";
+
+        document.addEventListener("DOMContentLoaded", () => {
+          const items = selectPublicWorks(PUBLIC_WORKS, {
+            categories: ["audio"],
+            directoryOnly: true,
+            indexableOnly: true,
+          });
+
+          createPortfolio(items, "portfolioContainer", "Sound / Music", {
+            columns: 2,
+            showCaptions: true,
+            emptyMessage: "No public records are available in this category yet.",
+          });
+        });
+      </script>
       <footer>
         <div class="row">
           <div class="col-lg-12"><p>&copy; eli_lab 2027</p></div>
