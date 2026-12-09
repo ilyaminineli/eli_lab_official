@@ -1,58 +1,12 @@
-export function createPortfolioText(
-  projectItems,
-  containerId,
-  heading = "Browse the archive",
-) {
-  const container = document.getElementById(containerId);
-  if (!container) return;
+/**
+ * Backwards-compatible entry point for the former two-column project list.
+ * New pages should use createPortfolio from projects_3.js.
+ */
+import { createPortfolio } from "./projects_3.js";
 
-  container.innerHTML = "";
-
-  const titleRow = document.createElement("div");
-  titleRow.className = "row";
-  const titleCol = document.createElement("div");
-  titleCol.className = "col-lg-12";
-  const header = document.createElement("h2");
-  header.textContent = heading;
-
-  titleCol.appendChild(header);
-  titleRow.appendChild(titleCol);
-  container.appendChild(titleRow);
-
-  // Group items into rows of 2 items (col-md-6)
-  let projectsRow = null;
-
-  projectItems.forEach(({ link, imgSrc, alt, title, description }, index) => {
-    if (index % 2 === 0) {
-      projectsRow = document.createElement("div");
-      projectsRow.className = "row";
-      container.appendChild(projectsRow);
-    }
-
-    const projectCol = document.createElement("div");
-    projectCol.className = "col-md-6 img-portfolio";
-
-    const anchor = document.createElement("a");
-    anchor.href = link;
-
-    const img = document.createElement("img");
-    img.className = "img-responsive img-hover";
-    img.src = imgSrc;
-    img.alt = alt || title || "Archive image";
-
-    anchor.appendChild(img);
-
-    const titleEl = document.createElement("h3");
-    titleEl.textContent = title || "";
-
-    const descriptionEl = document.createElement("p");
-    descriptionEl.className = "project-description";
-    descriptionEl.textContent = description || "";
-
-    projectCol.appendChild(anchor);
-    projectCol.appendChild(titleEl);
-    projectCol.appendChild(descriptionEl);
-
-    projectsRow.appendChild(projectCol);
+export function createPortfolioText(projectItems, containerId, heading = "Browse the archive") {
+  return createPortfolio(projectItems, containerId, heading, {
+    columns: 2,
+    showCaptions: true,
   });
 }
