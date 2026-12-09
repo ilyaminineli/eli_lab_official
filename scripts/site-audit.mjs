@@ -98,7 +98,7 @@ for (const file of activeHtml) {
   for (const tagMatch of html.matchAll(/<(a|img|script|iframe|source|video|audio|link)\b[^>]*>/gi)) {
     const name = tagMatch[1].toLowerCase();
     const a = parseAttributes(tagMatch[0]);
-    if (name === "a" && a.href) checkReference(a.href, file, "href");
+    if (name === "a" && a.href && !/^https?:/i.test(a.href)) checkReference(a.href, file, "href");
     if ((name === "img" || name === "script" || name === "source" || name === "iframe") && a.src) checkReference(a.src, file, "src");
     if (name === "link" && a.href && /stylesheet|icon|preload/i.test(a.rel || "")) checkReference(a.href, file, "href");
     if ((name === "video" || name === "audio") && a.src) checkReference(a.src, file, "src");
