@@ -498,14 +498,16 @@ a:active .eli-hover-label { opacity: 1; visibility: visible; }
   justify-content: space-around; width: 14%; max-width: 112px; min-width: 34px;
   height: 60%; padding: 0.28em 0.2em;
   border: clamp(1px, 0.35vw, 3px) solid #873638; color: #873638;
-  writing-mode: vertical-rl; text-orientation: mixed;
+  writing-mode: horizontal-tb; flex-direction: row;
 }
 .eli-hover-label__signature {
-  display: block; font-size: calc(3rem * var(--eli-hover-scale, 1));
+  display: block; writing-mode: vertical-rl; text-orientation: mixed;
+  font-size: calc(3rem * var(--eli-hover-scale, 1));
   font-weight: 700; line-height: 0.95; white-space: nowrap;
 }
 .eli-hover-label__date {
-  display: block; font-size: calc(0.82rem * var(--eli-hover-scale, 1));
+  display: block; writing-mode: vertical-rl; text-orientation: mixed;
+  font-size: calc(0.82rem * var(--eli-hover-scale, 1));
   font-weight: 500; line-height: 1.15; letter-spacing: 0.02em; white-space: nowrap;
 }
 @media (max-width: 767px) {
