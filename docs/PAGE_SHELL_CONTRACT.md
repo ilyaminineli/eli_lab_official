@@ -1,30 +1,32 @@
-# Page shell contract and audit
+# Page shell contract
 
-This contract describes the target shell for new and migrated portfolio pages. Legacy pages are not rewritten automatically; intentional differences belong in the exception registry.
+This is the target contract for new and migrated portfolio pages. It is deliberately conservative: older pages remain compatible while being migrated in batches.
 
-## Required page regions
+## Required regions
 
-1. A valid document type and language.
-2. UTF-8 charset and responsive viewport.
-3. One page title, one meta description and one absolute canonical URL.
-4. Shared stylesheets in the established order: customized Bootstrap-derived stylesheet, then `modern-business.css`, then any page-specific stylesheet.
-5. A shared navigation mount.
-6. A `main` landmark containing one meaningful H1, breadcrumb navigation and the page's content root.
-7. A footer.
-8. Shared scripts loaded in the existing compatibility order, with module code retaining module semantics.
-9. Meaningful alternative text for informative media; empty alternative text only for decorative media.
-10. No duplicate IDs or duplicate metadata.
+- Document language, UTF-8 charset and responsive viewport.
+- Exactly one page title, meta description and absolute canonical URL.
+- Shared stylesheets in established order: customized Bootstrap-derived stylesheet, then `modern-business.css`, then page-specific CSS.
+- Shared navigation mount.
+- A `main` landmark containing exactly one meaningful H1, breadcrumb navigation and page content root.
+- Footer.
+- Shared scripts loaded in the established compatibility order. Module scripts retain module semantics.
+- Informative images have contextual alternatives; decorative images use empty alt text.
+- No duplicate IDs or duplicate title/description/canonical metadata.
 
-## Paths and routes
+## Routes and paths
 
-- Root pages, category index pages and nested detail pages have different relative depths. Keep paths relative to the current document unless an explicit root-path helper is used.
-- The breadcrumb map is authoritative for known parent routes. Do not manufacture destinations for unrecognized directory names.
-- Keep historical route URLs stable during the shell migration. A moved route needs an explicit redirect or a compatibility page.
+- Root, category and nested detail pages have different relative path depths. Resolve paths relative to the source page and test them; don't guess.
+- `js/breadcrumb-map.js` is the source of known breadcrumb parent routes. Never manufacture links for unknown folders.
+- Preserve existing URLs. Retired routes require an explicit redirect or compatibility page.
 
-## Exception registry
+## Legacy exceptions
 
-Create `docs/page-shell-exceptions.json` only when an active legacy page has a confirmed reason not to meet one of the shell requirements. Each exception should include `path`, `rule`, `reason`, `owner` and `reviewAfter`. Avoid broad wildcard exceptions.
+A page that cannot yet satisfy a rule must be listed in `docs/page-shell-exceptions.json` with `path`, `rule`, `reason`, `owner` and `reviewAfter`. Exceptions should be specific, not broad wildcards.
 
-## Audit usage
+## Validation
 
-Run `node scripts/site-audit.mjs`. The first run is intentionally a baseline inventory; issues are not silently fixed. Once baseline exceptions are reviewed, CI should fail on newly introduced violations while allowing documented legacy debt.
+- `npm run audit:site` checks static references and shell rules and reports legacy debt.
+- `npm test` checks representative invariants and breadcrumb destinations.
+- Audit failures must be triaged; do not auto-rewrite archive paths or metadata.
+- Passing local source checks does not establish production deployment, real-browser behavior or screen-reader conformance.
