@@ -40,6 +40,30 @@ test("sitemap output is deterministic and XML-escaped", () => {
   assert.match(buildSitemapXml(), /^<\?xml version="1\.0" encoding="UTF-8"\?>/);
 });
 
+
+test("work manifest uses unique IDs and unique canonical routes", () => {
+  const workIds = PUBLIC_WORKS.map((work) => work.id);
+  const workRoutes = PUBLIC_WORKS.map((work) => work.route);
+  assert.equal(new Set(workIds).size, workIds.length);
+  assert.equal(new Set(workRoutes).size, workRoutes.length);
+});
+
+test("directory labels are unique by route and do not shadow work routes", () => {
+  const directoryRoutes = PUBLIC_DIRECTORY_ROUTES.map((item) => item.route);
+  const workRoutes = PUBLIC_WORKS.map((work) => work.route);
+  assert.equal(new Set(directoryRoutes).size, directoryRoutes.length);
+  for (const route of directoryRoutes) {
+    assert.equal(workRoutes.includes(route), false, "directory route shadows work route: " + route);
+  }
+});
+
+test("published indexable records have a thumbnail and public route", () => {
+  for (const work of getIndexablePublicWorks()) {
+    assert.ok(work.route.startsWith("/"), work.id + " route must be root-relative");
+    assert.ok(work.thumbnail || work.featuredThumbnail, work.id + " needs a discoverable image");
+  }
+});
+
 test("manifest rejects non-HTTPS site origins", () => {
   assert.throws(() => validateManifest({ origin: "http://localhost:3000" }), /HTTPS origin/);
 });
