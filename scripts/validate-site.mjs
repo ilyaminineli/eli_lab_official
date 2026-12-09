@@ -126,7 +126,10 @@ async function main() {
     if (!line || line.split(/\s+/).at(-1) !== expected) failures.push({ type: "robots-sitemap-mismatch", actual: line || null, expected });
   }
 
-  const images = new Set(PUBLIC_WORKS.filter((work) => work.public && work.thumbnail).map((work) => work.thumbnail));
+  const images = new Set([
+    ...PUBLIC_WORKS.filter((work) => work.public && work.thumbnail).map((work) => work.thumbnail),
+    ...PUBLIC_DIRECTORY_ROUTES.filter((page) => page.thumbnail).map((page) => page.thumbnail),
+  ]);
   for (const image of images) {
     if (!(await exists(join(root, image.replace(/^\/+/, ""))))) {
       failures.push({ type: "missing-manifest-thumbnail", image });
