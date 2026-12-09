@@ -16,7 +16,9 @@ export function createArtContent(artworks, containerId) {
 
   const items = Array.isArray(artworks) ? artworks : [];
   const previewImageCount = items.filter((entry) =>
-    Boolean(normalizePortfolioItem(entry, { fallbackAlt: "Animation preview" }).image)
+    Boolean(
+      normalizePortfolioItem(entry, { fallbackAlt: "Animation preview" }).image,
+    ),
   ).length;
   const isPreviewGroup = previewImageCount > 1;
   container.replaceChildren();
@@ -28,7 +30,8 @@ export function createArtContent(artworks, containerId) {
     const row = createPortfolioText(
       "section",
       "",
-      "row animation-work-row" + (item.image && isPreviewGroup ? " eli-image-preview-group" : ""),
+      "row animation-work-row" +
+        (item.image && isPreviewGroup ? " eli-image-preview-group" : ""),
     );
 
     const imageCol = createPortfolioText("div", "", "col-md-7");

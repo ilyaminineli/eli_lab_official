@@ -58,13 +58,15 @@ test("project grid renders safe record text and preserves Bootstrap columns", as
   await withFakeDocument((createTarget) => {
     const target = createTarget("projects");
     const ok = createPortfolio(
-      [{
-        title: "<script>not markup</script>",
-        route: "/works/example.html",
-        thumbnail: "/images/example.png",
-        alt: "A documented example",
-        description: "<em>literal description</em>",
-      }],
+      [
+        {
+          title: "<script>not markup</script>",
+          route: "/works/example.html",
+          thumbnail: "/images/example.png",
+          alt: "A documented example",
+          description: "<em>literal description</em>",
+        },
+      ],
       "projects",
       "Selected Works",
       { columns: 3 },
@@ -72,7 +74,10 @@ test("project grid renders safe record text and preserves Bootstrap columns", as
 
     assert.equal(ok, true);
     assert.equal(target.children.length, 2);
-    assert.equal(target.children[0].children[0].children[0].textContent, "Selected Works");
+    assert.equal(
+      target.children[0].children[0].children[0].textContent,
+      "Selected Works",
+    );
 
     const grid = target.children[1];
     assert.equal(grid.className, "row portfolio-grid");
@@ -88,9 +93,16 @@ test("project grid renders safe record text and preserves Bootstrap columns", as
     assert.equal(card.children[0].children[0].decoding, "async");
 
     const caption = card.children[1];
-    assert.equal(caption.children.length, 1, "preview title is rendered inside the image replacement");
+    assert.equal(
+      caption.children.length,
+      1,
+      "preview title is rendered inside the image replacement",
+    );
     assert.equal(caption.children[0].tagName, "P");
-    assert.equal(caption.children[0].textContent, "<em>literal description</em>");
+    assert.equal(
+      caption.children[0].textContent,
+      "<em>literal description</em>",
+    );
   });
 });
 
@@ -110,8 +122,14 @@ test("incomplete project records do not create empty or dead image links", async
     assert.equal(grid.children[0].className, "col-md-6 col-sm-6 img-portfolio");
     assert.equal(grid.children[0].children.length, 1);
     assert.equal(grid.children[0].children[0].className, "project-caption");
-    assert.equal(grid.children[0].children[0].children[0].textContent, "Archive record without a verified preview");
-    assert.equal(grid.children[0].children.some((node) => node.tagName === "A"), false);
+    assert.equal(
+      grid.children[0].children[0].children[0].textContent,
+      "Archive record without a verified preview",
+    );
+    assert.equal(
+      grid.children[0].children.some((node) => node.tagName === "A"),
+      false,
+    );
   });
 });
 
@@ -127,7 +145,10 @@ test("legacy four-column and text adapters delegate to the shared grid renderer"
     );
     const fourColumnGrid = fourColumnTarget.children[0];
     assert.equal(fourColumnGrid.className, "row portfolio-grid");
-    assert.equal(fourColumnGrid.children[0].className, "col-md-3 col-sm-6 img-portfolio");
+    assert.equal(
+      fourColumnGrid.children[0].className,
+      "col-md-3 col-sm-6 img-portfolio",
+    );
     assert.equal(fourColumnGrid.children[0].children[0].tagName, "IMG");
 
     const textTarget = createTarget("text-list");
@@ -141,9 +162,15 @@ test("legacy four-column and text adapters delegate to the shared grid renderer"
     );
     const textGrid = textTarget.children[1];
     assert.equal(textGrid.className, "row portfolio-grid");
-    assert.equal(textGrid.children[0].className, "col-md-6 col-sm-6 img-portfolio");
+    assert.equal(
+      textGrid.children[0].className,
+      "col-md-6 col-sm-6 img-portfolio",
+    );
     assert.equal(textGrid.children[0].children[0].className, "project-caption");
-    assert.equal(textGrid.children[0].children[0].children[0].textContent, "Text record");
+    assert.equal(
+      textGrid.children[0].children[0].children[0].textContent,
+      "Text record",
+    );
   });
 });
 
@@ -153,11 +180,16 @@ test("project grid reports missing targets and renders an explicit empty state",
 
     const target = createTarget("projects");
     assert.equal(
-      createPortfolio([], "projects", "", { emptyMessage: "No public works yet." }),
+      createPortfolio([], "projects", "", {
+        emptyMessage: "No public works yet.",
+      }),
       true,
     );
     assert.equal(target.children.length, 1);
     assert.equal(target.children[0].className, "row");
-    assert.equal(target.children[0].children[0].children[0].textContent, "No public works yet.");
+    assert.equal(
+      target.children[0].children[0].children[0].textContent,
+      "No public works yet.",
+    );
   });
 });

@@ -44,7 +44,9 @@ export function createVideoGallery(target, sectionsData) {
         item.appendChild(createPortfolioText("h3", videoTitle, "video-title"));
       }
       if (description) {
-        item.appendChild(createPortfolioText("p", description, "video-description"));
+        item.appendChild(
+          createPortfolioText("p", description, "video-description"),
+        );
       }
       grid.appendChild(item);
     });

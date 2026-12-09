@@ -42,7 +42,11 @@ test("collaborator renderer preserves linked names and roles as safe text", () =
   try {
     const ok = createCollaboratorsList(
       [
-        { name: "<img src=x onerror=alert(1)>", href: "/person.html", role: "Animator" },
+        {
+          name: "<img src=x onerror=alert(1)>",
+          href: "/person.html",
+          role: "Animator",
+        },
         { name: "Unlinked collaborator", role: "Sound" },
         null,
         { role: "Role without a named person" },
@@ -57,7 +61,10 @@ test("collaborator renderer preserves linked names and roles as safe text", () =
     assert.equal(linked.children[0].tagName, "A");
     assert.equal(linked.children[0].href, "/person.html");
     assert.equal(linked.children[0].children[0].tagName, "STRONG");
-    assert.equal(linked.children[0].children[0].textContent, "<img src=x onerror=alert(1)>");
+    assert.equal(
+      linked.children[0].children[0].textContent,
+      "<img src=x onerror=alert(1)>",
+    );
     assert.equal(linked.children[1], " — Animator");
 
     const plain = target.children[1];

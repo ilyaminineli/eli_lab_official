@@ -129,7 +129,8 @@ export const PUBLIC_WORKS = [
     category: "animation",
     thumbnail: "/images/workinprogress 750x500.png",
     alt: "Bogorodskoe animation archive preview",
-    description: "Experimental short film created in 2022 with Julia Baranyuk (Takismana).",
+    description:
+      "Experimental short film created in 2022 with Julia Baranyuk (Takismana).",
     indexable: true,
     showInDirectory: true,
     featured: false,

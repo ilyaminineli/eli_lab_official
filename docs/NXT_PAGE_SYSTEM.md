@@ -99,7 +99,6 @@ The Figma composition replaces preview imagery only. Ordinary standalone `img-re
 - Carousel source images stay mounted inside their original Bootstrap `.item` nodes for loading, alt text and slide ownership. Previous/next controls and slide count remain intact.
 - Typography remains MS UI Gothic for English label text, Meiryo UI for Japanese title/signature, and Noto Sans JP for the date.
 
-
 ## Carousel and ntitle contract
 
 The homepage and text-effects header use:

@@ -11,24 +11,37 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { PUBLIC_WORKS, SITE_ORIGIN } from "../data/public-works.mjs";
 
-const DEFAULT_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const DEFAULT_ROOT = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  "..",
+);
 
 function attributes(tag) {
   const result = {};
-  for (const match of tag.matchAll(/([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g)) {
+  for (const match of tag.matchAll(
+    /([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g,
+  )) {
     result[match[1].toLowerCase()] = match[2] ?? match[3] ?? match[4] ?? "";
   }
   return result;
 }
 
 function decodePath(value) {
-  try { return decodeURIComponent(value); }
-  catch { return value; }
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return value;
+  }
 }
 
 function localFile(value, root, sourceFile = null, siteOrigin = SITE_ORIGIN) {
   if (!value || /^(?:[a-z][a-z\d+.-]*:|\/\/|data:|blob:|#)/i.test(value)) {
-    return { local: false, exists: true, file: null, kind: "external-or-empty" };
+    return {
+      local: false,
+      exists: true,
+      file: null,
+      kind: "external-or-empty",
+    };
   }
 
   // Resolve like a browser URL. Excess ".." path segments clamp at the origin
@@ -88,14 +101,18 @@ function thumbnailReport(work, root, siteOrigin) {
     if (!value) return [];
     const resolved = localFile(value, root, null, siteOrigin);
     const isGeneric = /(?:^|\/)workinprogress(?:[ ._-]|$)/i.test(String(value));
-    return [{
-      field,
-      value,
-      local: resolved.local,
-      exists: resolved.exists,
-      file: resolved.file ? path.relative(root, resolved.file).split(path.sep).join("/") : null,
-      genericPlaceholderByFilename: isGeneric,
-    }];
+    return [
+      {
+        field,
+        value,
+        local: resolved.local,
+        exists: resolved.exists,
+        file: resolved.file
+          ? path.relative(root, resolved.file).split(path.sep).join("/")
+          : null,
+        genericPlaceholderByFilename: isGeneric,
+      },
+    ];
   });
 }
 
@@ -108,39 +125,50 @@ export function buildArtisticContentAudit(options = {}) {
 
   for (const work of works) {
     const file = routeFile(work.route, root);
-    const pageExists = Boolean(file && fs.existsSync(file) && fs.statSync(file).isFile());
+    const pageExists = Boolean(
+      file && fs.existsSync(file) && fs.statSync(file).isFile(),
+    );
     let page = null;
     if (pageExists) {
       const source = fs.readFileSync(file, "utf8");
       const active = source.replace(/<!--[\s\S]*?-->/g, "");
       const h1 = active.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1] || "";
-      const title = active.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1] || "";
-      const imageElements = [...active.matchAll(/<img\b[^>]*>/gi)].map((match) => {
-        const attrs = attributes(match[0]);
-        const resolved = localFile(attrs.src, root, file, origin);
-        return {
-          src: attrs.src || "",
-          alt: attrs.alt || "",
-          local: resolved.local,
-          exists: resolved.exists,
-          file: resolved.file ? path.relative(root, resolved.file).split(path.sep).join("/") : null,
-        };
-      });
+      const title =
+        active.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1] || "";
+      const imageElements = [...active.matchAll(/<img\b[^>]*>/gi)].map(
+        (match) => {
+          const attrs = attributes(match[0]);
+          const resolved = localFile(attrs.src, root, file, origin);
+          return {
+            src: attrs.src || "",
+            alt: attrs.alt || "",
+            local: resolved.local,
+            exists: resolved.exists,
+            file: resolved.file
+              ? path.relative(root, resolved.file).split(path.sep).join("/")
+              : null,
+          };
+        },
+      );
       page = {
         file: path.relative(root, file).split(path.sep).join("/"),
         title: textFromMarkup(title),
         h1: textFromMarkup(h1),
         imageCount: imageElements.length,
         images: imageElements,
-        emptyAltCount: imageElements.filter((image) => !image.alt.trim()).length,
-        missingLocalImages: imageElements.filter((image) => image.local && !image.exists),
+        emptyAltCount: imageElements.filter((image) => !image.alt.trim())
+          .length,
+        missingLocalImages: imageElements.filter(
+          (image) => image.local && !image.exists,
+        ),
       };
     }
 
     const thumbnails = thumbnailReport(work, root, origin);
     for (const thumbnail of thumbnails) {
       if (!thumbnail.local || !thumbnail.file) continue;
-      if (!thumbnailOwners.has(thumbnail.file)) thumbnailOwners.set(thumbnail.file, new Set());
+      if (!thumbnailOwners.has(thumbnail.file))
+        thumbnailOwners.set(thumbnail.file, new Set());
       thumbnailOwners.get(thumbnail.file).add(work.id);
     }
 
@@ -161,14 +189,32 @@ export function buildArtisticContentAudit(options = {}) {
   }
 
   const missingPages = records.filter((record) => !record.pageExists);
-  const missingThumbnails = records.flatMap((record) => record.thumbnails
-    .filter((thumbnail) => thumbnail.local && !thumbnail.exists)
-    .map((thumbnail) => ({ id: record.id, route: record.route, ...thumbnail })));
-  const genericPlaceholders = records.flatMap((record) => record.thumbnails
-    .filter((thumbnail) => thumbnail.genericPlaceholderByFilename)
-    .map((thumbnail) => ({ id: record.id, title: record.title, route: record.route, ...thumbnail })));
-  const brokenPageImages = records.flatMap((record) => (record.page?.missingLocalImages || [])
-    .map((image) => ({ id: record.id, route: record.route, ...image })));
+  const missingThumbnails = records.flatMap((record) =>
+    record.thumbnails
+      .filter((thumbnail) => thumbnail.local && !thumbnail.exists)
+      .map((thumbnail) => ({
+        id: record.id,
+        route: record.route,
+        ...thumbnail,
+      })),
+  );
+  const genericPlaceholders = records.flatMap((record) =>
+    record.thumbnails
+      .filter((thumbnail) => thumbnail.genericPlaceholderByFilename)
+      .map((thumbnail) => ({
+        id: record.id,
+        title: record.title,
+        route: record.route,
+        ...thumbnail,
+      })),
+  );
+  const brokenPageImages = records.flatMap((record) =>
+    (record.page?.missingLocalImages || []).map((image) => ({
+      id: record.id,
+      route: record.route,
+      ...image,
+    })),
+  );
   const sharedThumbnails = [...thumbnailOwners.entries()]
     .filter(([, owners]) => owners.size > 1)
     .map(([file, owners]) => ({ file, workIds: [...owners].sort() }))
@@ -178,23 +224,42 @@ export function buildArtisticContentAudit(options = {}) {
     works: records.length,
     pagesPresent: records.filter((record) => record.pageExists).length,
     missingPages: missingPages.length,
-    declaredThumbnailFiles: records.reduce((sum, record) => sum + record.thumbnails.length, 0),
-    declaredThumbnailFilesPresent: records.reduce((sum, record) => sum + record.thumbnails.filter((item) => item.local && item.exists).length, 0),
+    declaredThumbnailFiles: records.reduce(
+      (sum, record) => sum + record.thumbnails.length,
+      0,
+    ),
+    declaredThumbnailFilesPresent: records.reduce(
+      (sum, record) =>
+        sum +
+        record.thumbnails.filter((item) => item.local && item.exists).length,
+      0,
+    ),
     missingThumbnails: missingThumbnails.length,
     genericPlaceholderThumbnails: genericPlaceholders.length,
     sharedThumbnailGroups: sharedThumbnails.length,
-    pagesWithImages: records.filter((record) => record.page?.imageCount > 0).length,
-    pagesWithNoStaticImages: records.filter((record) => record.page && record.page.imageCount === 0).length,
-    pageImagesWithEmptyAlt: records.reduce((sum, record) => sum + (record.page?.emptyAltCount || 0), 0),
+    pagesWithImages: records.filter((record) => record.page?.imageCount > 0)
+      .length,
+    pagesWithNoStaticImages: records.filter(
+      (record) => record.page && record.page.imageCount === 0,
+    ).length,
+    pageImagesWithEmptyAlt: records.reduce(
+      (sum, record) => sum + (record.page?.emptyAltCount || 0),
+      0,
+    ),
     brokenPageImages: brokenPageImages.length,
-    nonindexableRecords: records.filter((record) => record.public && !record.indexable).length,
-    nonDirectoryRecords: records.filter((record) => record.public && !record.showInDirectory).length,
+    nonindexableRecords: records.filter(
+      (record) => record.public && !record.indexable,
+    ).length,
+    nonDirectoryRecords: records.filter(
+      (record) => record.public && !record.showInDirectory,
+    ).length,
   };
 
   return {
     generatedAt: new Date().toISOString(),
     siteOrigin: origin,
-    evidenceBoundary: "File presence and page references are structural evidence only; they do not verify artwork identity, authorship, date, medium, attribution or that an image depicts the titled work.",
+    evidenceBoundary:
+      "File presence and page references are structural evidence only; they do not verify artwork identity, authorship, date, medium, attribution or that an image depicts the titled work.",
     summary,
     records,
     missingPages,
@@ -213,22 +278,37 @@ async function main() {
     fs.mkdirSync(path.dirname(output), { recursive: true });
     fs.writeFileSync(output, JSON.stringify(report, null, 2) + "\n", "utf8");
   }
-  console.log(JSON.stringify({
-    summary: report.summary,
-    missingPages: report.missingPages,
-    missingThumbnails: report.missingThumbnails,
-    genericPlaceholders: report.genericPlaceholders,
-    sharedThumbnails: report.sharedThumbnails,
-    brokenPageImages: report.brokenPageImages,
-  }, null, 2));
-  if (report.summary.missingPages || report.summary.missingThumbnails || report.summary.brokenPageImages) {
+  console.log(
+    JSON.stringify(
+      {
+        summary: report.summary,
+        missingPages: report.missingPages,
+        missingThumbnails: report.missingThumbnails,
+        genericPlaceholders: report.genericPlaceholders,
+        sharedThumbnails: report.sharedThumbnails,
+        brokenPageImages: report.brokenPageImages,
+      },
+      null,
+      2,
+    ),
+  );
+  if (
+    report.summary.missingPages ||
+    report.summary.missingThumbnails ||
+    report.summary.brokenPageImages
+  ) {
     process.exitCode = 1;
   }
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (
+  process.argv[1] &&
+  path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)
+) {
   main().catch((error) => {
-    console.error("Artistic content audit failed: " + (error.stack || error.message));
+    console.error(
+      "Artistic content audit failed: " + (error.stack || error.message),
+    );
     process.exitCode = 1;
   });
 }

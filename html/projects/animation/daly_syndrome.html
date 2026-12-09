@@ -1,136 +1,215 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="x-ua-compatible" content="ie=edge" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Daly Syndrome — Animation Project | Ilya Minin (Eli)</title>
+    <meta
+      name="description"
+      content="Daly Syndrome is an animation project in development, documented in the eli_lab archive by Ilya Minin (Eli)."
+    />
+    <link href="../../../css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../../../css/modern-business.css" rel="stylesheet" />
+    <link
+      href="../../../font-awesome/css/font-awesome.min.css"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="eli_lab" />
+    <meta
+      property="og:title"
+      content="Daly Syndrome — Animation Project | Ilya Minin (Eli)"
+    />
+    <meta
+      property="og:description"
+      content="Daly Syndrome is an animation project in development, documented in the eli_lab archive by Ilya Minin (Eli)."
+    />
+    <meta name="twitter:card" content="summary" />
+    <meta
+      name="twitter:title"
+      content="Daly Syndrome — Animation Project | Ilya Minin (Eli)"
+    />
+    <meta
+      name="twitter:description"
+      content="Daly Syndrome is an animation project in development, documented in the eli_lab archive by Ilya Minin (Eli)."
+    />
+    <link
+      rel="canonical"
+      href="https://elilab.vercel.app/html/projects/animation/daly_syndrome.html"
+    />
+    <meta name="author" content="Ilya Minin (Eli)" />
+    <meta name="robots" content="index, follow" />
+    <meta
+      property="og:url"
+      content="https://elilab.vercel.app/html/projects/animation/daly_syndrome.html"
+    />
 
-<head>
-  <meta charset="utf-8">
-  <meta http-equiv="x-ua-compatible" content="ie=edge">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Daly Syndrome — Animation Project | Ilya Minin (Eli)</title>
-    <meta name="description" content="Daly Syndrome is an animation project in development, documented in the eli_lab archive by Ilya Minin (Eli).">
-  <link href="../../../css/bootstrap.min.css" rel="stylesheet" />
-  <link href="../../../css/modern-business.css" rel="stylesheet" />
-  <link href="../../../font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css" />
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="eli_lab">
-  <meta property="og:title" content="Daly Syndrome — Animation Project | Ilya Minin (Eli)">
-  <meta property="og:description" content="Daly Syndrome is an animation project in development, documented in the eli_lab archive by Ilya Minin (Eli).">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Daly Syndrome — Animation Project | Ilya Minin (Eli)">
-  <meta name="twitter:description" content="Daly Syndrome is an animation project in development, documented in the eli_lab archive by Ilya Minin (Eli).">
-  <link rel="canonical" href="https://elilab.vercel.app/html/projects/animation/daly_syndrome.html">
-  <meta name="author" content="Ilya Minin (Eli)">
-  <meta name="robots" content="index, follow">
-  <meta property="og:url" content="https://elilab.vercel.app/html/projects/animation/daly_syndrome.html">
-  
-    <meta property="og:image" content="https://elilab.vercel.app/images/Daly%20Syndrome/firstencounter.png">
-  <meta property="og:image:alt" content="Daly Syndrome — Animation Project | Ilya Minin (Eli)">
-  <meta name="twitter:image" content="https://elilab.vercel.app/images/Daly%20Syndrome/firstencounter.png">
-  <meta name="twitter:image:alt" content="Daly Syndrome — Animation Project | Ilya Minin (Eli)">
-</head>
+    <meta
+      property="og:image"
+      content="https://elilab.vercel.app/images/Daly%20Syndrome/firstencounter.png"
+    />
+    <meta
+      property="og:image:alt"
+      content="Daly Syndrome — Animation Project | Ilya Minin (Eli)"
+    />
+    <meta
+      name="twitter:image"
+      content="https://elilab.vercel.app/images/Daly%20Syndrome/firstencounter.png"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="Daly Syndrome — Animation Project | Ilya Minin (Eli)"
+    />
+  </head>
 
-<body>
-  <nav class="navbar navbar-inverse navbar-fixed-top" role="navigation" id="main-nav"></nav>
-  <main id="main-content" class="container eli-page eli-page-work" data-nxt-shell="v1">
-    <div class="row">
-      <div class="col-lg-12">
-        <h1 class="page-header">Daly Syndrome</h1>
-        <ol class="breadcrumb"></ol>
+  <body>
+    <nav
+      class="navbar navbar-inverse navbar-fixed-top"
+      role="navigation"
+      id="main-nav"
+    ></nav>
+    <main
+      id="main-content"
+      class="container eli-page eli-page-work"
+      data-nxt-shell="v1"
+    >
+      <div class="row">
+        <div class="col-lg-12">
+          <h1 class="page-header">Daly Syndrome</h1>
+          <ol class="breadcrumb"></ol>
+        </div>
       </div>
-    </div>
 
-    <div class="row">
-      <div class="col-md-8">
-        <div id="my-carousel-container"></div>
-        
-        <script>
-          document.addEventListener('DOMContentLoaded', () => {
-            createCarousel([
-              '../../../images/Daly Syndrome/daly_scrn_1.png',
-              '../../../images/Daly Syndrome/daly_scrn_2.png',
-              '../../../images/Daly Syndrome/daly_scrn_3.png',
-              '../../../images/Daly Syndrome/daly_scrn_4.png'
-            ], 'my-carousel-container');
+      <div class="row">
+        <div class="col-md-8">
+          <div id="my-carousel-container"></div>
+
+          <script>
+            document.addEventListener("DOMContentLoaded", () => {
+              createCarousel(
+                [
+                  "../../../images/Daly Syndrome/daly_scrn_1.png",
+                  "../../../images/Daly Syndrome/daly_scrn_2.png",
+                  "../../../images/Daly Syndrome/daly_scrn_3.png",
+                  "../../../images/Daly Syndrome/daly_scrn_4.png",
+                ],
+                "my-carousel-container",
+              );
+            });
+          </script>
+        </div>
+        <div class="col-md-4">
+          <p>
+            <strong><a href="/html/nav/about.html">Eli</a></strong> — Director,
+            Screenwriter
+          </p>
+          <p>
+            <strong
+              ><a href="/html/projects/collaborations/blikk.html"
+                >Blikk</a
+              ></strong
+            >
+            — Animator, Rendering
+          </p>
+          <p>
+            <strong
+              ><a href="/html/projects/collaborations/nipagana.html"
+                >Spalah</a
+              ></strong
+            >
+            — Production Designer, Technologist
+          </p>
+          <p>
+            <strong
+              ><a href="/html/projects/collaborations/romaner.html"
+                >Romaner</a
+              ></strong
+            >
+            — Consultant, Support
+          </p>
+          <p>
+            <strong
+              ><a href="/html/projects/collaborations/marysia_izdebska.html"
+                >Marusia Izdebska</a
+              ></strong
+            >
+            — Voiceover, Support
+          </p>
+          <p>
+            <strong
+              ><a href="/html/projects/collaborations/sasha_e__b.html"
+                >e/6</a
+              ></strong
+            >
+            — SFX, Soundtrack
+          </p>
+          <p><strong>2023</strong></p>
+        </div>
+        <hr />
+
+        <div class="container" id="history-container"></div>
+
+        <script type="module" defer>
+          import { createHistoryBlocks } from "../../../js/content-section.js";
+          document.addEventListener("DOMContentLoaded", () => {
+            createHistoryBlocks(
+              [
+                {
+                  iconClass: "fa-camera",
+                  linkUrl: "../../../html/workinprogress.html",
+                  imgSrc: "../../../images/Daly Syndrome/firstencounter.png",
+                  imgAlt: "",
+                  headingText: "Early versions and technical screenshots",
+                  paragraphs: [
+                    "&nbsp; &nbsp;- Showcase of early screenshots and concept arts from the project",
+                    "&nbsp; &nbsp;- Sneak peek into the visual style, characters, and environments of the animated world",
+                    "&nbsp; &nbsp;- Evolution of the art direction",
+                  ],
+                },
+                {
+                  iconClass: "fa-film",
+                  linkUrl: "../../../html/workinprogress.html",
+                  imgSrc: "../../../images/workinprogress 600x300.png",
+                  imgAlt: "",
+                  headingText: "Models, Locations, Documents",
+                  paragraphs: [
+                    "&nbsp; &nbsp;- 3D models created for the cartoon, including characters, props, and scenery.",
+                    "&nbsp; &nbsp;- Gifferent locations highlights and behind-the-scenes details.",
+                    "&nbsp; &nbsp;- Character bios, storyboards, and world-building materials.",
+                  ],
+                },
+                {
+                  iconClass: "fa-file-text",
+                  linkUrl: "../../../html/workinprogress.html",
+                  imgSrc: "../../../images/workinprogress 600x300.png",
+                  imgAlt: "",
+                  headingText: "Technical bugs and jokes",
+                  paragraphs: [
+                    "&nbsp; &nbsp;- Bloopers and humorous moments from the creative journey.",
+                  ],
+                },
+              ],
+              "history-container",
+            );
           });
         </script>
       </div>
-      <div class="col-md-4">
-          <p><strong><a href="/html/nav/about.html">Eli</a></strong> — Director, Screenwriter</p>
-          <p><strong><a href="/html/projects/collaborations/blikk.html">Blikk</a></strong> — Animator, Rendering</p>
-          <p><strong><a href="/html/projects/collaborations/nipagana.html">Spalah</a></strong> — Production Designer, Technologist</p>
-          <p><strong><a href="/html/projects/collaborations/romaner.html">Romaner</a></strong> — Consultant, Support</p>
-          <p><strong><a href="/html/projects/collaborations/marysia_izdebska.html">Marusia Izdebska</a></strong> — Voiceover, Support</p>
-          <p><strong><a href="/html/projects/collaborations/sasha_e__b.html">e/6</a></strong> — SFX, Soundtrack</p>
-          <p><strong>2023</strong></p>
-        </div>
-      <hr />
-
-      <div class="container" id="history-container"></div>
-      
-      <script type="module" defer>
-        import { createHistoryBlocks } from '../../../js/content-section.js';
-        document.addEventListener('DOMContentLoaded', () => {
-          createHistoryBlocks([
-            {
-              iconClass: 'fa-camera',
-              linkUrl: '../../../html/workinprogress.html',
-              imgSrc: '../../../images/Daly Syndrome/firstencounter.png',
-              imgAlt: '',
-              headingText: 'Early versions and technical screenshots',
-              paragraphs: [
-                '&nbsp; &nbsp;- Showcase of early screenshots and concept arts from the project',
-                '&nbsp; &nbsp;- Sneak peek into the visual style, characters, and environments of the animated world',
-                '&nbsp; &nbsp;- Evolution of the art direction',
-              ],
-            },
-            {
-              iconClass: 'fa-film',
-              linkUrl: '../../../html/workinprogress.html',
-              imgSrc: '../../../images/workinprogress 600x300.png',
-              imgAlt: '',
-              headingText: 'Models, Locations, Documents',
-              paragraphs: [
-                '&nbsp; &nbsp;- 3D models created for the cartoon, including characters, props, and scenery.',
-                '&nbsp; &nbsp;- Gifferent locations highlights and behind-the-scenes details.',
-                '&nbsp; &nbsp;- Character bios, storyboards, and world-building materials.',
-              ],
-            },
-            {
-              iconClass: 'fa-file-text',
-              linkUrl: '../../../html/workinprogress.html',
-              imgSrc: '../../../images/workinprogress 600x300.png',
-              imgAlt: '',
-              headingText: 'Technical bugs and jokes',
-              paragraphs: [
-                '&nbsp; &nbsp;- Bloopers and humorous moments from the creative journey.',
-              ],
-            },
-          ], 'history-container');
-        });
-      </script>
-
-      </div>
-<footer>
+      <footer>
         <div class="row">
           <div class="col-lg-12">
             <p>&copy; eli_lab 2027</p>
           </div>
         </div>
       </footer>
-</main>
+    </main>
 
-    
-    
-    
-    
-    
-    
-    
-<script src="../../../js/jquery.js"></script>
-  <script src="../../../js/bootstrap.min.js"></script>
-  <script src="../../../js/my-carousel.js"></script>
-  <script src="../../../js/nav-menu.js" defer></script>
-  <script src="../../../js/breadcrumb.js" defer></script>
-  <script src="../../../js/breadcrumb-map.js" defer></script>
-</body>
-
+    <script src="../../../js/jquery.js"></script>
+    <script src="../../../js/bootstrap.min.js"></script>
+    <script src="../../../js/my-carousel.js"></script>
+    <script src="../../../js/nav-menu.js" defer></script>
+    <script src="../../../js/breadcrumb.js" defer></script>
+    <script src="../../../js/breadcrumb-map.js" defer></script>
+  </body>
 </html>

@@ -70,17 +70,29 @@ test("video gallery preserves grouped Bootstrap-era structure and safe record te
     assert.equal(first.className, "video-item");
     assert.equal(first.attributes.role, "listitem");
     assert.equal(first.children[0].children[0].tagName, "IFRAME");
-    assert.equal(first.children[0].children[0].src, "https://www.youtube.com/embed/example");
-    assert.equal(first.children[0].children[0].title, "<script>not markup</script>");
+    assert.equal(
+      first.children[0].children[0].src,
+      "https://www.youtube.com/embed/example",
+    );
+    assert.equal(
+      first.children[0].children[0].title,
+      "<script>not markup</script>",
+    );
     assert.equal(first.children[0].children[0].loading, "lazy");
     assert.equal(first.children[0].children[0].allowFullscreen, true);
     assert.equal(first.children[1].textContent, "<script>not markup</script>");
-    assert.equal(first.children[2].textContent, "Description stays plain text.");
+    assert.equal(
+      first.children[2].textContent,
+      "Description stays plain text.",
+    );
 
     const second = grid.children[1];
     assert.equal(second.children.length, 2);
     assert.equal(second.children[0].tagName, "H3");
-    assert.equal(second.children[0].textContent, "Archive record without an embed");
+    assert.equal(
+      second.children[0].textContent,
+      "Archive record without an embed",
+    );
   } finally {
     if (previous === undefined) delete globalThis.document;
     else globalThis.document = previous;

@@ -36,6 +36,7 @@ The supplementary scripts/site-audit.mjs and tests/site-contract.test.mjs transf
 Status: active page shells are normalized to NXT v1 except the documented homepage exception; non-work routes and reachable dependencies have explicit policy coverage.
 
 Existing coverage:
+
 - NXT v1 defines one nav#main-nav, one main#main-content.container[data-nxt-shell="v1"], one H1, shared footer and ordered shared dependencies.
 - tests/page-shells.test.mjs checks active HTML page shells, script order, local script/module references and div balance.
 - scripts/validate-site.mjs validates public-route metadata and local references.
@@ -43,11 +44,13 @@ Existing coverage:
 - scripts/route-dependency-inventory.mjs inventories active routes, separates old_pages and templates, compares routes with the manifest, and resolves HTML, CSS, JavaScript and manifest media-path references. CI uploads its JSON report.
 
 Remaining:
+
 - Review the route/dependency artifact after each route or asset change; CI now fails unclassified active routes, stale policy entries, unresolved reachable dependencies and metadata gaps.
 - Keep index.html as the sole narrowly scoped shell exception; review it by its recorded date.
 - Normalize only confirmed shell/dependency inconsistencies; retain valid legacy entry points and page-specific layout.
 
 Acceptance:
+
 - Every active route passes NXT shell requirements or has a narrow documented exception.
 - Historical pages are classified and are not mistaken for active routes.
 - New broken references and duplicate IDs/metadata fail checks.
@@ -58,11 +61,13 @@ Acceptance:
 Status: shared image/text/link/container primitives cover the project grid, animation rows, art-practice/photo collections, collaborator lists, event records and grouped video galleries. Legacy carousel controls now use DOM-created icon nodes rather than HTML strings, with dedicated DOM regression coverage; compatibility adapters remain intentionally thin while page-family call sites are retired.
 
 Current foundation:
+
 - data/public-works.mjs contains structured directory and work records, publication state, indexability, thumbnails and editorial descriptions.
 - js/portfolio-core.js normalizes manifest fields and historical aliases, creates safe DOM nodes, and leaves missing routes absent instead of creating href="#".
 - projects_3.js, animaContent.js, artPracticeGallery.js, event-records.js, collaborators.js and videoGallery.js now use the shared core. projects_4.js, projects_text.js, exhibitions.js and liveEvents.js remain compatibility adapters.
 
 Target record contract, extending the existing manifest incrementally:
+
 - id: stable record key.
 - title, description and category.
 - route: canonical local page route.
@@ -74,6 +79,7 @@ Target record contract, extending the existing manifest incrementally:
 - provenance/editorialNotes: internal verification context, not automatically rendered.
 
 Target render patterns:
+
 - project/directory card grid;
 - feature or editorial project list;
 - project detail;
@@ -83,6 +89,7 @@ Target render patterns:
 - biography/timeline and prose sections.
 
 Migration:
+
 - Consolidate image, text and link creation behind portfolio-core.js.
 - Keep current Bootstrap row/column composition.
 - Migrate one page family at a time; do not change unrelated content in the same pass.
@@ -91,6 +98,7 @@ Migration:
 - Missing metadata must be omitted or explicitly labelled; never invent filler.
 
 Acceptance:
+
 - Migrated renderers share validation, accessible markup and media handling.
 - Existing routes, visual layout and record content remain stable.
 - No empty anchors, duplicate IDs or nested interactive controls.
@@ -105,12 +113,14 @@ Canonical source: templates/NXT_PAGE_TEMPLATE.html.
 The NXT system defines project detail, photo series, collaboration, performance and exhibition patterns. tests/nxt-template.test.mjs protects the versioned shell and pattern snippets.
 
 Remaining:
+
 - Keep docs/NXT_PAGE_SYSTEM.md, docs/PAGE_SHELL_CONTRACT.md and template tests synchronized.
 - Template tests cover optional-pattern comment boundaries, placeholder replacement, metadata uniqueness and root/category/nested-detail path depth.
 - Keep the template copy checklist short and usable.
 - Ensure future pages are copied from NXT rather than arbitrary legacy pages.
 
 Acceptance:
+
 - A copied page passes npm run build, npm test and npm run qa:browser.
 - No RELATIVE_ROOT, generic example content or duplicate pattern snippets remain in published pages.
 - All paths resolve at root, category and nested-detail depths.
@@ -120,18 +130,21 @@ Acceptance:
 Status: 60 work/directory routes remain in the public manifest; 16 non-work routes are separately classified, noindexed and excluded from sitemap output.
 
 Existing coverage:
+
 - data/public-works.mjs is the source of public directory and work routes.
 - scripts/generate-sitemap.mjs validates the manifest and generates XML.
 - scripts/validate-site.mjs checks canonical URLs, metadata, indexability, robots, sitemap coverage and referenced local assets.
 - scripts/site-audit.mjs adds a broader active-HTML pass; scripts/route-dependency-inventory.mjs also scans non-manifest active routes and CSS/JS dependencies.
 
 Remaining:
+
 - Keep data/route-classifications.json synchronized when a non-work route is added, retired or promoted into the work manifest.
 - Resolve missing reachable local dependencies and document generated/dynamic references instead of excluding whole directories.
 - Audit case-sensitive paths and filenames containing spaces/non-ASCII characters.
 - Keep noindex archival records discoverable internally but out of sitemap output.
 
 Acceptance:
+
 - Sitemap routes exactly match intended published/indexable records.
 - Public routes have one canonical URL, correct robots policy and valid metadata.
 - All local assets resolve or are explicitly documented as external/dynamic.
@@ -142,6 +155,7 @@ Acceptance:
 Status: all 41 manifest work pages and all 38 declared thumbnail files are present, with zero broken image references and zero empty alt attributes. Three page-backed preview assignments were corrected: Autoportrait now uses its own digital portrait; Tanerlach uses its historical page-selected preview; Lab Announcement 3 uses the cover linked beside its release title in the archive. Four generic WIP previews remain for Bogorodskoe, 山は覚えている, しあわせがこわい and Someone's voice. The remaining three shared-thumbnail groups are documented as two page-related associations plus one unresolved WIP group. Latest full CI on commit `b140acc19f409d3bfd262a88b8c92181800f28cb`: run [48327341744](https://github.com/ilyaminineli/eli_lab_official/actions/runs/48327341744), 49/49 tests passed and browser QA reported zero findings across 120 checks. See docs/ARTISTIC_CONTENT_INVENTORY.md and the CI `artistic-content-audit.json` artifact.
 
 Priority clusters:
+
 - Animation: EWP, Daly Syndrome, Get Hit Below, Bogorodskoe, The Last Day of Kasane Teto, Triple Baka, 山は覚えている and the Tetopocalypsis image cluster.
 - CGI/3D: 3D Essentials (2020–2021), semi-spatial_apartment, Bloody, CG Teto, graphics, Bonza, motion-design, online-shop and other design material.
 - Physical/art practice: No Skin, Jewish gift, painting, mixed technique, single photos, photoseries and Serial Experiments Lens.
@@ -150,6 +164,7 @@ Priority clusters:
 - Collaborations, exhibitions, performances and live events: reconcile page content, source text and image evidence.
 
 Editorial rules:
+
 - One project may have many images; one image cluster does not automatically equal one project.
 - Do not make every export variant into its own record.
 - Do not infer authorship or participant roles from file paths.
@@ -158,6 +173,7 @@ Editorial rules:
 - Promote records to indexable/public status only when identity, content and page are defensible.
 
 Acceptance:
+
 - Every public directory card points to a verified page or clearly labelled archive record.
 - The manifest distinguishes public visibility, indexability, featured state and directory inclusion.
 - Every manifest record has a present local page and every declared local preview exists; preview identity, empty-alt descriptions and all factual metadata remain subject to source proof.
@@ -168,6 +184,7 @@ Acceptance:
 Status: first source-reconciliation register created; factual confirmation and taxonomy remain. See docs/BIOGRAPHY_SOURCE_RECONCILIATION.md.
 
 Target structure:
+
 - About/current practice;
 - artist statement;
 - biography;
@@ -180,6 +197,7 @@ Target structure:
 - documentation/historical archive.
 
 Acceptance:
+
 - Historical factual claims retain traceable source context.
 - Conflicting dates and spellings remain flagged rather than silently reconciled.
 - Current practice is distinguished from historical identity and older archive material.
@@ -190,6 +208,7 @@ Acceptance:
 Status: full CI is green on commit `b140acc19f409d3bfd262a88b8c92181800f28cb` (run [48327341744](https://github.com/ilyaminineli/eli_lab_official/actions/runs/48327341744)). The run passed 49/49 Node tests, strict route/dependency inventory, the manifest-backed artistic audit and 120 browser route/viewport checks. Browser QA reported zero axe violations, horizontal overflows, broken links, failed assets, page errors, canonical failures or failed interactions. The workflow is pinned to Ubuntu 24.04 to keep Playwright's system-dependency installation stable.
 
 Existing coverage:
+
 - Node 22 workflow on dev pushes and PRs; hosted runner pinned to Ubuntu 24.04.
 - Sitemap generation and source validation.
 - Node regression suite across the existing test files.
@@ -197,6 +216,7 @@ Existing coverage:
 - Browser screenshots and the whole-site route/dependency inventory are uploaded as workflow artifacts.
 
 Remaining:
+
 - Keep the latest green CI run and its route, artistic and browser evidence artifacts as the regression baseline for follow-up changes.
 - Review the 16 classified non-work archive routes when their historical credits or publication state are edited.
 - Expand tests around manifest-to-page consistency, route aliases, media references and NXT copying.
@@ -204,6 +224,7 @@ Remaining:
 - Keep physical-device and assistive-technology checks as explicit manual release gates.
 
 Acceptance:
+
 - CI passes on dev.
 - Failures identify the exact page, record or asset.
 - No production, real-device or screen-reader validation is claimed unless performed.

@@ -435,12 +435,10 @@ header.carousel .ntitle {
   margin-top: 30px;
 }
 
-
 /* Preserve the caption hierarchy while meeting normal-text contrast. */
 .thumbnail h3 small {
   color: #595959;
 }
-
 
 /* Unified-scale replacement for preview groups and multi-image galleries.
    The poster and site surface share the same paper tone. The entire Figma
@@ -572,7 +570,8 @@ header.carousel .ntitle {
   overflow: visible;
   transform: translateX(-50%);
   color: #252525;
-  font-family: "Meiryo UI", "Yu Gothic UI", "Yu Gothic", "Noto Sans JP", sans-serif;
+  font-family:
+    "Meiryo UI", "Yu Gothic UI", "Yu Gothic", "Noto Sans JP", sans-serif;
   font-style: normal;
   font-weight: 800;
   font-size: 132px;
@@ -589,7 +588,8 @@ header.carousel .ntitle {
   overflow: visible;
   transform: translateX(-50%);
   color: #252525;
-  font-family: "MS UI Gothic", "Meiryo UI", "Yu Gothic UI", "Yu Gothic", sans-serif;
+  font-family:
+    "MS UI Gothic", "Meiryo UI", "Yu Gothic UI", "Yu Gothic", sans-serif;
   font-style: normal;
   font-weight: 700;
   font-size: 78px;
@@ -635,7 +635,9 @@ header.carousel .ntitle {
   justify-content: center;
   box-sizing: border-box;
   color: #522c2d;
-  font-family: "Meiryo UI", "MS UI Gothic", "Yu Gothic UI", "Yu Gothic", "Noto Sans JP", sans-serif;
+  font-family:
+    "Meiryo UI", "MS UI Gothic", "Yu Gothic UI", "Yu Gothic", "Noto Sans JP",
+    sans-serif;
   font-style: normal;
   font-weight: 700;
   line-height: 1;
@@ -695,9 +697,15 @@ header.carousel .ntitle {
   line-height: 14px;
 }
 
-.eli-hover-label__date-year { top: 7.05px; }
-.eli-hover-label__date-month { top: 34.69px; }
-.eli-hover-label__date-day { top: 62.25px; }
+.eli-hover-label__date-year {
+  top: 7.05px;
+}
+.eli-hover-label__date-month {
+  top: 34.69px;
+}
+.eli-hover-label__date-day {
+  top: 62.25px;
+}
 
 .eli-hover-label__date-year-unit,
 .eli-hover-label__date-month-unit,
@@ -707,10 +715,18 @@ header.carousel .ntitle {
   line-height: 17px;
 }
 
-.eli-hover-label__date-year-unit { top: 20.46px; }
-.eli-hover-label__date-month-unit { top: 47.43px; }
-.eli-hover-label__date-day-unit { top: 74.55px; }
+.eli-hover-label__date-year-unit {
+  top: 20.46px;
+}
+.eli-hover-label__date-month-unit {
+  top: 47.43px;
+}
+.eli-hover-label__date-day-unit {
+  top: 74.55px;
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .eli-hover-label { transition: none; }
+  .eli-hover-label {
+    transition: none;
+  }
 }

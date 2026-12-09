@@ -4,7 +4,11 @@ import path from "node:path";
 import test from "node:test";
 
 const root = process.cwd();
-const documentPath = path.join(root, "docs", "BIOGRAPHY_SOURCE_RECONCILIATION.md");
+const documentPath = path.join(
+  root,
+  "docs",
+  "BIOGRAPHY_SOURCE_RECONCILIATION.md",
+);
 
 test("biography reconciliation keeps every cited tracked page and archive source resolvable", async () => {
   const source = await readFile(documentPath, "utf8");
@@ -13,7 +17,10 @@ test("biography reconciliation keeps every cited tracked page and archive source
   ].map((match) => match[1]);
   const uniqueReferences = [...new Set(references)];
 
-  assert.ok(uniqueReferences.length >= 10, "reconciliation should cite the underlying site pages");
+  assert.ok(
+    uniqueReferences.length >= 10,
+    "reconciliation should cite the underlying site pages",
+  );
   for (const reference of uniqueReferences) {
     await assert.doesNotReject(
       () => access(path.resolve(root, reference)),

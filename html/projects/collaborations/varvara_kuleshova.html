@@ -1,90 +1,114 @@
 <!doctype html>
 <html lang="en" class="no-js">
-
-<head>
-    <meta charset="utf-8">
-    <meta http-equiv="x-ua-compatible" content="ie=edge">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="x-ua-compatible" content="ie=edge" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Varvara Kuleshova — Collaboration Archive | eli_lab</title>
-  
-  <meta name="author" content="Ilya Minin (Eli)">
-  <meta name="robots" content="noindex, follow">
-  <link rel="canonical" href="https://elilab.vercel.app/html/projects/collaborations/varvara_kuleshova.html">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="eli_lab">
-  <meta property="og:title" content="Varvara Kuleshova — Collaboration Archive | eli_lab">
-  <meta property="og:description" content="Archive page currently filed under Collaborations with the heading &quot;Varvara Kuleshova&quot;. Historical attribution and related project associations remain under review.">
-  <meta property="og:url" content="https://elilab.vercel.app/html/projects/collaborations/varvara_kuleshova.html">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Varvara Kuleshova — Collaboration Archive | eli_lab">
-  <meta name="twitter:description" content="Archive page currently filed under Collaborations with the heading &quot;Varvara Kuleshova&quot;. Historical attribution and related project associations remain under review.">
-    <meta name="description" content="eli_lab">
-  <link href="../../../css/bootstrap.min.css" rel="stylesheet" />
+
+    <meta name="author" content="Ilya Minin (Eli)" />
+    <meta name="robots" content="noindex, follow" />
+    <link
+      rel="canonical"
+      href="https://elilab.vercel.app/html/projects/collaborations/varvara_kuleshova.html"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="eli_lab" />
+    <meta
+      property="og:title"
+      content="Varvara Kuleshova — Collaboration Archive | eli_lab"
+    />
+    <meta
+      property="og:description"
+      content='Archive page currently filed under Collaborations with the heading "Varvara Kuleshova". Historical attribution and related project associations remain under review.'
+    />
+    <meta
+      property="og:url"
+      content="https://elilab.vercel.app/html/projects/collaborations/varvara_kuleshova.html"
+    />
+    <meta name="twitter:card" content="summary" />
+    <meta
+      name="twitter:title"
+      content="Varvara Kuleshova — Collaboration Archive | eli_lab"
+    />
+    <meta
+      name="twitter:description"
+      content='Archive page currently filed under Collaborations with the heading "Varvara Kuleshova". Historical attribution and related project associations remain under review.'
+    />
+    <meta name="description" content="eli_lab" />
+    <link href="../../../css/bootstrap.min.css" rel="stylesheet" />
     <link href="../../../css/modern-business.css" rel="stylesheet" />
-    <link href="../../../font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css" />
-</head>
+    <link
+      href="../../../font-awesome/css/font-awesome.min.css"
+      rel="stylesheet"
+      type="text/css"
+    />
+  </head>
 
-<body>
-  <nav class="navbar navbar-inverse navbar-fixed-top" role="navigation" id="main-nav"></nav>
-    <main id="main-content" class="container eli-page eli-page-collaboration" data-nxt-shell="v1">
-        <div class="row">
+  <body>
+    <nav
+      class="navbar navbar-inverse navbar-fixed-top"
+      role="navigation"
+      id="main-nav"
+    ></nav>
+    <main
+      id="main-content"
+      class="container eli-page eli-page-collaboration"
+      data-nxt-shell="v1"
+    >
+      <div class="row">
+        <div class="col-lg-12">
+          <h1 class="page-header">Varvara Kuleshova</h1>
+          <ol class="breadcrumb"></ol>
+        </div>
+
+        <div id="portfolioContainer"></div>
+
+        <script type="module">
+          import { createPortfolioText } from "../../../js/projects_text.js";
+          document.addEventListener("DOMContentLoaded", () => {
+            createPortfolioText(
+              [
+                {
+                  link: "../../../../html/projects/audio/geztalt.html",
+                  imgSrc: "../../../../images/Geztalt/geztalt_scr_2.png",
+                  alt: "Geztålt",
+                  title: "Geztålt",
+                  description: `Gezt&aring;lt is a collaborative project that aims to explore cultural trends and static forms through artistic statements. It incorporates introspection and theoretical concepts to create deep conceptual interpretations of everyday experiences. Gezt&aring;lt also hosts electroacoustic and music parties, becoming pioneers of Eastern European hyperpop`,
+                },
+                {
+                  link: "../../../../html/projects/audio/eli.html",
+                  imgSrc: "../../../../images/eli_lab/eli_logo.png",
+                  alt: "eli_lab (Ilya Minin)",
+                  title: "eli_lab (Ilya Minin)",
+                  description: `Eli is an artist exploring diverse categories and forms of expression. He captivates his audience by meticulously attending to details, employing imaginative methods and uncommon materials to express emotions in paintings, sculptures and installations`,
+                },
+                {
+                  link: "../../../../html/projects/audio/tanerlach.html",
+                  imgSrc: "../../../../images/Geztalt/geztalt_scr_2.png",
+                  alt: "Tanerlach",
+                  title: "Tanerlach",
+                  description: "Electroacoustic pop project",
+                },
+              ],
+              "portfolioContainer",
+            );
+          });
+        </script>
+
+        <footer>
+          <div class="row">
             <div class="col-lg-12">
-                <h1 class="page-header">Varvara Kuleshova</h1>
-                <ol class="breadcrumb"></ol>
+              <p>&copy; eli_lab 2027</p>
             </div>
-
-            <div id="portfolioContainer"></div>
-            
-            <script type="module">
-                import { createPortfolioText } from '../../../js/projects_text.js';
-                document.addEventListener('DOMContentLoaded', () => {
-                    createPortfolioText([
-                        {
-                            link: '../../../../html/projects/audio/geztalt.html',
-                            imgSrc: '../../../../images/Geztalt/geztalt_scr_2.png',
-                            alt: 'Geztålt',
-                            title: 'Geztålt',
-                            description: `Gezt&aring;lt is a collaborative project that aims to explore cultural trends and static forms through artistic statements. It incorporates introspection and theoretical concepts to create deep conceptual interpretations of everyday experiences. Gezt&aring;lt also hosts electroacoustic and music parties, becoming pioneers of Eastern European hyperpop`
-                        },
-                        {
-                            link: '../../../../html/projects/audio/eli.html',
-                            imgSrc: '../../../../images/eli_lab/eli_logo.png',
-                            alt: 'eli_lab (Ilya Minin)',
-                            title: 'eli_lab (Ilya Minin)',
-                            description: `Eli is an artist exploring diverse categories and forms of expression. He captivates his audience by meticulously attending to details, employing imaginative methods and uncommon materials to express emotions in paintings, sculptures and installations`
-                        },
-                        {
-                            link: '../../../../html/projects/audio/tanerlach.html',
-                            imgSrc: '../../../../images/Geztalt/geztalt_scr_2.png',
-                            alt: 'Tanerlach',
-                            title: 'Tanerlach',
-                            description: 'Electroacoustic pop project'
-                        }
-                    ], 'portfolioContainer');
-                });
-            </script>
-
-
-            <footer>
-                <div class="row">
-                    <div class="col-lg-12">
-                        <p>&copy; eli_lab 2027</p>
-                    </div>
-                </div>
-            </footer>
-
-            
-            
-            
-            
-            
-            
-</div></main>
-<script src="../../../js/jquery.js"></script>
-  <script src="../../../js/bootstrap.min.js"></script>
-  <script src="../../../js/nav-menu.js"></script>
-  <script src="../../../js/breadcrumb.js"></script>
-  <script src="../../../js/breadcrumb-map.js"></script>
-</body>
-
+          </div>
+        </footer>
+      </div>
+    </main>
+    <script src="../../../js/jquery.js"></script>
+    <script src="../../../js/bootstrap.min.js"></script>
+    <script src="../../../js/nav-menu.js"></script>
+    <script src="../../../js/breadcrumb.js"></script>
+    <script src="../../../js/breadcrumb-map.js"></script>
+  </body>
 </html>

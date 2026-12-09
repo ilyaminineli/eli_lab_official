@@ -30,7 +30,10 @@ class FakeElement {
 }
 
 async function loadCarousel() {
-  const source = await readFile(new URL("../js/my-carousel.js", import.meta.url), "utf8");
+  const source = await readFile(
+    new URL("../js/my-carousel.js", import.meta.url),
+    "utf8",
+  );
   const target = new FakeElement("div");
   const document = {
     title: "Document title",
@@ -55,18 +58,19 @@ async function loadCarousel() {
 
 test("legacy image carousel builds accessible slides and controls with safe DOM nodes", async () => {
   const { createCarousel, target, source } = await loadCarousel();
-  createCarousel(
-    ["/images/one.jpg", "/images/two.jpg"],
-    "gallery-target",
-    ["A performer in a rehearsal room."],
-  );
+  createCarousel(["/images/one.jpg", "/images/two.jpg"], "gallery-target", [
+    "A performer in a rehearsal room.",
+  ]);
 
   const carousel = target.children[0];
   assert.equal(carousel.id, "carousel-gallery-target");
   assert.equal(carousel.className, "carousel slide");
   assert.equal(carousel.attributes.role, "region");
   assert.equal(carousel.attributes["aria-roledescription"], "carousel");
-  assert.equal(carousel.attributes["aria-label"], "Example project image gallery");
+  assert.equal(
+    carousel.attributes["aria-label"],
+    "Example project image gallery",
+  );
 
   const inner = carousel.children[0];
   assert.equal(inner.className, "carousel-inner");
@@ -93,7 +97,10 @@ test("legacy image carousel builds accessible slides and controls with safe DOM 
   const next = carousel.children[2];
   assert.equal(previous.attributes["aria-label"], "Previous image");
   assert.equal(previous.attributes["aria-controls"], carousel.id);
-  assert.equal(previous.children[0].className, "glyphicon glyphicon-chevron-left");
+  assert.equal(
+    previous.children[0].className,
+    "glyphicon glyphicon-chevron-left",
+  );
   assert.equal(previous.children[0].attributes["aria-hidden"], "true");
   assert.equal(next.attributes["aria-label"], "Next image");
   assert.equal(next.attributes["aria-controls"], carousel.id);
@@ -104,5 +111,7 @@ test("legacy image carousel builds accessible slides and controls with safe DOM 
 
 test("legacy image carousel exits cleanly when the target container is absent", async () => {
   const { createCarousel } = await loadCarousel();
-  assert.doesNotThrow(() => createCarousel(["/images/one.jpg"], "missing-target"));
+  assert.doesNotThrow(() =>
+    createCarousel(["/images/one.jpg"], "missing-target"),
+  );
 });

@@ -28,7 +28,9 @@ function appendDate(parent, value) {
 
 function appendImage(parent, record, item) {
   if (!item.image) return;
-  const media = createPortfolioImageLink(item, { imageClass: "img-responsive img-hover" });
+  const media = createPortfolioImageLink(item, {
+    imageClass: "img-responsive img-hover",
+  });
   if (!media) return;
   if (record.url || record.eventUrl) media.href = record.url || record.eventUrl;
   parent.appendChild(media);
@@ -46,10 +48,13 @@ function createArchiveRecord(record, kind, previewGroup) {
   );
   const row = element(
     "div",
-    "row eli-event-record eli-event-record-" + kind + (previewGroup ? " eli-image-preview-group" : ""),
+    "row eli-event-record eli-event-record-" +
+      kind +
+      (previewGroup ? " eli-image-preview-group" : ""),
   );
   const column = element("div", "col-md-8");
-  if (!previewGroup || !item.image) appendText(column, "h2", item.title, "display-1");
+  if (!previewGroup || !item.image)
+    appendText(column, "h2", item.title, "display-1");
   appendDate(column, record.date);
   appendImage(column, record, item);
   appendText(column, "p", record.description);
@@ -69,7 +74,8 @@ function createListingRecord(record, previewGroup) {
   );
   const row = element(
     "div",
-    "row eli-event-record eli-event-record-live" + (previewGroup ? " eli-image-preview-group" : ""),
+    "row eli-event-record eli-event-record-live" +
+      (previewGroup ? " eli-image-preview-group" : ""),
   );
   const dateColumn = element("div", "col-md-1 text-center");
   appendText(dateColumn, "p", record.date);
@@ -122,13 +128,15 @@ export function createEventRecords(records, target, options = {}) {
   const kind = options.kind || "event";
   container.replaceChildren();
   const entries = Array.isArray(records) ? records : [];
-  const previewGroup = entries.filter((record) =>
-    Boolean(record && (record.imgSrc || record.image || record.thumbnail))
-  ).length > 1;
+  const previewGroup =
+    entries.filter((record) =>
+      Boolean(record && (record.imgSrc || record.image || record.thumbnail)),
+    ).length > 1;
   entries.forEach((record, index) => {
-    const row = layout === "listing"
-      ? createListingRecord(record || {}, previewGroup)
-      : createArchiveRecord(record || {}, kind, previewGroup);
+    const row =
+      layout === "listing"
+        ? createListingRecord(record || {}, previewGroup)
+        : createArchiveRecord(record || {}, kind, previewGroup);
     container.appendChild(row);
     if (index < entries.length - 1) container.appendChild(element("hr"));
   });

@@ -16,7 +16,9 @@ export function renderArtPracticeSection(containerId, items) {
   const container = resolvePortfolioContainer(containerId);
   if (!container) return false;
   const entries = Array.isArray(items) ? items : [];
-  const previewImageCount = entries.filter((entry) => Boolean(normalizePortfolioItem(entry).image)).length;
+  const previewImageCount = entries.filter((entry) =>
+    Boolean(normalizePortfolioItem(entry).image),
+  ).length;
   const isPreviewGroup = previewImageCount > 1;
   container.replaceChildren();
 
@@ -25,7 +27,8 @@ export function renderArtPracticeSection(containerId, items) {
     const row = createPortfolioText(
       "div",
       "",
-      "row align-items-center art-practice-item" + (item.image && isPreviewGroup ? " eli-image-preview-group" : ""),
+      "row align-items-center art-practice-item" +
+        (item.image && isPreviewGroup ? " eli-image-preview-group" : ""),
     );
     const imageCol = createPortfolioText("div", "", "col-md-5");
     const image = createPortfolioImageLink(item, {
@@ -44,10 +47,12 @@ export function renderArtPracticeSection(containerId, items) {
       }
       titleCol.appendChild(heading);
     }
-    if (item.description) titleCol.appendChild(createPortfolioText("p", item.description));
+    if (item.description)
+      titleCol.appendChild(createPortfolioText("p", item.description));
     row.append(imageCol, titleCol);
     container.appendChild(row);
-    if (index < entries.length - 1) container.appendChild(document.createElement("hr"));
+    if (index < entries.length - 1)
+      container.appendChild(document.createElement("hr"));
   });
   return true;
 }
@@ -67,7 +72,9 @@ export function renderPhotoCollection(containerId, items, options = {}) {
     3: "col-md-4 col-sm-6",
   }[columns];
   const entries = Array.isArray(items)
-    ? items.map((entry) => normalizePortfolioItem(entry)).filter((entry) => entry.image)
+    ? items
+        .map((entry) => normalizePortfolioItem(entry))
+        .filter((entry) => entry.image)
     : [];
   container.replaceChildren();
   const row = createPortfolioText("div", "", "row photo-collection-grid");
@@ -83,9 +90,12 @@ export function renderPhotoCollection(containerId, items, options = {}) {
         caption.appendChild(createPortfolioText("h3", item.title));
       }
       if (item.year) {
-        caption.appendChild(createPortfolioText("small", item.year, "archive-year"));
+        caption.appendChild(
+          createPortfolioText("small", item.year, "archive-year"),
+        );
       }
-      if (item.description) caption.appendChild(createPortfolioText("p", item.description));
+      if (item.description)
+        caption.appendChild(createPortfolioText("p", item.description));
       figure.appendChild(caption);
     }
     column.appendChild(figure);

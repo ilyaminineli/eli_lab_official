@@ -426,21 +426,34 @@ async function main() {
       waitUntil: "domcontentloaded",
     });
     await hoverPage.waitForFunction(
-      () => document.querySelectorAll("#carousel-example-generic .carousel-inner .item .eli-hover-label").length === 4,
+      () =>
+        document.querySelectorAll(
+          "#carousel-example-generic .carousel-inner .item .eli-hover-label",
+        ).length === 4,
       null,
       { timeout: 12000 },
     );
     const carouselBefore = await hoverPage.evaluate(() => {
-      const items = [...document.querySelectorAll("#carousel-example-generic .carousel-inner > .item")];
-      const activeIndex = items.findIndex((item) => item.classList.contains("active"));
+      const items = [
+        ...document.querySelectorAll(
+          "#carousel-example-generic .carousel-inner > .item",
+        ),
+      ];
+      const activeIndex = items.findIndex((item) =>
+        item.classList.contains("active"),
+      );
       const frame = items[activeIndex]?.querySelector(".eli-hover-frame");
       const image = frame?.querySelector("img");
       const label = frame?.querySelector(".eli-hover-label");
       const canvas = label?.querySelector(".eli-hover-label__canvas");
       const frameRect = frame?.getBoundingClientRect();
       const canvasRect = canvas?.getBoundingClientRect();
-      const scale = Number.parseFloat(getComputedStyle(frame).getPropertyValue("--eli-image-scale"));
-      const titleGroup = canvas?.querySelector(".eli-hover-label__bilingual-title");
+      const scale = Number.parseFloat(
+        getComputedStyle(frame).getPropertyValue("--eli-image-scale"),
+      );
+      const titleGroup = canvas?.querySelector(
+        ".eli-hover-label__bilingual-title",
+      );
       const titleFitScale = Number.parseFloat(
         getComputedStyle(titleGroup).getPropertyValue("--eli-title-fit-scale"),
       );
@@ -460,8 +473,12 @@ async function main() {
         imageOpacity: image ? getComputedStyle(image).opacity : "",
         labelVisibility: label ? getComputedStyle(label).visibility : "",
         labelOpacity: label ? getComputedStyle(label).opacity : "",
-        japaneseTitle: canvas?.querySelector(".eli-hover-label__title-ja")?.textContent || "",
-        englishSubtitle: canvas?.querySelector(".eli-hover-label__subtitle-en")?.textContent || "",
+        japaneseTitle:
+          canvas?.querySelector(".eli-hover-label__title-ja")?.textContent ||
+          "",
+        englishSubtitle:
+          canvas?.querySelector(".eli-hover-label__subtitle-en")?.textContent ||
+          "",
         frameWidth: frameRect?.width || 0,
         frameHeight: frameRect?.height || 0,
         canvasWidth: canvasRect?.width || 0,
@@ -470,33 +487,67 @@ async function main() {
         titleFitScale,
         japaneseFontSize,
         englishFontSize,
-        keylineBorderWidth: keyline ? getComputedStyle(keyline, "::before").borderTopWidth : "",
+        keylineBorderWidth: keyline
+          ? getComputedStyle(keyline, "::before").borderTopWidth
+          : "",
         stampBorderWidth: stamp ? getComputedStyle(stamp).borderTopWidth : "",
         paperBackground: canvas ? getComputedStyle(canvas).backgroundColor : "",
-        centerDeltaX: frameRect && canvasRect
-          ? Math.abs((frameRect.left + frameRect.width / 2) - (canvasRect.left + canvasRect.width / 2))
-          : Infinity,
-        centerDeltaY: frameRect && canvasRect
-          ? Math.abs((frameRect.top + frameRect.height / 2) - (canvasRect.top + canvasRect.height / 2))
-          : Infinity,
+        centerDeltaX:
+          frameRect && canvasRect
+            ? Math.abs(
+                frameRect.left +
+                  frameRect.width / 2 -
+                  (canvasRect.left + canvasRect.width / 2),
+              )
+            : Infinity,
+        centerDeltaY:
+          frameRect && canvasRect
+            ? Math.abs(
+                frameRect.top +
+                  frameRect.height / 2 -
+                  (canvasRect.top + canvasRect.height / 2),
+              )
+            : Infinity,
       };
     });
 
-    await hoverPage.locator("#carousel-example-generic .carousel-control.right").click();
-    await hoverPage.waitForFunction(() => {
-      const items = [...document.querySelectorAll("#carousel-example-generic .carousel-inner > .item")];
-      return items.findIndex((item) => item.classList.contains("active")) === 1;
-    }, null, { timeout: 6000 });
+    await hoverPage
+      .locator("#carousel-example-generic .carousel-control.right")
+      .click();
+    await hoverPage.waitForFunction(
+      () => {
+        const items = [
+          ...document.querySelectorAll(
+            "#carousel-example-generic .carousel-inner > .item",
+          ),
+        ];
+        return (
+          items.findIndex((item) => item.classList.contains("active")) === 1
+        );
+      },
+      null,
+      { timeout: 6000 },
+    );
     const carouselAfter = await hoverPage.evaluate(() => {
-      const items = [...document.querySelectorAll("#carousel-example-generic .carousel-inner > .item")];
+      const items = [
+        ...document.querySelectorAll(
+          "#carousel-example-generic .carousel-inner > .item",
+        ),
+      ];
       return {
-        activeIndex: items.findIndex((item) => item.classList.contains("active")),
-        cardCount: items.filter((item) => Boolean(item.querySelector(".eli-hover-label"))).length,
+        activeIndex: items.findIndex((item) =>
+          item.classList.contains("active"),
+        ),
+        cardCount: items.filter((item) =>
+          Boolean(item.querySelector(".eli-hover-label")),
+        ).length,
       };
     });
     const carouselPassed =
       carouselBefore.slideCount === 4 &&
-      ["600x300", "700x450", "750x450", "750x500", "900x300"].includes(carouselBefore.previewSize) &&
+      ["600x300", "700x450", "750x450", "750x500", "900x300"].includes(
+        carouselBefore.previewSize,
+      ) &&
       carouselBefore.activeIndex === 0 &&
       carouselBefore.imageVisibility === "hidden" &&
       carouselBefore.imageOpacity === "0" &&
@@ -528,13 +579,20 @@ async function main() {
       waitUntil: "domcontentloaded",
     });
     await hoverPage.waitForFunction(
-      () => document.querySelectorAll(".portfolio-grid .img-portfolio .eli-hover-label").length === 8,
+      () =>
+        document.querySelectorAll(
+          ".portfolio-grid .img-portfolio .eli-hover-label",
+        ).length === 8,
       null,
       { timeout: 10000 },
     );
     const fieldCards = await hoverPage.evaluate(() => {
-      const cards = [...document.querySelectorAll(".portfolio-grid .img-portfolio")];
-      const frames = cards.map((card) => card.querySelector(".eli-hover-frame"));
+      const cards = [
+        ...document.querySelectorAll(".portfolio-grid .img-portfolio"),
+      ];
+      const frames = cards.map((card) =>
+        card.querySelector(".eli-hover-frame"),
+      );
       const widths = frames.map((frame) => frame.getBoundingClientRect().width);
       const aspectRatios = frames.map((frame) => {
         const rect = frame.getBoundingClientRect();
@@ -542,10 +600,14 @@ async function main() {
       });
       const presetKeys = frames.map((frame) => frame.dataset.eliPreviewSize);
       const noTextClipping = frames.every((frame) => {
-        const bilingual = frame.querySelector(".eli-hover-label__bilingual-title");
+        const bilingual = frame.querySelector(
+          ".eli-hover-label__bilingual-title",
+        );
         if (!bilingual) return false;
         const parent = bilingual.getBoundingClientRect();
-        return [...bilingual.querySelectorAll(".eli-hover-label__line-text")].every((line) => {
+        return [
+          ...bilingual.querySelectorAll(".eli-hover-label__line-text"),
+        ].every((line) => {
           const rect = line.getBoundingClientRect();
           return rect.left >= parent.left - 1 && rect.right <= parent.right + 1;
         });
@@ -556,7 +618,9 @@ async function main() {
         aspectRatios,
         presetKeys,
         noTextClipping,
-        frameHeights: frames.map((frame) => frame.getBoundingClientRect().height),
+        frameHeights: frames.map(
+          (frame) => frame.getBoundingClientRect().height,
+        ),
       };
     });
     const minWidth = Math.min(...fieldCards.widths);
@@ -577,20 +641,29 @@ async function main() {
       waitUntil: "domcontentloaded",
     });
     await hoverPage.waitForFunction(
-      () => document.querySelectorAll(".img-portfolio .eli-hover-frame .eli-hover-label").length === 2,
+      () =>
+        document.querySelectorAll(
+          ".img-portfolio .eli-hover-frame .eli-hover-label",
+        ).length === 2,
       null,
       { timeout: 8000 },
     );
     const previewCardsPassed = await hoverPage.evaluate(() => {
       const cards = [...document.querySelectorAll(".img-portfolio")];
-      return cards.length === 2 && cards.every((card) => {
-        const image = card.querySelector(".eli-hover-frame > img");
-        const label = card.querySelector(".eli-hover-label");
-        return image && label &&
-          getComputedStyle(image).visibility === "hidden" &&
-          getComputedStyle(label).visibility === "visible" &&
-          !card.querySelector("h3");
-      });
+      return (
+        cards.length === 2 &&
+        cards.every((card) => {
+          const image = card.querySelector(".eli-hover-frame > img");
+          const label = card.querySelector(".eli-hover-label");
+          return (
+            image &&
+            label &&
+            getComputedStyle(image).visibility === "hidden" &&
+            getComputedStyle(label).visibility === "visible" &&
+            !card.querySelector("h3")
+          );
+        })
+      );
     });
     report.interactions.push({
       name: "preview-cards-use-image-title-instead-of-duplicate-h3",

@@ -188,6 +188,8 @@
     updateFallbackMetadata();
     import(imageHoverLabelsUrl)
       .then(({ enhanceImageHoverLabels }) => enhanceImageHoverLabels(document))
-      .catch((error) => console.error("Image hover labels could not initialize:", error));
+      .catch((error) =>
+        console.error("Image hover labels could not initialize:", error),
+      );
   });
 })();

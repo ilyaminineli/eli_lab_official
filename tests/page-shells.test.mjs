@@ -26,15 +26,18 @@ function count(source, regex) {
 
 function tagAttributes(tag) {
   const attrs = {};
-  for (const item of tag.matchAll(/([a-zA-Z_:][-a-zA-Z0-9_:.]*)\s*=\s*(["'])(.*?)\2/g)) {
+  for (const item of tag.matchAll(
+    /([a-zA-Z_:][-a-zA-Z0-9_:.]*)\s*=\s*(["'])(.*?)\2/g,
+  )) {
     attrs[item[1].toLowerCase()] = item[3];
   }
   return attrs;
 }
 
 function scriptSources(html) {
-  return [...html.matchAll(/<script\b[^>]*\bsrc\s*=\s*(["'])(.*?)\1[^>]*>/gi)]
-    .map((match) => match[2]);
+  return [
+    ...html.matchAll(/<script\b[^>]*\bsrc\s*=\s*(["'])(.*?)\1[^>]*>/gi),
+  ].map((match) => match[2]);
 }
 
 function divBalance(html) {
@@ -57,10 +60,8 @@ function divBalance(html) {
 }
 
 async function localReferenceExists(reference, sourceFile) {
-  if (
-    !reference ||
-    /^(?:[a-z][a-z0-9+.-]*:|#|\/\/)/i.test(reference)
-  ) return true;
+  if (!reference || /^(?:[a-z][a-z0-9+.-]*:|#|\/\/)/i.test(reference))
+    return true;
 
   let pathname;
   try {
@@ -82,10 +83,7 @@ async function localReferenceExists(reference, sourceFile) {
 }
 
 test("active HTML pages retain one balanced shell and valid shared dependencies", async () => {
-  const files = [
-    join(root, "index.html"),
-    ...(await walk(htmlRoot)),
-  ];
+  const files = [join(root, "index.html"), ...(await walk(htmlRoot))];
   const failures = [];
 
   for (const file of files) {
@@ -110,11 +108,15 @@ test("active HTML pages retain one balanced shell and valid shared dependencies"
 
     for (const tag of ["html", "head", "body", "main", "footer"]) {
       const closing = count(stripped, new RegExp("</" + tag + "\\s*>", "gi"));
-      if (closing !== 1) pageErrors.push("closing </" + tag + "> count " + closing);
+      if (closing !== 1)
+        pageErrors.push("closing </" + tag + "> count " + closing);
     }
 
     const h1 = [...stripped.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)];
-    const h1Text = h1[0]?.[1]?.replace(/<[^>]*>/g, "").replace(/&nbsp;/g, " ").trim();
+    const h1Text = h1[0]?.[1]
+      ?.replace(/<[^>]*>/g, "")
+      .replace(/&nbsp;/g, " ")
+      .trim();
     if (!h1Text) pageErrors.push("empty or missing H1");
 
     const mainOpen = stripped.indexOf("<main");
@@ -122,7 +124,12 @@ test("active HTML pages retain one balanced shell and valid shared dependencies"
     const h1Open = stripped.indexOf("<h1");
     const footerOpen = stripped.indexOf("<footer");
     const footerClose = stripped.indexOf("</footer>");
-    if (!(mainOpen < h1Open && h1Open < footerOpen && footerOpen < footerClose && footerClose < mainClose)) {
+    if (!(
+      mainOpen < h1Open &&
+      h1Open < footerOpen &&
+      footerOpen < footerClose &&
+      footerClose < mainClose
+    )) {
       pageErrors.push("H1/footer must remain inside #main-content");
     }
 
@@ -135,16 +142,29 @@ test("active HTML pages retain one balanced shell and valid shared dependencies"
       pageErrors.push("unbalanced divs " + JSON.stringify(divs));
 
     const sources = scriptSources(html);
-    const duplicates = [...new Set(sources.filter((source, index) => sources.indexOf(source) !== index))];
-    if (duplicates.length) pageErrors.push("duplicate script sources " + duplicates.join(", "));
+    const duplicates = [
+      ...new Set(
+        sources.filter((source, index) => sources.indexOf(source) !== index),
+      ),
+    ];
+    if (duplicates.length)
+      pageErrors.push("duplicate script sources " + duplicates.join(", "));
 
-    const jquery = sources.findIndex((source) => /(?:^|\/)jquery(?:\.min)?\.js(?:[?#]|$)/i.test(source));
-    const bootstrap = sources.findIndex((source) => /(?:^|\/)bootstrap(?:\.min)?\.js(?:[?#]|$)/i.test(source));
-    const navigation = sources.findIndex((source) => /(?:^|\/)nav-menu\.js(?:[?#]|$)/i.test(source));
+    const jquery = sources.findIndex((source) =>
+      /(?:^|\/)jquery(?:\.min)?\.js(?:[?#]|$)/i.test(source),
+    );
+    const bootstrap = sources.findIndex((source) =>
+      /(?:^|\/)bootstrap(?:\.min)?\.js(?:[?#]|$)/i.test(source),
+    );
+    const navigation = sources.findIndex((source) =>
+      /(?:^|\/)nav-menu\.js(?:[?#]|$)/i.test(source),
+    );
     if (jquery < 0 || bootstrap < 0 || navigation < 0)
       pageErrors.push("missing jQuery, Bootstrap or nav-menu dependency");
     else if (!(jquery < bootstrap && bootstrap < navigation))
-      pageErrors.push("shared scripts are not in jQuery → Bootstrap → navigation order");
+      pageErrors.push(
+        "shared scripts are not in jQuery → Bootstrap → navigation order",
+      );
 
     for (const source of sources) {
       if (!(await localReferenceExists(source, file)))
@@ -162,6 +182,7 @@ test("active HTML pages retain one balanced shell and valid shared dependencies"
   assert.deepEqual(
     failures,
     [],
-    "active page shells/dependencies drifted:\n" + JSON.stringify(failures, null, 2),
+    "active page shells/dependencies drifted:\n" +
+      JSON.stringify(failures, null, 2),
   );
 });

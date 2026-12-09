@@ -28,12 +28,30 @@ export function normalizePortfolioItem(work = {}, options = {}) {
     category: firstText(item.category, item.categoryKey),
     titleJa: firstText(item.titleJa, item.japaneseTitle, item.title_jp),
     hoverTitleEn: firstText(item.hoverTitleEn, item.displayTitleEn),
-    title: firstText(item.title, item.name, item.alt, options.fallbackTitle, "Untitled work"),
+    title: firstText(
+      item.title,
+      item.name,
+      item.alt,
+      options.fallbackTitle,
+      "Untitled work",
+    ),
     // An absent route stays absent. Renderers must not create dead href="#"
     // anchors for incomplete or intentionally unlinked archive records.
     link: firstText(item.route, item.link, item.url),
-    image: firstText(item.featuredThumbnail, item.thumbnail, item.imgSrc, item.image, item.src),
-    alt: firstText(item.alt, item.imgAlt, item.imageAlt, item.title, options.fallbackAlt),
+    image: firstText(
+      item.featuredThumbnail,
+      item.thumbnail,
+      item.imgSrc,
+      item.image,
+      item.src,
+    ),
+    alt: firstText(
+      item.alt,
+      item.imgAlt,
+      item.imageAlt,
+      item.title,
+      options.fallbackAlt,
+    ),
     description: firstText(item.description, item.summary),
     year: firstText(item.year, item.dateLabel),
     medium: firstText(item.medium, item.materials, item.format),

@@ -15,9 +15,12 @@ function createCollaboratorsList(collaborators, target) {
   const entries = Array.isArray(collaborators) ? collaborators : [];
   entries.forEach((record) => {
     const collaborator = record && typeof record === "object" ? record : {};
-    const name = collaborator.name == null ? "" : String(collaborator.name).trim();
-    const href = collaborator.href == null ? "" : String(collaborator.href).trim();
-    const role = collaborator.role == null ? "" : String(collaborator.role).trim();
+    const name =
+      collaborator.name == null ? "" : String(collaborator.name).trim();
+    const href =
+      collaborator.href == null ? "" : String(collaborator.href).trim();
+    const role =
+      collaborator.role == null ? "" : String(collaborator.role).trim();
     if (!name) return;
 
     const paragraph = createPortfolioText("p", "");

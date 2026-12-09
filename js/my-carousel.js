@@ -37,7 +37,8 @@ function createCarousel(images, containerId, imageAlts = []) {
 
     const main = document.querySelector("main");
     if (main?.dataset?.workId) img.dataset.hoverId = main.dataset.workId;
-    if (main?.dataset?.workTitleJa) img.dataset.hoverTitleJa = main.dataset.workTitleJa;
+    if (main?.dataset?.workTitleJa)
+      img.dataset.hoverTitleJa = main.dataset.workTitleJa;
 
     item.appendChild(img);
     inner.appendChild(item);

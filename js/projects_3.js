@@ -1,4 +1,4 @@
-/** 
+/**
  * Shared work-card renderer for directory and collection pages.
  *
  * The public manifest owns content data; this module owns the presentation.
@@ -36,7 +36,9 @@ function renderWorkCard(work, options = {}) {
       caption.appendChild(createPortfolioText("h3", item.title));
     }
     if (item.description) {
-      caption.appendChild(createPortfolioText("p", item.description, "project-description"));
+      caption.appendChild(
+        createPortfolioText("p", item.description, "project-description"),
+      );
     }
     column.appendChild(caption);
   }
@@ -47,7 +49,12 @@ function renderWorkCard(work, options = {}) {
  * Render a list into a target element or its ID.
  * Options: columns (2, 3 or 4), showCaptions, description, emptyMessage.
  */
-export function createPortfolio(projectItems, containerId, heading = "Selected Projects", options = {}) {
+export function createPortfolio(
+  projectItems,
+  containerId,
+  heading = "Selected Projects",
+  options = {},
+) {
   const container = resolvePortfolioContainer(containerId);
   if (!container) return false;
   const items = Array.isArray(projectItems) ? projectItems : [];
@@ -71,7 +78,9 @@ export function createPortfolio(projectItems, containerId, heading = "Selected P
     if (options.emptyMessage) {
       const emptyRow = createPortfolioText("div", "", "row");
       const emptyCol = createPortfolioText("div", "", "col-lg-12");
-      emptyCol.appendChild(createPortfolioText("p", options.emptyMessage, "archive-empty"));
+      emptyCol.appendChild(
+        createPortfolioText("p", options.emptyMessage, "archive-empty"),
+      );
       emptyRow.appendChild(emptyCol);
       container.appendChild(emptyRow);
     }
@@ -88,7 +97,8 @@ export function selectPublicWorks(manifest, options = {}) {
   const works = Array.isArray(manifest) ? manifest : [];
   const categories = options.categories ? new Set(options.categories) : null;
   return works.filter((work) => {
-    if (!work || work.public !== true || work.publicationStatus !== "published") return false;
+    if (!work || work.public !== true || work.publicationStatus !== "published")
+      return false;
     if (options.category && work.category !== options.category) return false;
     if (categories && !categories.has(work.category)) return false;
     if (options.indexableOnly && work.indexable !== true) return false;
