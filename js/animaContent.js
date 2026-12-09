@@ -24,7 +24,8 @@ export function createArtContent(artworks, containerId) {
     const row = createPortfolioText("section", "", "row animation-work-row");
 
     const imageCol = createPortfolioText("div", "", "col-md-7");
-    imageCol.appendChild(createPortfolioImageLink(item));
+    const image = createPortfolioImageLink(item);
+    if (image) imageCol.appendChild(image);
 
     const textCol = createPortfolioText("div", "", "col-md-5");
     textCol.appendChild(createPortfolioText("h3", item.title));
