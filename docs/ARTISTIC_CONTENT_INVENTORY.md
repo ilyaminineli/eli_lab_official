@@ -85,7 +85,7 @@ These counts are path-based. They are not counts of artworks, unique photographs
 | しあわせがこわい | html/projects/audio/shiawase-ga-kowai.html | Dedicated page; manifest currently uses a generic WIP image | Confirm release title, date, voicebank/performer credits and final cover art |
 | Someone's voice (だれかの声) | html/projects/audio/someones-voice.html | Dedicated page; manifest currently uses a generic WIP image | Confirm release title, date and Akane Iirai attribution from source files |
 | Epäorgaanistenrakenteidenkierrätys | html/projects/audio/eli/epaorgaanistenrakenteidekierratys.html | Dedicated release page and cover asset | Verify original release metadata, title orthography and date |
-| Lab Announcement 3 | html/projects/audio/eli/lab_anouncement_3.html | Dedicated release page; manifest currently uses a generic WIP image | Verify release date, original spelling and artwork |
+| Lab Announcement 3 | html/projects/audio/eli/lab_anouncement_3.html | Dedicated release page and Bandcamp record; the page shows 06.06.2023 and credits Romaner for design/cover; [Bandcamp confirms 6 June 2023 and credits Romaner for the cover](https://eliasadams.bandcamp.com/album/lab-announcement-3) | Manifest thumbnail is still generic WIP. `images/eli_lab/mus_albums/laban3.png` is a possible local image candidate, but has not been matched to the live Bandcamp artwork; do not promote it until that comparison is verified |
 | Geztålt interview | html/projects/audio/geztalt/gez_interview.html | Dedicated interview route and Geztålt-related image | Confirm publication date, publisher and interview title transliteration |
 
 ## Interactive work and games
