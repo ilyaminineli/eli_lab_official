@@ -3,7 +3,7 @@
 Working branch: dev  
 Primary structured source: data/public-works.mjs  
 Page/archive sources: current HTML destination pages and ARCHIVE_INVENTORY.md  
-Status: source-backed working register, not a final artist-approved catalogue. A manifest entry and existing page prove that the site currently represents a record; they do not independently prove authorship, medium, date, title history or collaborator roles.
+Status: source-backed working register, not a final artist-approved catalogue. `scripts/artistic-content-audit.mjs` now checks every `PUBLIC_WORKS` record against its local page, declared thumbnail files, page image references, generic-placeholder filenames and thumbnail reuse. CI stores the record-level JSON report at `artifacts/artistic-content-audit.json`. A manifest entry and existing page prove that the site currently represents a record; they do not independently prove authorship, medium, date, title history or collaborator roles.
 
 ## Verification states
 
@@ -92,6 +92,10 @@ Status: source-backed working register, not a final artist-approved catalogue. A
 4. Non-indexable game pages are intentionally retained; do not make them indexable merely to fill category grids.
 5. CG Design and CG For Site contain commissioned/design/support assets mixed with potential personal works. Preserve that distinction.
 6. Serial Experiments Lens child pages should remain grouped under the parent taxonomy unless evidence establishes otherwise.
+
+## Automated structural audit boundary
+
+The audit reports file/page presence, visible page headings, embedded image references, missing alt text, generic placeholder filenames and shared thumbnail use. A file existing at a path does not establish that it depicts the named work. The audit does not infer artistic identity from a filename and does not promote, rename or reattribute any record. Generic previews and repeated thumbnails remain editorial review items even when the build passes.
 
 ## Promotion rule
 

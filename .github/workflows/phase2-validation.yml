@@ -33,6 +33,8 @@ jobs:
         run: npm test
       - name: Build whole-site route and dependency inventory
         run: npm run inventory:routes
+      - name: Audit manifest-backed artistic pages and assets
+        run: npm run audit:artistic
       - name: Run desktop/mobile browser and accessibility QA
         run: npm run qa:browser
       - name: Upload browser and route inventory evidence
@@ -43,5 +45,6 @@ jobs:
           path: |
             artifacts/browser-qa/
             artifacts/route-dependency-inventory.json
+            artifacts/artistic-content-audit.json
           if-no-files-found: warn
           retention-days: 14

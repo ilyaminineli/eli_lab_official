@@ -24,6 +24,7 @@ Working branch: dev. This roadmap extends the systems already present on that br
 - scripts/generate-sitemap.mjs — manifest validation and sitemap generation.
 - scripts/validate-site.mjs — canonical, metadata, public-route, local-reference, sitemap and robots validation.
 - scripts/route-dependency-inventory.mjs — strict, read-only route and reachable-dependency inventory across active, historical and template HTML, with a separate non-work route policy.
+- scripts/artistic-content-audit.mjs — per-work page/thumbnail/image evidence report for the public work manifest; reports placeholder/shared previews without making identity claims.
 - scripts/browser-qa.mjs — desktop/mobile browser and accessibility checks.
 - Regression tests for the NXT template, page shells, event records, animation/video/collaborator renderers, portfolio core, route inventory, sitemap and validator.
 - .github/workflows/phase2-validation.yml — Node 22 validation, tests and Playwright/axe browser QA on dev pushes and pull requests.
@@ -138,7 +139,7 @@ Acceptance:
 
 ## M05 — Verified artistic content inventory
 
-Status: cluster inventory consolidated; source-to-work and attribution verification continues. See docs/ARTISTIC_CONTENT_INVENTORY.md.
+Status: cluster inventory consolidated and automated page/asset evidence report added; source-to-work and attribution verification continues. See docs/ARTISTIC_CONTENT_INVENTORY.md and the CI `artistic-content-audit.json` artifact.
 
 Priority clusters:
 - Animation: EWP, Daly Syndrome, Get Hit Below, Bogorodskoe, The Last Day of Kasane Teto, Triple Baka, 山は覚えている and the Tetopocalypsis image cluster.
@@ -159,7 +160,7 @@ Editorial rules:
 Acceptance:
 - Every public directory card points to a verified page or clearly labelled archive record.
 - The manifest distinguishes public visibility, indexability, featured state and directory inclusion.
-- Every published work has at least one verified asset and minimum factual metadata.
+- Every published work has a present local page and declared preview file; identity of the preview and factual metadata remain subject to source proof.
 - Unresolved questions are listed for editorial proof, not guessed.
 
 ## M06 — Biography, practice and documentation architecture
