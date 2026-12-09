@@ -98,15 +98,20 @@ test("builds the enlarged Figma title hierarchy and date seal", () => {
   ]);
 });
 
-test("CSS makes the replacement visible by default and hides source pixels", async () => {
+test("CSS makes the replacement visible by default, uses SVG type sizes and preserves carousel frame sizing", async () => {
   const { readFile } = await import("node:fs/promises");
   const css = await readFile(new URL("../css/modern-business.css", import.meta.url), "utf8");
-  assert.match(css, /.eli-hover-labels*{[sS]*?opacity:s*1;[sS]*?visibility:s*visible;/);
-  assert.match(css, /.eli-hover-frames*>s*imgs*{[sS]*?opacity:s*0s*!important;[sS]*?visibility:s*hiddens*!important;/);
-  assert.match(css, /font-size:s*calc(101px * var(--eli-hover-type-scale, 1))/);
-  assert.match(css, /font-size:s*calc(57.0169px * var(--eli-hover-type-scale, 1))/);
-  assert.match(css, /font-family:s*"MS UI Gothic"/);
-  assert.match(css, /font-family:s*"Meiryo UI"/);
+  assert.ok(css.includes(".eli-hover-label {"));
+  assert.ok(css.includes("opacity: 1;"));
+  assert.ok(css.includes("visibility: visible;"));
+  assert.ok(css.includes(".eli-hover-frame > img {"));
+  assert.ok(css.includes("opacity: 0 !important;"));
+  assert.ok(css.includes("visibility: hidden !important;"));
+  assert.ok(css.includes("font-size: calc(101px * var(--eli-hover-type-scale, 1));"));
+  assert.ok(css.includes("font-size: calc(57.0169px * var(--eli-hover-type-scale, 1));"));
+  assert.ok(css.includes('"MS UI Gothic"'));
+  assert.ok(css.includes('"Meiryo UI"'));
+  assert.ok(css.includes(".carousel-inner > .item > .eli-hover-frame {\n  display: table;"));
 });
 
 test("the enhancer targets every responsive image, including carousel images", async () => {

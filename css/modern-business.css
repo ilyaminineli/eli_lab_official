@@ -470,7 +470,8 @@ header.carousel .ntitle {
 }
 
 .carousel-inner > .item > .eli-hover-frame {
-  display: block;
+  display: table;
+  max-width: 100%;
   margin-left: auto;
   margin-right: auto;
 }
