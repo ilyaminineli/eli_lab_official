@@ -16,7 +16,6 @@ export function validateManifest({ origin = SITE_ORIGIN } = {}) {
     }
     if (ids.has(work.id)) throw new Error("Duplicate work id: " + work.id);
     if (routes.has(work.route)) throw new Error("Duplicate work route: " + work.route);
-    if (typeof work.public !== "boolean" || typeof work.indexable !== "boolean") throw new Error("Work must declare public and indexable booleans: " + work.id);
     ids.add(work.id);
     routes.add(work.route);
     if (!work.route.startsWith("/") || work.route.includes("?") || work.route.includes("#") || work.route.includes("\\")) {
