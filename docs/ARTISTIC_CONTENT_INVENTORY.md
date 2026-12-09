@@ -109,7 +109,7 @@ These counts are path-based. They are not counts of artworks, unique photographs
 
 ## Automated manifest audit — verified structural findings
 
-Latest audited `PUBLIC_WORKS` report: `artifacts/artistic-content-audit.json` from CI commit `d47b6b6024dd54c4400c01ee47b796ed1437793e` (run [48301523539](https://github.com/ilyaminineli/eli_lab_official/actions/runs/48301523539)). It found all 41 manifest pages and all 38 declared thumbnail files present, zero broken static page-image references and zero empty alt attributes across the audited work pages. Five generic-placeholder assignments and three shared-preview groups remain for editorial/image proof. This is a structural report, not an artist-approved catalogue.
+Latest audited `PUBLIC_WORKS` report: `artifacts/artistic-content-audit.json` from the next full CI run on the current `dev` head. This pass remapped three page-backed previews: Autoportrait to its own digital portrait image, Tanerlach to its historical page-level preview, and Lab Announcement 3 to the cover explicitly linked beside its title in the audio archive. The structural audit still needs to confirm the resulting file references and report the remaining shared groups. This is a structural report, not an artist-approved catalogue.
 
 | Check | Result |
 |---|---:|
@@ -122,50 +122,50 @@ Latest audited `PUBLIC_WORKS` report: `artifacts/artistic-content-audit.json` fr
 | Work pages containing static \`<img>\` elements | 26 |
 | Work pages with no static \`<img>\` elements | 15 |
 | Static images with empty `alt` attributes | 0 |
-| Generic placeholder thumbnails detected by filename | 5 |
+| Generic placeholder thumbnails detected by filename | 4 |
 | Shared-thumbnail groups | 3 |
 | Public records kept non-indexable | 5 |
 | Public records excluded from directory display | 26 |
 
-The 15 pages without a static `<img>` should not automatically be classified as media-less: some pages rely on embedded video/audio or other documentation. The five previously empty alt values on the Concert at LA carousel were reviewed against the actual images and replaced with contextual descriptions; the latest audit now reports zero empty alt values. The generic-placeholder and shared-thumbnail groups are still listed below for source-backed editorial verification.
+The 15 pages without a static `<img>` should not automatically be classified as media-less: some pages rely on embedded video/audio or other documentation. The five previously empty alt values on the Concert at LA carousel were reviewed against the actual images and replaced with contextual descriptions; the latest audit reports zero empty alt values. The remaining four generic placeholders and intentional archive/index preview relationships are listed below.
 
 ### Generic placeholder assignments
 
-The manifest still points to the generic \`images/workinprogress 750x500.png\` preview for:
+The manifest still points to the generic `images/workinprogress 750x500.png` preview for four records:
 
 - Bogorodskoe
 - 山は覚えている
 - しあわせがこわい
 - Someone's voice (だれかの声)
-- Lab Announcement 3
 
-The image file exists. Its presence is not evidence that it represents any of these works.
+The WIP file exists, but it is not representative artwork for these works. Each of these four detail pages still feeds the same WIP image twice to its carousel. No defensible local replacement was found in the current asset archive.
 
 ### Page-level placeholder reuse and release-source checks
 
-The five manifest placeholder assignments are not all equivalent:
+The four remaining generic assignments are not all the same kind of missing record:
 
-- **Bogorodskoe**, **山は覚えている**, **しあわせがこわい** and **Someone's voice (だれかの声)** each call the page carousel with the same generic `workinprogress 750x500.png` image twice. The detail pages therefore repeat the placeholder rather than supplying a project-specific visual. No matching source media is identified in those page definitions.
-- **Lab Announcement 3** uses a Bandcamp release embed rather than a local static image. Its detail page already records `06.06, 2023` and `design & cover: Romaner`; the [Bandcamp release record](https://eliasadams.bandcamp.com/album/lab-announcement-3) independently confirms 6 June 2023 and credits Romaner for the cover. The tracked `images/eli_lab/mus_albums/laban3.png` is a plausible local candidate, but it has not been matched to the live artwork and must not yet replace the manifest placeholder.
+- **Bogorodskoe**, **山は覚えている**, **しあわせがこわい** and **Someone's voice (だれかの声)** each call the page carousel with the same generic `workinprogress 750x500.png` image twice. The 35 tracked MP4 files are mainly general social-media highlights plus two motion-design demos; none could be tied to these four works from page content, archive labels or filenames. Keep them unresolved rather than assigning unrelated media.
+- **Lab Announcement 3** is no longer assigned the generic preview. Its detail page contains a Bandcamp embed, while the Tanerlach audio archive lists `laban3.png` directly beneath the “lab announcement 3” heading and date. The manifest now uses that page-linked cover. The [Bandcamp release record](https://eliasadams.bandcamp.com/album/lab-announcement-3) confirms 6 June 2023 and credits Romaner for the cover; this does not claim that the local export is pixel-identical to Bandcamp's live embed artwork.
+- **Autoportrait** is no longer assigned the `Portraits` series preview. Its own detail page contains four files from `images/Portrait/Digital/`; `PORTRAIT2.png` is now its representative image. The `Portraits` record keeps the separate `portraits_preview.png`, which is visually consistent with the first Autoportrait 2020 image inside that series page.
+- **Tanerlach** no longer borrows the Geztålt screenshot. Its historical Open Graph/Twitter image points to `epaorgan.png`, and its current archive page displays that same cover as the first release. The manifest now uses that page-level preview. The page body is a two-release Eli audio index despite its Tanerlach title, so the image is evidence for the archive page's contents, not independent proof of a standalone Tanerlach cover or identity.
 
-A repository filename scan found no clearly named project-specific image/video assets for the first four pages. That is a search result, not proof that the original project media does not exist. The 35 tracked MP4 files are mostly social-media highlight clips, plus motion-design demos; none is safely attributable to these four works from the current page/archive evidence.
-
-Do not promote a placeholder, a related event photograph, or an unrelated archive clip as a work thumbnail merely to make the directory look complete. Keep the current record and request/source-check the actual cover or representative frame.
+File-name matching alone was not used to assign the remaining four generic records. The page definitions and existing linked media are the strongest evidence in this pass.
 
 ### Shared preview assignments
 
-- \`images/Geztalt/geztalt_scr_2.png\` is assigned to Geztålt, Geztålt interview and Tanerlach.
-- \`images/Photoseries/set 1  portraits /portraits_preview.png\` is assigned to Autoportrait and Portraits.
-- \`images/workinprogress 750x500.png\` is shared by the five placeholder records listed above.
+The remaining shared assignments have distinct page relationships:
 
-Do not split, duplicate or silently reassign these records based on preview filenames. Confirm the intended image against the original project/release assets or with the artist.
+- `images/Geztalt/geztalt_scr_2.png` is used by Geztålt and its Geztålt Lab interview record. It is the actual carousel image on the Geztålt page; it remains a related-project preview for the interview because no separate interview still has been tied to the video. Treat this as a provisional project-family share, not proof that it is a frame from the interview.
+- `images/eli_lab/mus_albums/epaorgan.png` is used by the Inorganic Structures release record and the Tanerlach archive index. The Tanerlach page historically uses it as its social preview and displays it as the first release cover. This is a parent/index-to-child-release relationship.
+- `images/workinprogress 750x500.png` remains shared by the four records listed above. This is unresolved placeholder reuse and should not be presented as a valid artwork relationship.
 
+The former Autoportrait / Portraits shared preview has been split: Autoportrait now uses its own digital portrait asset, while Portraits retains its own series preview. Lab Announcement 3 now uses the archive-linked `laban3.png` cover.
 
 ## Manifest-level caution list
 
-1. Generic WIP preview reused for Bogorodskoe, 山は覚えている, しあわせがこわい, Someone's voice and Lab Announcement 3. These are archive placeholders, not confirmed representative artwork.
+1. Generic WIP preview remains on Bogorodskoe, 山は覚えている, しあわせがこわい and Someone's voice. These are archive placeholders, not confirmed representative artwork.
 2. Get Hit Below currently references a Daly Syndrome image.
-3. Tanerlach currently references a Geztålt image.
+3. Tanerlach now uses the image historically selected by its own page (`epaorgan.png`); the current page/title still needs editorial reconciliation because its body is a two-release Eli audio index.
 4. Non-indexable game pages are intentionally retained; do not make them indexable merely to fill category grids.
 5. CG Design and CG For Site contain commissioned/design/support assets mixed with potential personal works. Preserve that distinction.
 6. Serial Experiments Lens child pages should remain grouped under the parent taxonomy unless evidence establishes otherwise.
