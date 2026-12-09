@@ -115,7 +115,7 @@ export function formatJapaneseEraDate(date = new Date()) {
     era: 'long', year: '2-digit', month: '2-digit', day: '2-digit', timeZone: 'Asia/Tokyo',
   }).formatToParts(safeDate);
   const values = Object.fromEntries(parts.map((part) => [part.type, part.value]));
-  return \`\${values.era || '令和'}\${values.year || ''}年\${values.month || ''}月\${values.day || ''}日\`;
+  return `${values.era || '令和'}${values.year || ''}年${values.month || ''}月${values.day || ''}日`;
 }
 function categoryFor(item = {}) {
   const category = text(item.category).toLowerCase();
@@ -137,10 +137,10 @@ export function resolveJapaneseTitle(item = {}) {
   const knownTitle = Object.keys(JAPANESE_TITLES_BY_NAME).find((known) => normalized.includes(known));
   if (knownTitle) return JAPANESE_TITLES_BY_NAME[knownTitle];
   const study = title.match(/\bstudy\s*0?(\d+)\b/i);
-  if (study) return \`習作 \${study[1].padStart(2, '0')}\`;
+  if (study) return `習作 ${study[1].padStart(2, '0')}`;
   if (/work\s+in\s+progress/i.test(title)) return '制作中';
-  if (/^(untitled|image|archive image)/i.test(title)) return \`\${categoryFor(item).ja}資料\`;
-  return categoryFor(item).ja === '作品資料' ? '作品' : \`\${categoryFor(item).ja}資料\`;
+  if (/^(untitled|image|archive image)/i.test(title)) return `${categoryFor(item).ja}資料`;
+  return categoryFor(item).ja === '作品資料' ? '作品' : `${categoryFor(item).ja}資料`;
 }
 function makeTextNode(doc, tagName, className, value, lang) {
   const node = doc.createElement(tagName);
@@ -154,7 +154,7 @@ function isoDateInTokyo(date) {
     year: 'numeric', month: '2-digit', day: '2-digit', timeZone: 'Asia/Tokyo',
   }).formatToParts(date);
   const values = Object.fromEntries(parts.map((part) => [part.type, part.value]));
-  return \`\${values.year}-\${values.month}-\${values.day}\`;
+  return `${values.year}-${values.month}-${values.day}`;
 }
 export function buildImageHoverLabel(item = {}, doc = globalThis.document) {
   if (!doc || typeof doc.createElement !== 'function') return null;
