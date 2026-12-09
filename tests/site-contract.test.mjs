@@ -74,3 +74,17 @@ test("Geztålt event records sit outside the hero grid and use valid event route
   assert.match(main, /href="geztalt\/gez_interview\.html">Say 中刄长下/);
   assert.equal((main.match(/href="\.\.\/\.\.\/extra\/live_events\/la1\.html"/g) || []).length, 4);
 });
+
+
+test("Concert at LA documentary images have contextual alternatives and named carousel controls", () => {
+  const html = read("html/extra/live_events/la1.html");
+  const images = [...html.matchAll(/<img\\b[^>]*>/gi)].map((match) => match[0]);
+  assert.equal(images.length, 5, "the five existing event photographs remain present");
+  for (const [index, image] of images.entries()) {
+    const alt = image.match(/\\balt="([^"]*)"/i)?.[1] || "";
+    assert.ok(alt.trim().length > 0, "event photograph " + (index + 1) + " needs contextual alt text");
+  }
+  assert.match(html, /aria-label="Previous image"/);
+  assert.match(html, /aria-label="Next image"/);
+  assert.match(html, /aria-controls="carousel-example-generic"/);
+});
