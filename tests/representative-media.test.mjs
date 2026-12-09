@@ -55,3 +55,31 @@ test("unresolved works remain explicitly on the generic placeholder pending sour
   }
   assert.notEqual(byId.get("lab-announcement-3")?.thumbnail, "/images/workinprogress 750x500.png");
 });
+
+test("shared thumbnail ownership stays limited to the documented project-family and archive relationships", () => {
+  const owners = new Map();
+  for (const work of PUBLIC_WORKS) {
+    for (const file of [work.thumbnail, work.featuredThumbnail].filter(Boolean)) {
+      const ids = owners.get(file) || [];
+      ids.push(work.id);
+      owners.set(file, ids);
+    }
+  }
+
+  const shared = Object.fromEntries(
+    [...owners.entries()]
+      .filter(([, ids]) => ids.length > 1)
+      .map(([file, ids]) => [file, ids.sort()]),
+  );
+
+  assert.deepEqual(shared, {
+    "/images/Geztalt/geztalt_scr_2.png": ["geztalt", "geztalt-interview"],
+    "/images/eli_lab/mus_albums/epaorgan.png": ["inorganic-structures-recycling", "tanerlach"],
+    "/images/workinprogress 750x500.png": [
+      "bogorodskoe",
+      "shiawase-ga-kowai",
+      "someones-voice",
+      "yama-ha-oboeteiru",
+    ],
+  });
+});
