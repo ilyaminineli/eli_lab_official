@@ -37,26 +37,20 @@
     </div>
 
     <p>
-      Interactive work includes software instruments, generative systems and game-like environments. These projects use interaction as both a practical tool and a material for exploring time, memory, perception and space.
+      Interactive work includes software instruments, generative systems and game-like environments. These projects use interaction as a practical tool and as a material for exploring time, memory, perception and space.
     </p>
 
-    <div class="row" style="margin-bottom: 25px;">
+    <div class="row">
       <div class="col-md-4">
-        <a href="https://github.com/ilyaminineli/eli_lab-reawarp/tree/strategy/intelligent-creative-lab" target="_blank" rel="noopener">
-          <h2>REAWARP</h2>
-        </a>
+        <h2><a href="https://github.com/ilyaminineli/eli_lab-reawarp/tree/strategy/intelligent-creative-lab" target="_blank" rel="noopener">REAWARP</a></h2>
         <p>Generative composition and musical research, including rhythmic rupture, break genealogy and fragment reassembly.</p>
       </div>
       <div class="col-md-4">
-        <a href="https://github.com/ilyaminineli/jihanki-site/tree/game-design" target="_blank" rel="noopener">
-          <h2>JIHANKI</h2>
-        </a>
+        <h2><a href="https://github.com/ilyaminineli/jihanki-site/tree/game-design" target="_blank" rel="noopener">JIHANKI</a></h2>
         <p>A vending-machine-based memory archive developing into a liminal interactive world built from places, objects, rooms and machine states.</p>
       </div>
       <div class="col-md-4">
-        <a href="https://github.com/ilyaminineli/eli_lab-av-translator" target="_blank" rel="noopener">
-          <h2>AVTranslator</h2>
-        </a>
+        <h2><a href="https://github.com/ilyaminineli/eli_lab-av-translator" target="_blank" rel="noopener">AVTranslator</a></h2>
         <p>An audiovisual performance environment for generative graphics, real-time control and sound.</p>
       </div>
     </div>
@@ -64,13 +58,13 @@
     <h2 class="page-header">Earlier interactive projects</h2>
     <div id="portfolioContainer"></div>
     <script type="module">
-      import { createPortfolioText } from '../../js/projects_text.js';
+      import { createPortfolio } from '../../js/projects_3.js';
       import { PUBLIC_WORKS } from '../../data/public-works.mjs';
       document.addEventListener('DOMContentLoaded', () => {
-        const items = PUBLIC_WORKS.filter((work) => work.category === 'interactive' && work.showInDirectory).map((work) => ({
-          link: work.route, imgSrc: work.thumbnail, alt: work.alt, title: work.title, description: work.description,
-        }));
-        createPortfolioText(items, 'portfolioContainer');
+        const items = PUBLIC_WORKS
+          .filter((work) => work.category === 'interactive' && work.showInDirectory && work.indexable)
+          .map((work) => ({ link: work.route, imgSrc: work.thumbnail, alt: work.alt }));
+        createPortfolio(items, 'portfolioContainer', 'Earlier interactive work');
       });
     </script>
 
