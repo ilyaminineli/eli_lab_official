@@ -74,8 +74,9 @@ async function validatePage(route, indexable) {
 
 function referencePath(reference, sourceRoute) {
   if (!reference || /^(?:#|mailto:|tel:|javascript:|data:|blob:)/i.test(reference)) return null;
+  const normalizedReference = String(reference).replaceAll("\\", "/");
   let target;
-  try { target = new URL(reference, new URL(sourceRoute, origin)); } catch { return null; }
+  try { target = new URL(normalizedReference, new URL(sourceRoute, origin)); } catch { return null; }
   if (target.origin !== new URL(origin).origin) return null;
   let pathname = decodeURIComponent(target.pathname);
   if (pathname.endsWith("/")) pathname += "index.html";
