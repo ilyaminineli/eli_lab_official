@@ -64,73 +64,23 @@
           <ol class="breadcrumb"></ol>
         </div>
       </div>
+      <div class="eli-directory-intro">
+        <p>Browse the archive by medium, or enter the ongoing systems that connect several parts of the practice.</p>
+      </div>
       <div id="portfolioContainer"></div>
       <script type="module">
         import { createPortfolioText } from "../../js/projects_text.js";
         document.addEventListener("DOMContentLoaded", () => {
           createPortfolioText(
             [
-              {
-                link: "animation.html",
-                imgSrc: "../../images/Animation/Tetopocalypsis (1).png",
-                alt: "Animation / Video Art",
-                title: "Animation / Video Art",
-                description:
-                  "Experimental animation, short films, music videos and audiovisual works.",
-              },
-              {
-                link: "cgi.html",
-                imgSrc: "../../images/CG.png",
-                alt: "CGI / 3D",
-                title: "CGI / 3D",
-                description:
-                  "Computer-generated imagery, 3D studies, design and motion work.",
-              },
-              {
-                link: "audio.html",
-                imgSrc: "../../images/Geztalt/geztalt_scr_2_preview.png",
-                alt: "Sound / Music",
-                title: "Sound / Music",
-                description:
-                  "Sound art, experimental music and vocal-synthesis projects.",
-              },
-              {
-                link: "artwork.html",
-                imgSrc: "../../images/Artwork/Painting/painting_preview.png",
-                alt: "Artwork / Physical Practice",
-                title: "Artwork / Physical Practice",
-                description:
-                  "Painting, graphics, installations, mixed technique and photographic material.",
-              },
-              {
-                link: "interactive.html",
-                imgSrc: "../../images/Belial/belial_soft_preview.png",
-                alt: "Interactive",
-                title: "Interactive",
-                description: "Interactive works and digital environments.",
-              },
-              {
-                link: "games.html",
-                imgSrc: "../../images/Games/outsider_preview.png",
-                alt: "Games",
-                title: "Games",
-                description: "Games and experimental interactive projects.",
-              },
-              {
-                link: "collaborations.html",
-                imgSrc: "../../images/Collaborations/Asya.png",
-                alt: "Collaborations",
-                title: "Collaborations",
-                description:
-                  "Collaborative projects and work with other artists.",
-              },
-              {
-                link: "../extra/performances.html",
-                imgSrc: "../../images/Performances/meatbiennale.png",
-                alt: "Performances",
-                title: "Performances",
-                description: "Performance documentation and live work.",
-              },
+              { link: "animation.html", imgSrc: "../../images/Animation/Tetopocalypsis (1).png", alt: "Animation and video art archive", title: "Moving image", description: "Animation, video art, music videos, experimental cinema and CGI." },
+              { link: "audio.html", imgSrc: "../../images/Geztalt/geztalt_scr_2_preview.png", alt: "Geztålt experimental music project", title: "Sound", description: "Experimental music, sound art, vocal synthesis, releases and performance." },
+              { link: "artwork.html", imgSrc: "../../images/Artwork/Installations/No Skin/full.png", alt: "No Skin object work, 2022", title: "Physical practice", description: "Ceramics, sculpture, drawing, painting, installations and photography." },
+              { link: "interactive.html", imgSrc: "../../images/Belial/belial_soft_preview.png", alt: "Belial sound-art software preview", title: "Interactive systems", description: "Creative software, audiovisual instruments, games and interactive environments." },
+              { link: "cgi.html", imgSrc: "../../images/CG/semi-spatial_apartment/semi-spatial_apartment_1.png", alt: "Semi-Spatial Apartment CGI study", title: "CGI / 3D", description: "Computer-generated imagery, spatial studies, 3D design and motion." },
+              { link: "../extra/performances.html", imgSrc: "../../images/Performances/meatbiennale.png", alt: "Meatpacking Biennale performance documentation", title: "Performances", description: "Live and exhibition-related work, performance documentation and audiovisual events." },
+              { link: "collaborations.html", imgSrc: "../../images/Collaborations/Asya.png", alt: "Collaborative project archive", title: "Collaborations", description: "Shared projects, artist partnerships and collective experiments." },
+              { link: "../extra/art_practice.html", imgSrc: "../../images/Serial Experiments Lens/sel preview 2.png", alt: "Serial Experiments Lens photographic series", title: "Photography & archives", description: "Photographic series, single images and historical practice records." },
             ],
             "portfolioContainer",
           );
