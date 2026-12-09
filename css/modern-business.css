@@ -1,3 +1,12 @@
+/* Local Bahnschrift asset used by the original portfolio identity. */
+@font-face {
+  font-family: "Bahnshift";
+  src: url("../font-awesome/fonts/Bahnschrift.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 @keyframes txtside8 {
   0% {
     transform: scaleY(0);
