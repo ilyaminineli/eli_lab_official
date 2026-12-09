@@ -117,6 +117,15 @@ test("active HTML pages retain one balanced shell and valid shared dependencies"
     const h1Text = h1[0]?.[1]?.replace(/<[^>]*>/g, "").replace(/&nbsp;/g, " ").trim();
     if (!h1Text) pageErrors.push("empty or missing H1");
 
+    const mainOpen = stripped.indexOf("<main");
+    const mainClose = stripped.indexOf("</main>");
+    const h1Open = stripped.indexOf("<h1");
+    const footerOpen = stripped.indexOf("<footer");
+    const footerClose = stripped.indexOf("</footer>");
+    if (!(mainOpen < h1Open && h1Open < footerOpen && footerOpen < footerClose && footerClose < mainClose)) {
+      pageErrors.push("H1/footer must remain inside #main-content");
+    }
+
     const shell = stripped.match(/<main\b[^>]*>/i)?.[0] || "";
     if (!/\bid=["']main-content["']/i.test(shell))
       pageErrors.push("main lacks #main-content");
