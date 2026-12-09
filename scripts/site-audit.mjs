@@ -1,140 +1,123 @@
 #!/usr/bin/env node
 /**
- * eli_lab static-site integrity audit.
- *
- * Checks local HTML references, page-shell basics, duplicated metadata,
- * route canonical uniqueness, breadcrumb-map drift and the presence of a
- * canonical NXT template. This intentionally reports rather than rewrites.
- *
- * Run: node scripts/site-audit.mjs
+ * Static-source audit for eli_lab_official.
+ * Reports legacy debt; does not rewrite files or claim browser/production validation.
  */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const IGNORE_DIRS = new Set([".git", "node_modules", ".vercel"]);
+const IGNORE = new Set([".git", "node_modules", ".vercel"]);
 const issues = [];
-const stats = { html: 0, js: 0, css: 0, references: 0, templates: 0 };
+const stats = { html: 0, js: 0, css: 0, localReferences: 0, templates: 0 };
+const rel = (file) => path.relative(ROOT, file).split(path.sep).join("/");
 
-function walk(dir, out = []) {
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (entry.name.startsWith(".") && entry.name !== ".well-known") continue;
-    if (IGNORE_DIRS.has(entry.name)) continue;
-    const abs = path.join(dir, entry.name);
-    if (entry.isDirectory()) walk(abs, out);
-    else out.push(abs);
+function walk(dir, output = []) {
+  for (const item of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (IGNORE.has(item.name)) continue;
+    if (item.name.startsWith(".")) continue;
+    const absolute = path.join(dir, item.name);
+    if (item.isDirectory()) walk(absolute, output);
+    else output.push(absolute);
   }
-  return out;
+  return output;
 }
-const files = walk(ROOT);
-const rel = (abs) => path.relative(ROOT, abs).split(path.sep).join("/");
-const htmlFiles = files.filter((f) => /\.html?$/i.test(f));
-const known = new Set(files.map(rel));
-const canonicals = new Map();
-const routePaths = new Set(htmlFiles.map((f) => rel(f)));
-const breadcrumbFile = path.join(ROOT, "js", "breadcrumb-map.js");
-
-function issue(code, file, detail) {
+function report(code, file, detail) {
   issues.push({ code, file: file ? rel(file) : "", detail });
 }
-function attrs(tag) {
-  const out = {};
+function parseAttributes(tag) {
+  const values = {};
   for (const match of tag.matchAll(/([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g)) {
-    out[match[1].toLowerCase()] = match[2] ?? match[3] ?? match[4] ?? "";
+    values[match[1].toLowerCase()] = match[2] ?? match[3] ?? match[4] ?? "";
   }
-  return out;
+  return values;
 }
-function resolveLocal(raw, from) {
-  if (!raw || /^(?:[a-z]+:|\/\/|#|data:|blob:|mailto:|tel:|javascript:)/i.test(raw)) return null;
-  let clean = raw.split("#")[0].split("?")[0];
-  if (!clean) return null;
-  try { clean = decodeURIComponent(clean); } catch { /* retain original */ }
-  const target = path.resolve(path.dirname(from), clean);
-  return target.startsWith(ROOT + path.sep) || target === ROOT ? target : null;
+function localTarget(raw, sourceFile) {
+  if (!raw || /^(?:[a-z][a-z\d+.-]*:|\/\/|#)/i.test(raw)) return null;
+  const stripped = raw.split(/[?#]/, 1)[0];
+  if (!stripped) return null;
+  let decoded = stripped;
+  try { decoded = decodeURIComponent(stripped); } catch { /* keep literal path */ }
+  const target = path.resolve(path.dirname(sourceFile), decoded);
+  if (target !== ROOT && !target.startsWith(ROOT + path.sep)) return null;
+  return target;
 }
-function checkReference(raw, from, kind) {
-  const target = resolveLocal(raw, from);
+function checkReference(raw, sourceFile, kind) {
+  const target = localTarget(raw, sourceFile);
   if (!target) return;
-  stats.references += 1;
-  const candidates = [target, target + ".html", path.join(target, "index.html")];
-  if (!candidates.some((candidate) => fs.existsSync(candidate))) {
-    issue("BROKEN_LOCAL_REFERENCE", from, `${kind}: ${raw}`);
+  stats.localReferences += 1;
+  if (![target, target + ".html", path.join(target, "index.html")].some(fs.existsSync)) {
+    report("BROKEN_LOCAL_REFERENCE", sourceFile, `${kind}: ${raw}`);
+  }
+}
+function normalizeCanonical(value) {
+  try {
+    const u = new URL(value);
+    return u.origin + u.pathname.replace(/\/$/, "");
+  } catch {
+    return value;
   }
 }
 
+const files = walk(ROOT);
+const htmlFiles = files.filter((file) => /\.html?$/i.test(file));
+const canonicalOwners = new Map();
 for (const file of htmlFiles) {
   stats.html += 1;
-  const source = fs.readFileSync(file, "utf8");
-  const tags = [...source.matchAll(/<(?:meta|link)\b[^>]*>/gi)].map((m) => m[0]);
-  const metas = tags.map(attrs);
-  const titleTags = [...source.matchAll(/<title\b[^>]*>([\s\S]*?)<\/title>/gi)];
-  const canonicalTags = metas.filter((a) => a.rel?.toLowerCase() === "canonical");
-  const canonicalLinks = tags.map(attrs).filter((a) => a.rel?.toLowerCase() === "canonical");
-  const canonical = canonicalLinks[0]?.href;
-  const desc = metas.filter((a) => a.name?.toLowerCase() === "description");
-  if (!titleTags.length) issue("MISSING_TITLE", file, "Page has no <title>.");
-  if (titleTags.length > 1) issue("DUPLICATE_TITLE", file, `Found ${titleTags.length} title elements.`);
-  if (desc.length > 1) issue("DUPLICATE_DESCRIPTION", file, `Found ${desc.length} description tags.`);
-  if (canonicalLinks.length > 1) issue("DUPLICATE_CANONICAL", file, `Found ${canonicalLinks.length} canonical links.`);
-  if (canonical) {
-    if (canonicals.has(canonical)) issue("DUPLICATE_CANONICAL_URL", file, `Also used by ${canonicals.get(canonical)}: ${canonical}`);
-    else canonicals.set(canonical, rel(file));
-  } else {
-    issue("MISSING_CANONICAL", file, "No canonical link.");
+  const html = fs.readFileSync(file, "utf8");
+  const allTags = [...html.matchAll(/<(meta|link)\b[^>]*>/gi)].map((m) => m[0]);
+  const attributes = allTags.map(parseAttributes);
+  const descriptions = attributes.filter((a) => a.name?.toLowerCase() === "description");
+  const canonicals = attributes.filter((a) => a.rel?.toLowerCase() === "canonical");
+  const titles = [...html.matchAll(/<title\b[^>]*>[\s\S]*?<\/title>/gi)];
+  const h1s = [...html.matchAll(/<h1\b[^>]*>[\s\S]*?<\/h1>/gi)];
+  if (!titles.length) report("MISSING_TITLE", file, "Missing <title>.");
+  if (titles.length > 1) report("DUPLICATE_TITLE", file, `Found ${titles.length} title elements.`);
+  if (descriptions.length > 1) report("DUPLICATE_DESCRIPTION", file, `Found ${descriptions.length} descriptions.`);
+  if (canonicals.length > 1) report("DUPLICATE_CANONICAL", file, `Found ${canonicals.length} canonical links.`);
+  if (!canonicals[0]?.href) report("MISSING_CANONICAL", file, "Missing canonical URL.");
+  else {
+    const canonical = normalizeCanonical(canonicals[0].href);
+    const prior = canonicalOwners.get(canonical);
+    if (prior) report("DUPLICATE_CANONICAL_URL", file, `Canonical also used by ${prior}: ${canonical}`);
+    else canonicalOwners.set(canonical, rel(file));
   }
-
-  if (!/<main\b/i.test(source)) issue("MISSING_MAIN", file, "No <main> landmark; legacy exceptions may be recorded in the route registry.");
-  const h1 = [...source.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)];
-  if (h1.length !== 1) issue("H1_COUNT", file, `Expected one H1, found ${h1.length}.`);
-  const ids = [...source.matchAll(/\bid\s*=\s*(["'])(.*?)\1/gi)].map((m) => m[2]);
-  const seen = new Set();
+  if (!/<main\b/i.test(html)) report("MISSING_MAIN", file, "Missing main landmark (legacy exception may apply).");
+  if (h1s.length !== 1) report("H1_COUNT", file, `Expected one H1; found ${h1s.length}.`);
+  const ids = [...html.matchAll(/\bid\s*=\s*(["'])(.*?)\1/gi)].map((m) => m[2]);
+  const observedIds = new Set();
   for (const id of ids) {
-    if (seen.has(id)) issue("DUPLICATE_ID", file, `id="${id}" appears more than once.`);
-    seen.add(id);
+    if (observedIds.has(id)) report("DUPLICATE_ID", file, `Duplicate id="${id}".`);
+    observedIds.add(id);
   }
-
-  for (const match of source.matchAll(/<(a|img|script|iframe|source|video|audio|link)\b[^>]*>/gi)) {
-    const tag = match[0];
-    const name = match[1].toLowerCase();
-    const a = attrs(tag);
+  for (const tagMatch of html.matchAll(/<(a|img|script|iframe|source|video|audio|link)\b[^>]*>/gi)) {
+    const name = tagMatch[1].toLowerCase();
+    const a = parseAttributes(tagMatch[0]);
     if (name === "a" && a.href) checkReference(a.href, file, "href");
-    if (name === "img" && a.src) checkReference(a.src, file, "src");
-    if (name === "script" && a.src) checkReference(a.src, file, "src");
+    if ((name === "img" || name === "script" || name === "source" || name === "iframe") && a.src) checkReference(a.src, file, "src");
     if (name === "link" && a.href && /stylesheet|icon|preload/i.test(a.rel || "")) checkReference(a.href, file, "href");
-    if (name === "source" && a.src) checkReference(a.src, file, "src");
     if ((name === "video" || name === "audio") && a.src) checkReference(a.src, file, "src");
     if (a.poster) checkReference(a.poster, file, "poster");
-    if (a.srcset) {
-      for (const candidate of a.srcset.split(",")) checkReference(candidate.trim().split(/\s+/)[0], file, "srcset");
-    }
+    if (a.srcset) for (const source of a.srcset.split(",")) checkReference(source.trim().split(/\s+/)[0], file, "srcset");
   }
 }
 
-for (const file of files.filter((f) => /\.m?js$/i.test(f) && !f.includes("node_modules"))) stats.js += 1;
-for (const file of files.filter((f) => /\.css$/i.test(f) && !f.includes("node_modules"))) stats.css += 1;
+stats.js = files.filter((file) => /\.m?js$/i.test(file)).length;
+stats.css = files.filter((file) => /\.css$/i.test(file)).length;
 
-if (!fs.existsSync(breadcrumbFile)) issue("MISSING_BREADCRUMB_MAP", breadcrumbFile, "js/breadcrumb-map.js is missing.");
-else {
-  const map = fs.readFileSync(breadcrumbFile, "utf8");
-  for (const match of map.matchAll(/href:\s*["']([^"']+\.html)["']/g)) {
-    const destination = path.resolve(ROOT, match[1]);
-    if (!fs.existsSync(destination)) issue("BROKEN_BREADCRUMB_ROUTE", breadcrumbFile, match[1]);
+const breadcrumbMap = path.join(ROOT, "js", "breadcrumb-map.js");
+if (fs.existsSync(breadcrumbMap)) {
+  const content = fs.readFileSync(breadcrumbMap, "utf8");
+  for (const match of content.matchAll(/href:\s*["']([^"']+\.html)["']/g)) {
+    const target = path.resolve(ROOT, match[1]);
+    if (!fs.existsSync(target)) report("BROKEN_BREADCRUMB_ROUTE", breadcrumbMap, match[1]);
   }
-}
+} else report("MISSING_BREADCRUMB_MAP", breadcrumbMap, "Expected js/breadcrumb-map.js.");
 
-const templateCandidates = files.filter((f) => /(?:^|[/_-])NXT(?:[/_.-]|$)|template/i.test(rel(f)) && /\.html?$/i.test(f));
+const templateCandidates = files.filter((file) => /(?:^|[/_-])NXT(?:[/_.-]|$)|template/i.test(rel(file)) && /\.html?$/i.test(file));
 stats.templates = templateCandidates.length;
-if (!templateCandidates.length) {
-  issue("NXT_TEMPLATE_NOT_FOUND", null, "No NXT/template HTML file is currently tracked; identify the intended source before formalizing the template contract.");
-}
+if (!stats.templates) report("NXT_TEMPLATE_NOT_FOUND", null, "No NXT/template HTML file found. Confirm which existing page is intended to be NXT before formalizing it.");
 
-const report = {
-  generatedAt: new Date().toISOString(),
-  root: ROOT,
-  stats,
-  issueCount: issues.length,
-  issues,
-};
-console.log(JSON.stringify(report, null, 2));
+console.log(JSON.stringify({ stats, issueCount: issues.length, issues }, null, 2));
 if (issues.length) process.exitCode = 1;
