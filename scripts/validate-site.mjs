@@ -132,7 +132,7 @@ async function main() {
       failures.push({ type: "missing-manifest-thumbnail", image });
     }
   }
-  const canonicalWorkRoutes = new Set(PUBLIC_WORKS.map((work) => work.route));
+  const canonicalWorkRoutes = new Set(getIndexablePublicWorks().map((work) => work.route));
   const missingCanonicalRoutes = [...canonicalWorkRoutes].filter((route) => !getSitemapRoutes().includes(route));
   for (const route of missingCanonicalRoutes) {
     failures.push({ type: "published-work-route-not-indexed", route });
