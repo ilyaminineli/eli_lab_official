@@ -15,7 +15,8 @@ function page(route, indexable) {
   const title = route === "/" ? "Home" : route.split("/").at(-1).replace(/\.html$/, "");
   return '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>' + title +
     '</title><meta name="description" content="Fixture page for ' + title +
-    '."><meta name="robots" content="' + robots + '"><link rel="canonical" href="' + canonical +
+    '."><meta name="robots" content="' + robots + '"><link rel="stylesheet" href="/css/modern-business.css">' +
+    '<link rel="canonical" href="' + canonical +
     '"><meta property="og:type" content="website"><meta property="og:site_name" content="eli_lab">' +
     '<meta property="og:url" content="' + canonical + '"><meta name="twitter:card" content="summary">' +
     '</head><body><main><h1>' + title + '</h1></main></body></html>';
