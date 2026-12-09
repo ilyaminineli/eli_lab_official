@@ -123,11 +123,13 @@
             <li class="dropdown">
               <a href="#" class="dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Projects <b class="caret"></b></a>
               <ul class="dropdown-menu">
-                <li><a href="${siteUrl("html/projects/animation.html")}">Animation</a></li>
-                <li><a href="${siteUrl("html/projects/interactive.html")}">Interactive Art</a></li>
-                <li><a href="${siteUrl("html/projects/audio.html")}">Audio</a></li>
-                <li><a href="${siteUrl("html/projects/collaborations.html")}">Collaborations</a></li>
+                <li><a href="${siteUrl("html/projects/animation.html")}">Moving Image / Animation</a></li>
+                <li><a href="${siteUrl("html/projects/audio.html")}">Sound / Music</a></li>
+                <li><a href="${siteUrl("html/projects/artwork.html")}">Physical Practice</a></li>
+                <li><a href="${siteUrl("html/projects/cgi.html")}">CGI / 3D</a></li>
+                <li><a href="${siteUrl("html/projects/interactive.html")}">Interactive Systems</a></li>
                 <li><a href="${siteUrl("html/projects/games.html")}">Games</a></li>
+                <li><a href="${siteUrl("html/projects/collaborations.html")}">Collaborations</a></li>
                 <li><a href="${siteUrl("html/projects/all.html")}">All Projects</a></li>
               </ul>
             </li>
