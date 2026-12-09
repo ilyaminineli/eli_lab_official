@@ -149,8 +149,12 @@ test("one outer transform scales typography, frame and badge together", async ()
   const css = await readFile(new URL("../css/modern-business.css", import.meta.url), "utf8");
   assert.match(css, /transform:\s*translate\(-50%,\s*-50%\) scale\(var\(--eli-image-scale, 1\)\)/);
   assert.match(css, /\.eli-hover-label__stamp\s*\{[\s\S]*?width:\s*82px;[\s\S]*?height:\s*123px;/);
-  assert.match(css, /font-size:\s*101px;/);
-  assert.match(css, /font-size:\s*57\.0169px;/);
+  assert.match(css, /font-size:\s*132px;/);
+  assert.match(css, /font-size:\s*78px;/);
+  assert.match(css, /border:\s*3px solid #252525;/);
+  assert.match(css, /border:\s*4px solid #522c2d;/);
+  assert.match(css, /background:\s*#fbfffe;/);
+  assert.match(css, /transform:\s*scale\(var\(--eli-title-fit-scale, 1\)\)/);
   assert.doesNotMatch(css, /transform:\s*scaleX\(/);
   assert.doesNotMatch(css, /--eli-hover-scale-x|--eli-hover-scale-y|--eli-hover-type-scale|--eli-line-scale-x/);
   assert.match(css, /\.eli-hover-label\s*\{[\s\S]*?opacity:\s*1;[\s\S]*?visibility:\s*visible;/);
