@@ -125,43 +125,18 @@
       </section>
       <div id="aboutProjects" class="portfolio-section" aria-label="Selected works"></div>
       <script type="module">
-        import { createPortfolio } from "../../js/projects_3.js";
+        import { createPortfolio, selectPublicWorks } from "../../js/projects_3.js";
+        import { PUBLIC_WORKS } from "../../data/public-works.mjs";
+
         document.addEventListener("DOMContentLoaded", () => {
-          createPortfolio(
-            [
-              {
-                link: "../projects/animation/ewp_project.html",
-                imgSrc: "../../images/EWP Project/ewp_scr_2_preview.png",
-                alt: "EWP Project",
-              },
-              {
-                link: "../projects/audio/geztalt.html",
-                imgSrc: "../../images/Geztalt/geztalt_scr_2_preview.png",
-                alt: "Geztålt",
-              },
-              {
-                link: "../projects/interactive/belial.html",
-                imgSrc: "../../images/Belial/belial_soft_preview.png",
-                alt: "Belial",
-              },
-              {
-                link: "../projects/games/outsider.html",
-                imgSrc: "../../images/Games/outsider_preview_2.png",
-                alt: "Outsider",
-              },
-              {
-                link: "../projects/animation/the_last_day_of_kasane_teto.html",
-                imgSrc: "../../images/Animation/the_last_day_of_KT (1).jpg",
-                alt: "The Last Day of Kasane Teto",
-              },
-              {
-                link: "../projects/animation/triple_baka_by_ilya_minin_(eli).html",
-                imgSrc: "../../images/Animation/triple_baka_screens (1).jpg",
-                alt: "Triple Baka",
-              },
-            ],
-            "aboutProjects",
-          );
+          const selectedWorks = selectPublicWorks(PUBLIC_WORKS, {
+            featuredOnly: true,
+            indexableOnly: true,
+          });
+
+          createPortfolio(selectedWorks, "aboutProjects", "Selected Works", {
+            showCaptions: false,
+          });
         });
       </script>
       <section class="row archive-links" style="margin-top: 30px" aria-labelledby="archive-links-heading">
