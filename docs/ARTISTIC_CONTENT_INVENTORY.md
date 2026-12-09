@@ -109,7 +109,7 @@ These counts are path-based. They are not counts of artworks, unique photographs
 
 ## Automated manifest audit — verified structural findings
 
-Latest audited `PUBLIC_WORKS` report: the source-backed media reassignment is committed on `dev`; the final structural report and browser evidence will be recorded from the CI run for this revision. The source-backed manifest changes are covered by `tests/representative-media.test.mjs`. This is a structural report, not an artist-approved catalogue.
+Latest audited `PUBLIC_WORKS` report: `artifacts/artistic-content-audit.json` from CI commit `09dd67cc2ff0c97838c702e58e5de3ea3be4bb28` (run [48325640669](https://github.com/ilyaminineli/eli_lab_official/actions/runs/48325640669)). All 41 manifest pages and 38 declared local thumbnail files are present; there are zero broken page-image references and zero empty alt attributes. The audit reports four generic WIP assignments and three shared-thumbnail groups. Browser QA on the same commit covered 120 route/viewport checks with zero findings. This is structural evidence, not an artist-approved catalogue.
 
 | Check | Result |
 |---|---:|
@@ -149,7 +149,7 @@ The four remaining generic assignments are not all the same kind of missing reco
 - **Autoportrait** is no longer assigned the `Portraits` series preview. Its own detail page contains four files from `images/Portrait/Digital/`; `PORTRAIT2.png` is now its representative image. The `Portraits` record keeps the separate `portraits_preview.png`, which is visually consistent with the first Autoportrait 2020 image inside that series page.
 - **Tanerlach** no longer borrows the Geztålt screenshot. Its historical Open Graph/Twitter image points to `epaorgan.png`, and its current archive page displays that same cover as the first release. The manifest now uses that page-level preview. The page body is a two-release Eli audio index despite its Tanerlach title, so the image is evidence for the archive page's contents, not independent proof of a standalone Tanerlach cover or identity.
 
-File-name matching alone was not used to assign the remaining four generic records. The page definitions and existing linked media are the strongest evidence in this pass.
+File-name matching alone was not used to assign the remaining four generic records. The page definitions and existing linked media are the strongest evidence in this pass. A visual review of the 21-image `images/Album Covers/` set and the duplicate `images/CG For Site/Album Covers/` export set found no defensible work-specific match for Bogorodskoe, 山は覚えている, しあわせがこわい or Someone's voice; the files are either unrelated release graphics or visually duplicated numbered exports.
 
 ### Shared preview assignments
 
