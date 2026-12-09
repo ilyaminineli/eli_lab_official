@@ -4,6 +4,7 @@
   const scriptUrl = document.currentScript
     ? new URL(document.currentScript.src, window.location.href)
     : new URL("js/nav-menu.js", window.location.href);
+  const imageHoverLabelsUrl = new URL("image-hover-labels.js", scriptUrl).href;
   const basePath = scriptUrl.pathname
     .replace(/\/js\/nav-menu\.js$/, "")
     .replace(/\/$/, "");
@@ -185,7 +186,7 @@
     addSkipNavigation();
     renderNavigation();
     updateFallbackMetadata();
-    import("./image-hover-labels.js")
+    import(imageHoverLabelsUrl)
       .then(({ enhanceImageHoverLabels }) => enhanceImageHoverLabels(document))
       .catch((error) => console.error("Image hover labels could not initialize:", error));
   });
