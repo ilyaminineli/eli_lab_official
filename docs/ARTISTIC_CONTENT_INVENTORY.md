@@ -109,7 +109,7 @@ These counts are path-based. They are not counts of artworks, unique photographs
 
 ## Automated manifest audit — verified structural findings
 
-Latest audited `PUBLIC_WORKS` report: `artifacts/artistic-content-audit.json` from CI commit `3fce3ef6c0a58f59c297ad77101c110925f981c4` (run [48297789511](https://github.com/ilyaminineli/eli_lab_official/actions/runs/48297789511)). The report found all 41 manifest pages and all 38 declared thumbnail files present, with no broken static page-image references. It also retains the five generic-placeholder assignments, three shared-preview groups and five empty-alt values for editorial proof. This is a structural report, not an artist-approved catalogue.
+Latest audited `PUBLIC_WORKS` report: `artifacts/artistic-content-audit.json` from CI commit `501a72352acbec78a046f9d292cd2e3489af94b6` (run [48300655186](https://github.com/ilyaminineli/eli_lab_official/actions/runs/48300655186)). The report found all 41 manifest pages and all 38 declared thumbnail files present, zero broken static page-image references and zero empty alt attributes across the audited work pages. It still identifies five generic-placeholder assignments and three shared-preview groups for editorial proof. This is a structural report, not an artist-approved catalogue.
 
 | Check | Result |
 |---|---:|
@@ -121,13 +121,13 @@ Latest audited `PUBLIC_WORKS` report: `artifacts/artistic-content-audit.json` fr
 | Broken local static image references on work pages | 0 |
 | Work pages containing static \`<img>\` elements | 26 |
 | Work pages with no static \`<img>\` elements | 15 |
-| Static images with empty \`alt\` attributes | 5 |
+| Static images with empty `alt` attributes | 0 |
 | Generic placeholder thumbnails detected by filename | 5 |
 | Shared-thumbnail groups | 3 |
 | Public records kept non-indexable | 5 |
 | Public records excluded from directory display | 26 |
 
-The 15 pages without a static \`<img>\` should not automatically be classified as media-less: some pages rely on embedded video/audio or other documentation. The five empty alt values require a visual/accessibility review; do not infer descriptions from filenames. The generic-placeholder and shared-thumbnail groups are listed below for source-backed editorial verification.
+The 15 pages without a static `<img>` should not automatically be classified as media-less: some pages rely on embedded video/audio or other documentation. The five previously empty alt values on the Concert at LA carousel were reviewed against the actual images and replaced with contextual descriptions; the latest audit now reports zero empty alt values. The generic-placeholder and shared-thumbnail groups are still listed below for source-backed editorial verification.
 
 ### Generic placeholder assignments
 
